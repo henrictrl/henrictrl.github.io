@@ -254,6 +254,8 @@
         (next.decode ? next.decode() : Promise.reject()).then(function () { next.classList.add('is-ready'); show(pos + 1); }, function () {});
         return;
       }
+      if (prev.tagName === 'VIDEO') prev.pause();
+      if (next.tagName === 'VIDEO') { try { next.currentTime = 0; } catch (e) {} vplay(next); }
       layers.forEach(function (el) { el.classList.remove('is-prev'); });
       prev.classList.remove('is-on'); prev.classList.add('is-prev'); next.classList.add('is-on');
       clearTimeout(pt); pt = setTimeout(function () { prev.classList.remove('is-prev'); }, 850);
@@ -266,10 +268,22 @@
       warmNext();
       delayT = setTimeout(function () {
         if (!vis || pc.offsetParent === null) return;
-        t = setInterval(function () { if (!hold && !document.hidden && vis && pc.offsetParent !== null) show(pos + 1); }, 4200);
+        t = setInterval(function () { if (!hold && !document.hidden && vis && pc.offsetParent !== null && !vbusy()) show(pos + 1); }, 4200);
       }, (i % 5) * 650);
     };
-    pc._hmSwapVis = function (on) { vis = on && pc.offsetParent !== null; if (vis) auto(); else stopAuto(); };
+    // camada em vídeo: toca só visível, segura a troca até terminar e então avança
+    var vplay = function (v) { if (reduce) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    var cur = function () { return layers[seq[pos]]; };
+    var vbusy = function () { var v = cur(); return v.tagName === 'VIDEO' && !v.paused && !v.ended; };
+    layers.forEach(function (v) {
+      if (v.tagName !== 'VIDEO') return;
+      v.addEventListener('ended', function () { if (cur() === v && vis && !hold && !document.hidden) show(pos + 1); });
+    });
+    pc._hmSwapVis = function (on) {
+      vis = on && pc.offsetParent !== null; var v = cur();
+      if (v.tagName === 'VIDEO') { if (vis) vplay(v); else v.pause(); }
+      if (vis) auto(); else stopAuto();
+    };
     if (swapIO) swapIO.observe(pc);
     pc.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; hold = true; show(pos + 1); });
     pc.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'mouse') return; hold = false; auto(); });
