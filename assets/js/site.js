@@ -887,7 +887,7 @@ document.addEventListener('DOMContentLoaded', () => {
         desc: { pt: 'Atendimento de contas focado na resolução de problemas e retenção de usuários em plataformas de aplicativos (App Store e Play Store).' + RMA,
                 en: 'Account support focused on problem solving and user retention on app platforms (App Store and Play Store).' + RMA,
                 es: 'Atención de cuentas enfocada en la resolución de problemas y la retención de usuarios en plataformas de aplicaciones (App Store y Play Store).' + RMA } },
-      { txt: 't.pr', name: 't.pr consulting',
+      { logo: 'tpr.webp', round: true, name: 't.pr consulting',
         roles: [{ r: { pt: 'Brand Designer · Freelancer', en: 'Brand Designer · Freelancer', es: 'Brand Designer · Freelancer' }, d: { pt: 'Dez 2024 - Maio 2025', en: 'Dec 2024 - May 2025', es: 'Dic 2024 - Mayo 2025' } }],
         desc: { pt: 'Design de marca e produtos para o estúdio Classic Tattoo PCH (Califórnia, EUA).',
                 en: 'Brand and product design for the Classic Tattoo PCH studio (California, USA).',
@@ -1593,7 +1593,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const HOME_ARTS = ['https://tesouracomponta.com/o-sentido-da-vida/', 'https://online.visual-paradigm.com/pt/share/book/livro-persona-e-book-2faf3yvpm', 'https://personaunesp.com.br/pearl-critica/'].map(u => HOME_ARTS_ALL.find(x => x.u === u)).filter(Boolean);
   const HOME_DEST = [
     ['DQfY9lqkZfc', { pt: 'O Agente Secreto: coletiva de imprensa em São Paulo', en: 'The Secret Agent: press conference in São Paulo', es: 'El agente secreto: rueda de prensa en São Paulo' }],
-    ['DPCkHYgkbDE', { pt: 'E o prêmio de Melhor Roteiro Original (não) vai para 2025', en: 'And the Best Original Screenplay award (doesn’t) go to 2025', es: 'Y el premio al Mejor Guion Original (no) es para 2025' }],
+    ['DfDEIdJG-Ek', { pt: 'Eva: IA jurídica integrada à governança societária da empresa', en: 'Eva: legal AI built into your company’s corporate governance', es: 'Eva: IA jurídica integrada a la gobernanza societaria de la empresa' }],
     ['Dd6mzTmFpUe', { pt: 'Tinashe reivindica o título que sempre foi dela em “Popstar”', en: 'Tinashe claims the title that was always hers in “Popstar”', es: 'Tinashe reivindica el título que siempre fue suyo en “Popstar”' }]
   ].map(([c, t]) => ({ x: (window.POSTS || []).find(p => p.c === c), t })).filter(d => d.x);
   // fora da faixa: listas/coleções e títulos que não são só o nome de uma obra

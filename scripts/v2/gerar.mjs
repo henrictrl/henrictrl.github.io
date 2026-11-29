@@ -160,7 +160,7 @@ const FEATURED = ['rino', 'sollaris', 'classic-tattoo', 'tesoura', 'optica-leopo
 const LOGOS = [["basement","basement.webp","Basement",36,1.25,339,160],["optica-leopoldina","optica-leopoldina.webp","Óptica Leopoldina",44,1.25,435,160],["mostra-saude-mental","mostra-saude-mental.svg","Mostra de Saúde Mental da Unesp",50,1.35,401,160],["sollaris","sollaris.svg","Sollaris",60,1.8,168,160],["ntaps","ntaps.webp","NTAPS — Núcleo Técnico de Atenção Psicossocial",50,1.35,356,160],["rino","rino-logo.webp","Rino",24,1.15,536,160],["classic-tattoo","classic-tattoo.webp","Classic Tattoo",46,1.3,444,160],["encantos-do-brasil","encantos-do-brasil.svg","Encantos do Brasil",46,1.7,160,160],["congresso-extensao","congresso-extensao.webp","Congresso de Extensão Universitária",56,1.5,347,160],["equity360","equity360.webp","Equity 360",30,1.2,640,151],["prisma-brandbook","prisma.webp","Prisma Consultoria",48,1.3,160,160],["csunesp","csunesp.webp","CSUNESP — Coordenadoria de Saúde da Unesp",48,1.3,488,160],["nupe","nupe.webp","Nupe — Núcleo Negro da Unesp",32,1.4,550,160],["interserv","interserv.webp","Interserv",34,1.25,598,160],["cminds","cminds.webp","C Minds",50,1.25,250,160],["ocupacao-unesp-negra","ocupacao-unesp-negra.webp","Ocupação Unesp Negra",42,1.25,571,160],["persona","persona.svg","Persona — Crítica Cultural",40,1.3,254,160],["rp-40-anos","rp-unesp-40.webp","Relações Públicas Unesp Bauru — 40 anos",38,1.3,640,148]];
 const HOME_REC = 'Df2Mgq8Fqi0', REC_PAGES = [0, 1, 4, 3, 6];
 const HOME_ARTS = ['https://tesouracomponta.com/o-sentido-da-vida/', 'https://online.visual-paradigm.com/pt/share/book/livro-persona-e-book-2faf3yvpm', 'https://personaunesp.com.br/pearl-critica/'];
-const HOME_DEST = [['DQfY9lqkZfc', { pt: 'O Agente Secreto: coletiva de imprensa em São Paulo', en: 'The Secret Agent: press conference in São Paulo', es: 'El agente secreto: rueda de prensa en São Paulo' }], ['DPCkHYgkbDE', { pt: 'E o prêmio de Melhor Roteiro Original (não) vai para 2025', en: 'And the Best Original Screenplay award (doesn’t) go to 2025', es: 'Y el premio al Mejor Guion Original (no) es para 2025' }], ['Dd6mzTmFpUe', { pt: 'Tinashe reivindica o título que sempre foi dela em “Popstar”', en: 'Tinashe claims the title that was always hers in “Popstar”', es: 'Tinashe reivindica el título que siempre fue suyo en “Popstar”' }]];
+const HOME_DEST = [['DQfY9lqkZfc', { pt: 'O Agente Secreto: coletiva de imprensa em São Paulo', en: 'The Secret Agent: press conference in São Paulo', es: 'El agente secreto: rueda de prensa en São Paulo' }], ['DfDEIdJG-Ek', { pt: 'Eva: IA jurídica integrada à governança societária da empresa', en: 'Eva: legal AI built into your company’s corporate governance', es: 'Eva: IA jurídica integrada a la gobernanza societaria de la empresa' }], ['Dd6mzTmFpUe', { pt: 'Tinashe reivindica o título que sempre foi dela em “Popstar”', en: 'Tinashe claims the title that was always hers in “Popstar”', es: 'Tinashe reivindica el título que siempre fue suyo en “Popstar”' }]];
 const TICK_FORA = /melhores|curtas do oscar|representatividade|problemas sexuais/i;
 
 /* ---------- Ícones (os do site) ---------- */
@@ -250,18 +250,19 @@ function head(l, o) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.desc)}">
-<link rel="canonical" href="${url}">${alt}
 <meta name="theme-color" content="#ffffff">
+<!-- compartilhamento (gerado por scripts/v2/gerar.mjs; o scripts/miniaturas.mjs substitui este bloco) -->
+<link rel="canonical" href="${url}">${alt}
 <meta property="og:type" content="${o.ogType || 'website'}"><meta property="og:site_name" content="Henrique Marinhos"><meta property="og:locale" content="${LOCALE[l]}">
 <meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${og}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(o.title)}"><meta name="twitter:description" content="${esc(o.desc)}"><meta name="twitter:image" content="${og}">
+${o.jsonld ? `<script type="application/ld+json">${JSON.stringify(o.jsonld)}</script>\n` : ''}<!-- /compartilhamento -->
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/js/tema.js?v=${V}"></script>
 <script>(function(h){h.classList.add('js');try{if(/[?&]nomotion/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('mx-off');else if(sessionStorage.getItem('mx-seen'))h.classList.add('mx-seen');sessionStorage.removeItem('cortina')}catch(e){}})(document.documentElement)</script>
 <link rel="stylesheet" href="/assets/v2/casa.css?v=${V}">
 <link rel="stylesheet" href="/assets/v2/v2.css?v=${V}">${o.extraHead || ''}
-${o.jsonld ? `<script type="application/ld+json">${JSON.stringify(o.jsonld)}</script>` : ''}
 </head>`;
 }
 
@@ -311,6 +312,7 @@ ${footer(l)}
 ${o.capas ? `<script src="/assets/js/capas.js?v=${V}" defer></script>` : ''}
 <script src="/assets/data/ferramentas.js?v=${V}" defer></script>
 <script src="/assets/v2/v2.js?v=${V}" defer></script>
+<script src="/assets/js/estatisticas.js?v=${V}" defer></script>
 <script src="/assets/js/contato.js?v=${V}" defer></script>
 <script src="/assets/js/barra.js?v=${V}" defer></script>
 </body>

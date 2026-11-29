@@ -91,6 +91,34 @@ window.PROJETOS = [
     ]
    },
    {
+    "img": "08",
+    "t": {
+     "pt": "Flyer e bloco de notas · impressos",
+     "en": "Flyer and notepad · printed",
+     "es": "Folleto y bloc de notas · impresos"
+    },
+    "d": {
+     "pt": "Fotos das peças impressas: flyer A5 e capa do bloco de notas, na entrega da gráfica.",
+     "en": "Photos of the printed pieces: A5 flyer and notepad cover, as delivered by the print shop.",
+     "es": "Fotos de las piezas impresas: folleto A5 y portada del bloc de notas, en la entrega de la imprenta."
+    },
+    "idiomasImg": []
+   },
+   {
+    "img": "09",
+    "t": {
+     "pt": "Bloco de notas · miolo e acabamento",
+     "en": "Notepad · interior and finish",
+     "es": "Bloc de notas · interior y acabado"
+    },
+    "d": {
+     "pt": "Miolo com o padrão do ícone da marca e acabamento em espiral.",
+     "en": "Interior pages with the brand icon pattern and spiral binding.",
+     "es": "Interior con el patrón del ícono de la marca y encuadernación en espiral."
+    },
+    "idiomasImg": []
+   },
+   {
     "img": "03",
     "t": {
      "pt": "Balcão · 108 × 95 cm",
