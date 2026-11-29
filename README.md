@@ -47,3 +47,10 @@ ONLY=home,rino node scripts/v2/gerar.mjs   # só parte
 - Case em HTML próprio: `scripts/v2/cases/<slug>.mjs` (modelo: `rino.mjs`). Sem esse arquivo, o projeto usa o modelo automático (capítulos a partir de `secoes`, telas em galeria editorial, posts, site embutido)
 - Cor de cada projeto (capa do case, card virado e cortina da transição): cor dominante da capa + primeiras telas (cache em `assets/v2/cores-dominantes.json`; apague a linha do projeto para recalcular)
 - Teste local: `python3 -m http.server 8642` e abrir `http://127.0.0.1:8642`
+
+## Versões para vagas (/design/, /redacao/, /marketing/)
+
+Páginas estáticas mantidas à mão, direto no repositório (não saem do `scripts/v2/gerar.mjs`).
+Cada uma tem `assets/data/projetos.js` e `assets/v2/v2.js` próprios em `<versão>/assets/`.
+Prévia de link: `assets/img/og-<versão>[-en|-es].jpg`. Ficam fora do Google (`noindex`) e contam visitas no GoatCounter pelo caminho (`/design/`…).
+As cópias antigas `portfolio-design`, `portfolio-marketing` e `portfolio-redacao` da Mesa estão desatualizadas: não gerar a partir delas.
