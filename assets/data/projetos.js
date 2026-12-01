@@ -10,6 +10,64 @@
    dash = dashboard de engajamento (assets/data/engajamento.js): users = contas · m = l (curtidas) | c (comentários) · por = user | g · tabela */
 window.PROJETOS = [
  {
+  "slug": "metaprojeto",
+  "titulo": {
+   "pt": "Este portfólio",
+   "en": "This portfolio",
+   "es": "Este portafolio"
+  },
+  "ano": "2026",
+  "cat": {
+   "pt": "Design e programação",
+   "en": "Design & programming",
+   "es": "Diseño y programación"
+  },
+  "filtro": "programacao",
+  "entrega": {
+   "pt": "Sistema editorial · Código autoral · 3 idiomas · 4 edições",
+   "en": "Editorial system · Custom code · 3 languages · 4 editions",
+   "es": "Sistema editorial · Código propio · 3 idiomas · 4 ediciones"
+  },
+  "etiquetas": {
+   "entrega": [
+    "portfolio-site",
+    "site",
+    "ferramenta-propria"
+   ],
+   "setor": [
+    "design",
+    "comunicacao",
+    "tecnologia"
+   ],
+   "contexto": [
+    "portfolio",
+    "projeto-independente"
+   ],
+   "competencias": [
+    "direcao-arte",
+    "design-interface",
+    "programacao",
+    "redacao"
+   ]
+  },
+  "link": "https://github.com/henrictrl/henrictrl.github.io",
+  "capa": "assets/projetos/metaprojeto/capa.webp",
+  "resumo": {
+   "pt": "Arquitetura, direção de arte e engenharia de um portfólio vivo para marcas, textos e sistemas interativos.",
+   "en": "Architecture, art direction and engineering of a living portfolio for brands, writing and interactive systems.",
+   "es": "Arquitectura, dirección de arte e ingeniería de un portafolio vivo para marcas, textos y sistemas interactivos."
+  },
+  "dir": "assets/projetos/metaprojeto/",
+  "intro": {
+   "pt": "Trinta e três projetos, oitenta e dois textos culturais e cento e quarenta e quatro publicações conviviam antes em lugares separados. Este site reúne marcas, redação e código sob uma mesma arquitetura estática — neutra na moldura para que cada trabalho assuma a cor, instantânea na troca entre três idiomas e desdobrada em quatro edições de carreira.",
+   "en": "Thirty-three projects, eighty-two cultural essays and one hundred and forty-four social posts previously lived in separate places. This site brings brand systems, writing and code under a single static architecture — neutral in its frame so each work owns the color, instant across three languages, and tailored into four career editions.",
+   "es": "Treinta y tres proyectos, ochenta y dos textos culturales y ciento cuarenta y cuatro publicaciones convivían antes en lugares separados. Este sitio reúne marcas, redacción y código bajo una misma arquitectura estática — neutra en el marco para que cada trabajo asuma el color, instantánea entre tres idiomas y desplegada en cuatro ediciones profesionales."
+  },
+  "telas": [],
+  "secoes": [],
+  "shots": []
+ },
+ {
   "slug": "basement",
   "titulo": "Basement",
   "ano": "2026",
@@ -2890,65 +2948,6 @@ window.PROJETOS = [
    "en": "Poster · Brochure · Illustration",
    "es": "Cartel · Folleto · Ilustración"
   }
- },
- {
-  "slug": "metaprojeto",
-  "titulo": {
-   "pt": "Este portfólio",
-   "en": "This portfolio",
-   "es": "Este portafolio"
-  },
-  "ano": "2026",
-  "cat": {
-   "pt": "Design e programação",
-   "en": "Design & programming",
-   "es": "Diseño y programación"
-  },
-  "filtro": "programacao",
-  "entrega": {
-   "pt": "Sistema editorial · Código autoral · 3 idiomas · 4 edições",
-   "en": "Editorial system · Custom code · 3 languages · 4 editions",
-   "es": "Sistema editorial · Código propio · 3 idiomas · 4 ediciones"
-  },
-  "etiquetas": {
-   "entrega": [
-    "portfolio-site",
-    "site",
-    "ferramenta-propria"
-   ],
-   "setor": [
-    "design",
-    "comunicacao",
-    "tecnologia"
-   ],
-   "contexto": [
-    "portfolio",
-    "projeto-independente"
-   ],
-   "competencias": [
-    "direcao-arte",
-    "design-interface",
-    "programacao",
-    "redacao"
-   ]
-  },
-  "link": "https://github.com/henrictrl/henrictrl.github.io",
-  "capa": "assets/projetos/metaprojeto/capa.webp",
-  "resumo": {
-   "pt": "Arquitetura, direção de arte e engenharia de um portfólio vivo para marcas, textos e sistemas interativos.",
-   "en": "Architecture, art direction and engineering of a living portfolio for brands, writing and interactive systems.",
-   "es": "Arquitectura, dirección de arte e ingeniería de un portafolio vivo para marcas, textos y sistemas interactivos."
-  },
-  "dir": "assets/projetos/metaprojeto/",
-  "intro": {
-   "pt": "Trinta e três projetos, oitenta e dois textos culturais e cento e quarenta e quatro publicações conviviam antes em lugares separados. Este site reúne marcas, redação e código sob uma mesma arquitetura estática — neutra na moldura para que cada trabalho assuma a cor, instantânea na troca entre três idiomas e desdobrada em quatro edições de carreira.",
-   "en": "Thirty-three projects, eighty-two cultural essays and one hundred and forty-four social posts previously lived in separate places. This site brings brand systems, writing and code under a single static architecture — neutral in its frame so each work owns the color, instant across three languages, and tailored into four career editions.",
-   "es": "Treinta y tres proyectos, ochenta y dos textos culturales y ciento cuarenta y cuatro publicaciones convivían antes en lugares separados. Este sitio reúne marcas, redacción y código bajo una misma arquitectura estática — neutra en el marco para que cada trabajo asuma el color, instantánea entre tres idiomas y desplegada en cuatro ediciones profesionales."
-  },
-  "telas": [],
-  "secoes": [],
-  "shots": [],
-  "oculto": true
  },
  {
   "slug": "tesoura",

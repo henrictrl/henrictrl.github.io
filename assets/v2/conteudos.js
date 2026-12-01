@@ -37,10 +37,11 @@
   var PJ_TECH = { basement: 1, pixelar: 1, metaprojeto: 1, 'fellipe-gualberto': 1, inspirit: 1, rino: 1, 'nova-rio-branco': 1 };
 
   var PJ_DATE = {
+    'metaprojeto': '2026-12-01',
     'basement': '2026-11-23', 'desvendando': '2026-11-15', 'optica-leopoldina': '2026-10-25',
     'rino': '2026-09-20', 'equity360': '2026-08-20', 'fellipe-gualberto': '2026-07-20',
     'inspirit': '2026-06-20', 'pixelar': '2026-05-20', 'festa-da-polenta': '2026-04-20',
-    'metaprojeto': '2026-03-20', 'tesoura': '2026-02-20', 'persona': '2026-01-20',
+    'tesoura': '2026-02-20', 'persona': '2026-01-20',
     'nova-rio-branco': '2025-11-01',
     'classic-tattoo': '2024-12-01', 'congresso-extensao': '2024-11-01', 'interserv': '2024-10-01',
     'nupe': '2024-09-01', 'ocupacao-unesp-negra': '2024-08-01', 'proec': '2024-07-01',

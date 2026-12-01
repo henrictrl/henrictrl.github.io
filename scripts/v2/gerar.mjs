@@ -194,7 +194,7 @@ const ALIAS = { 'rino-site': 'rino-cores', 'o-hobbit': 'hobbit', 'metaprojeto': 
 const pslug = (p) => ALIAS[p.slug] || p.slug;
 const projHref = (p, l) => `${PRE[l]}/projetos/${pslug(p)}/`;
 // lista e ordem da página Projetos do site oficial (Rino: peças fica dentro do case Rino)
-const OFICIAL = ['basement', 'desvendando', 'optica-leopoldina', 'rino', 'equity360', 'fellipe-gualberto', 'inspirit', 'pixelar', 'festa-da-polenta', 'metaprojeto', 'tesoura', 'persona', 'nova-rio-branco', 'classic-tattoo', 'congresso-extensao', 'interserv', 'nupe', 'ocupacao-unesp-negra', 'proec', 'encontro-direitos-humanos', 'copa-girlpower', 'oficina-gestao-projetos', 'sollaris', 'csunesp', 'mostra-saude-mental', 'prisma-brandbook', 'prisma-proposta', 'rd-cultural', 'ntaps', 'cminds', 'rp-40-anos', 'setembro-amarelo', 'encantos-do-brasil'];
+const OFICIAL = ['metaprojeto', 'basement', 'desvendando', 'optica-leopoldina', 'rino', 'equity360', 'fellipe-gualberto', 'inspirit', 'pixelar', 'festa-da-polenta', 'tesoura', 'persona', 'nova-rio-branco', 'classic-tattoo', 'congresso-extensao', 'interserv', 'nupe', 'ocupacao-unesp-negra', 'proec', 'encontro-direitos-humanos', 'copa-girlpower', 'oficina-gestao-projetos', 'sollaris', 'csunesp', 'mostra-saude-mental', 'prisma-brandbook', 'prisma-proposta', 'rd-cultural', 'ntaps', 'cminds', 'rp-40-anos', 'setembro-amarelo', 'encantos-do-brasil'];
 const visible = OFICIAL.map((s) => PROJ.find((p) => p.slug === s)).filter(Boolean);
 const LINKED = { 'rino-pecas': 'rino' }; // projeto vinculado → case que o recebe (capítulo Peças)
 const SPA = ['dash-geral']; // páginas que continuam no app oficial
