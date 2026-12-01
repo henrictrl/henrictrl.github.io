@@ -32,23 +32,6 @@
       { "hex": "#111111", "on": "#FFFFFF", "var": "--ink", "n": { "pt": "Tinta principal", "en": "Primary ink", "es": "Tinta principal" } },
       { "hex": "#121212", "on": "#EDEDED", "var": "dark --white", "n": { "pt": "Fundo noturno (18h–6h)", "en": "Night surface (6pm–6am)", "es": "Fondo nocturno (18h–6h)" } }
     ],
-    "simTitle": { "pt": "A cor pertence ao projeto", "en": "Color belongs to the project", "es": "El color pertenece al proyecto" },
-    "simDesc": {
-      "pt": "Na compilação, o gerador lê os pixels de cada capa via ffmpeg, extrai o tom dominante e calcula a luminância WCAG do texto. Teste nos projetos reais:",
-      "en": "At build time, the generator samples each cover via ffmpeg, extracts its dominant hue and computes WCAG text luminance. Try it with real projects:",
-      "es": "Al compilar, el generador lee los píxeles de cada portada con ffmpeg, extrae el tono dominante y calcula la luminancia WCAG del texto. Pruébalo con proyectos reales:"
-    },
-    "simDomLabel": { "pt": "Cor dominante", "en": "Dominant color", "es": "Color dominante" },
-    "simOnLabel": { "pt": "Texto calculado", "en": "Computed text", "es": "Texto calculado" },
-    "simCurtain": { "pt": "Cortina + cabeçalho + barra de capítulos assumem o par cromático", "en": "Page curtain + hero + chapter bar inherit the color pair", "es": "Cortina + encabezado + barra de capítulos heredan el par cromático" },
-    "brands": [
-      { "name": "Rino", "c": "#123458", "ct": "#FFFFFF", "chap": { "pt": "02 · Logo e grade 20:9", "en": "02 · Logo & 20:9 grid", "es": "02 · Logo y retícula 20:9" } },
-      { "name": "Sollaris", "c": "#83322A", "ct": "#FFFFFF", "chap": { "pt": "01 · Identidade solar", "en": "01 · Solar identity", "es": "01 · Identidad solar" } },
-      { "name": "Basement", "c": "#EBF7F4", "ct": "#111111", "chap": { "pt": "01 · Operação B2B", "en": "01 · B2B operation", "es": "01 · Operación B2B" } },
-      { "name": "Óptica Leopoldina", "c": "#EDE6DD", "ct": "#111111", "chap": { "pt": "03 · Direção de arte", "en": "03 · Art direction", "es": "03 · Dirección de arte" } },
-      { "name": "Desvendando", "c": "#0000FC", "ct": "#FFFFFF", "chap": { "pt": "01 · Curadoria musical", "en": "01 · Music curation", "es": "01 · Curaduría musical" } },
-      { "name": "Classic Tattoo", "c": "#27272C", "ct": "#FFFFFF", "chap": { "pt": "02 · Estúdio na Califórnia", "en": "02 · California studio", "es": "02 · Estudio en California" } }
-    ],
     "vidCap": {
       "pt": "Gravação real da abertura: o tema acompanha o relógio local (escuro das 18h às 6h, com troca automática de 14 logos para versões claras) e os três idiomas alternam o DOM sem recarregar fotos nem vídeos.",
       "en": "Live capture of the opening: the theme follows the visitor's clock (dark from 6pm to 6am, swapping 14 client logos to light cuts) while all three languages diff the DOM in place without reloading media.",
@@ -67,17 +50,6 @@
       "en": "Full live walkthrough of the home page: draggable 18-brand strip, viewport-gated multi-layer mosaic, scroll-progress timeline and dual cultural works ticker.",
       "es": "Recorrido completo de la portada en vivo: franja arrastrable de 18 marcas, mosaico con capas activadas en pantalla, línea de tiempo progresiva y doble franja de obras."
     },
-    "rowTitle": { "pt": "Geometria do mosaico justificado sem cortes", "en": "Zero-crop justified mosaic geometry", "es": "Geometría del mosaico justificado sin recortes" },
-    "rowDesc": {
-      "pt": "Em vez de forçar formatos diferentes numa grade quadrada, cada peça declara sua razão largura/altura em flex: var(--ar) 1 0. A soma das razões divide a linha com altura idêntica ao pixel. Alterne os formatos:",
-      "en": "Instead of forcing disparate formats into square cells, each piece declares its width/height ratio in flex: var(--ar) 1 0. The sum of ratios splits the row at an exact shared height. Switch ratios:",
-      "es": "En lugar de forzar formatos distintos en celdas cuadradas, cada pieza declara su razón ancho/alto en flex: var(--ar) 1 0. La suma de razones reparte la fila con altura exacta. Cambia las proporciones:"
-    },
-    "presets": [
-      { "label": "3:2 · 3:4 · 3:2", "ars": "1.5,0.75,1.5", "lbs": "3:2 (1.50),3:4 (0.75),3:2 (1.50)" },
-      { "label": "16:9 · 1:1 · 4:5", "ars": "1.778,1,0.8", "lbs": "16:9 (1.78),1:1 (1.00),4:5 (0.80)" },
-      { "label": "4:5 · 16:9 · 4:5", "ars": "0.8,1.778,0.8", "lbs": "4:5 (0.80),16:9 (1.78),4:5 (0.80)" }
-    ],
     "mechanics": [
       {
         "k": { "pt": "12 modelos de capas em código", "en": "12 coded cover models", "es": "12 modelos de portadas en código" },

@@ -2,9 +2,9 @@
   "ch3": {
     "t": { "pt": "Conteúdos e leitura", "en": "Content & reader", "es": "Contenidos y lectura" },
     "lead": {
-      "pt": "Duzentos e cinquenta e oito itens — 32 projetos visíveis, 82 ensaios críticos e 144 publicações sociais — reunidos num único catálogo filtrável, com leitor editorial próprio.",
-      "en": "Two hundred and fifty-eight items — 32 visible projects, 82 critical essays and 144 social posts — unified in one filterable catalog with its own in-page editorial reader.",
-      "es": "Doscientos cincuenta y ocho ítems — 32 proyectos visibles, 82 ensayos críticos y 144 publicaciones sociales — reunidos en un catálogo filtrable con lector editorial propio."
+      "pt": "Duzentos e cinquenta e nove itens — 33 projetos, 82 ensaios críticos e 144 publicações sociais — reunidos num único catálogo filtrável, com leitor editorial próprio.",
+      "en": "Two hundred and fifty-nine items — 33 projects, 82 critical essays and 144 social posts — unified in one filterable catalog with its own in-page editorial reader.",
+      "es": "Doscientos cincuenta y nueve ítems — 33 proyectos, 82 ensayos críticos y 144 publicaciones sociales — reunidos en un catálogo filtrable con lector editorial propio."
     },
     "vidCap": {
       "pt": "Página Conteúdos em uso real: alternância entre 2 e 5 colunas, filtros cruzados por tipo, coleção (Cabines, Mostra SP, Premiações) e tema, e abertura de artigo externo direto na página.",
@@ -38,49 +38,15 @@
   "ch4": {
     "t": { "pt": "Páginas de projeto", "en": "Project cases", "es": "Páginas de proyecto" },
     "lead": {
-      "pt": "Nem todo trabalho cabe na mesma fôrma. O gerador combina quatro arquétipos de página — de manuais vivos em SVG e ferramentas WebGL a operações de conteúdo com métricas verificáveis.",
-      "en": "Not every project fits one mold. The generator combines four case archetypes — from live SVG brand manuals and WebGL tools to ongoing content operations with verifiable metrics.",
-      "es": "No todo trabajo cabe en el mismo molde. El generador combina cuatro arquetipos de caso — desde manuales vivos en SVG y herramientas WebGL hasta operaciones de contenido con métricas reales."
+      "pt": "Nem todo trabalho cabe na mesma fôrma. Cada página de projeto adapta sua estrutura à natureza da entrega — de manuais vivos em SVG e ferramentas WebGL a operações de conteúdo com métricas verificáveis.",
+      "en": "Not every project fits one mold. Each project page adapts its layout to the nature of the work — from live SVG brand manuals and WebGL tools to ongoing content operations with verifiable metrics.",
+      "es": "No todo trabajo cabe en el mismo molde. Cada página de proyecto adapta su estructura a la naturaleza de la entrega — desde manuales vivos en SVG y herramientas WebGL hasta operaciones de contenido con métricas reales."
     },
     "vidCap": {
       "pt": "Case da Rino em execução: grade geométrica 20:9 acionável por botão, espécimes variáveis editáveis em tempo real e padrões vetoriais sensíveis ao cursor.",
       "en": "Rino case live: toggleable 20:9 construction grid, real-time editable variable type specimens and cursor-reactive vector brand patterns.",
       "es": "Caso de Rino en vivo: retícula geométrica 20:9 activable, especímenes variables editables en tiempo real y patrones vectoriales sensibles al cursor."
-    },
-    "archetypes": [
-      {
-        "tag": { "pt": "Manual vivo em código", "en": "Live coded brand manual", "es": "Manual vivo en código" },
-        "t": "Rino",
-        "d": { "pt": "Substitui lâminas estáticas por vetores reais do manual, grade construtiva 20:9 interativa, testes de tipografia e amostras clicáveis em HEX, CMYK e Pantone.", "en": "Replaces flat slides with true brand vectors, an interactive 20:9 construction grid, live type testers and click-to-copy HEX, CMYK and Pantone swatches.", "es": "Sustituye láminas fijas por vectores reales, retícula constructiva 20:9 interactiva, pruebas tipográficas y muestras copiables en HEX, CMYK y Pantone." },
-        "href": "/projetos/rino/",
-        "c": "#123458",
-        "ct": "#FFFFFF"
-      },
-      {
-        "tag": { "pt": "Operação B2B, métricas e gráfica", "en": "B2B operation, metrics & print", "es": "Operación B2B, métricas e impresos" },
-        "t": "Basement",
-        "d": { "pt": "Cruza carrosséis reais arrastáveis, contadores de engajamento da conta e desdobramentos impressos para eventos corporativos.", "en": "Combines draggable multi-slide carousels, account engagement counters and print collateral for corporate events.", "es": "Cruza carruseles reales arrastrables, contadores de interacción de la cuenta y piezas impresas para eventos corporativos." },
-        "href": "/projetos/basement/",
-        "c": "#EBF7F4",
-        "ct": "#111111"
-      },
-      {
-        "tag": { "pt": "Aplicação própria em WebGL", "en": "Custom WebGL application", "es": "Aplicación propia en WebGL" },
-        "t": "Pixelar",
-        "d": { "pt": "Embute a ferramenta funcionando ao vivo dentro da página de projeto, permitindo processar imagens e vídeo direto no navegador.", "en": "Embeds the live working tool right inside the project page, letting visitors process images and video directly in the browser.", "es": "Integra la herramienta funcionando en vivo dentro del caso, permitiendo procesar imágenes y video directo en el navegador." },
-        "href": "/projetos/pixelar/",
-        "c": "#1F1F1F",
-        "ct": "#FFFFFF"
-      },
-      {
-        "tag": { "pt": "Painel transversal de dados", "en": "Cross-account data dashboard", "es": "Panel transversal de datos" },
-        "t": { "pt": "Visão geral", "en": "Overview dashboard", "es": "Visión general" },
-        "d": { "pt": "Soma 37.766 seguidores, 14.507 curtidas visíveis e 487 slides publicados em dez contas entre 2022 e 2026 com gráficos interativos.", "en": "Aggregates 37,766 followers, 14,507 visible likes and 487 slides across ten accounts from 2022 to 2026 with interactive charts.", "es": "Suma 37.766 seguidores, 14.507 me gusta visibles y 487 diapositivas en diez cuentas entre 2022 y 2026 con gráficos interactivos." },
-        "href": "/projetos/visao-geral/",
-        "c": "#1D70D6",
-        "ct": "#FFFFFF"
-      }
-    ]
+    }
   },
   "ch5": {
     "t": { "pt": "Sobre, física e celular", "en": "About, physics & mobile", "es": "Sobre mí, física y móvil" },
@@ -170,5 +136,38 @@
         "d": { "pt": "Zero frameworks, respeito integral a prefers-reduced-motion e ?nomotion, e estatísticas sem cookies via GoatCounter.", "en": "Zero frameworks, full support for prefers-reduced-motion and ?nomotion, and cookie-free analytics via GoatCounter.", "es": "Cero frameworks, respeto total a prefers-reduced-motion y ?nomotion, y analítica sin cookies con GoatCounter." }
       }
     ]
+  },
+  "coda": {
+    "kicker": { "pt": "Colofão · 2022–2026", "en": "Colophon · 2022–2026", "es": "Colofón · 2022–2026" },
+    "dim": {
+      "pt": "Quatro anos de repertório reunidos",
+      "en": "Four years of work gathered",
+      "es": "Cuatro años de trayectoria reunidos"
+    },
+    "ink": {
+      "pt": "em um sistema próprio, aberto e em evolução contínua.",
+      "en": "into an independent, open and continuously evolving system.",
+      "es": "en un sistema propio, abierto y en evolución continua."
+    },
+    "body": {
+      "pt": "Mais do que uma vitrine estática, este portfólio funciona como ferramenta editorial diária: cada novo projeto, crítica ou publicação entra nos módulos de dados e recompila páginas, traduções, índices e cartões de compartilhamento em segundos — preservando autoria integral sobre forma, velocidade e memória do trabalho.",
+      "en": "More than a static showcase, this portfolio serves as a daily editorial tool: every new project, essay or social piece enters the data modules and recompiles pages, translations, indexes and social cards in seconds — keeping full authorship over form, speed and long-term archive.",
+      "es": "Más que una vitrina estática, este portafolio funciona como herramienta editorial diaria: cada nuevo proyecto, crítica o publicación entra en los módulos de datos y recompila páginas, traducciones, índices y tarjetas sociales en segundos — manteniendo autoría total sobre forma, velocidad y archivo."
+    },
+    "stats": [
+      { "n": 33, "l": { "pt": "projetos publicados", "en": "published projects", "es": "proyectos publicados" } },
+      { "n": 82, "l": { "pt": "textos e críticas", "en": "critical essays", "es": "textos y críticas" } },
+      { "n": 144, "l": { "pt": "publicações sociais", "en": "social posts", "es": "publicaciones sociales" } },
+      { "n": 354, "l": { "pt": "rotas estáticas", "en": "static routes", "es": "rutas estáticas" } },
+      { "n": 3, "l": { "pt": "idiomas sincronizados", "en": "synced languages", "es": "idiomas sincronizados" } },
+      { "n": 0, "l": { "pt": "dependências externas", "en": "runtime dependencies", "es": "dependencias externas" } }
+    ],
+    "spec": {
+      "pt": "Inter Variable · HTML, CSS e JS autorais · GitHub Pages",
+      "en": "Inter Variable · Custom HTML, CSS & JS · GitHub Pages",
+      "es": "Inter Variable · HTML, CSS y JS propios · GitHub Pages"
+    },
+    "repoBtn": { "pt": "Código-fonte no GitHub", "en": "Source code on GitHub", "es": "Código fuente en GitHub" },
+    "exploreBtn": { "pt": "Explorar catálogo completo", "en": "Explore full catalog", "es": "Explorar catálogo completo" }
   }
 }

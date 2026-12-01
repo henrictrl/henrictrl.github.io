@@ -1,5 +1,5 @@
 /* Case Este portfólio (/projetos/portfolio/): apresentação viva página a página com vídeos reais,
-   simuladores interativos de tipografia, cor dominante, mosaico justificado e recortes de carreira. */
+   espécime tipográfico interativo, recortes de carreira e colofão de encerramento. */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -56,21 +56,9 @@ export default {
             <p class="mp-spec__note">${esc(tx(D.ch1.specNote, l))}</p>
           </div>
         </div>
-        <div class="mp-split2">
-          <div data-reveal>
-            <h3 class="mp-sub">${esc(tx(D.ch1.tokTitle, l))}</h3>
-            <div class="mp-toks">${D.ch1.tokens.map((tk) => `<button class="mp-tok" type="button" style="background:${tk.hex};color:${tk.on}" data-copy="${tk.hex}" data-copy-msg="${tk.hex} ${esc(tx(D.copied, l))}"><span class="mp-tok__n">${esc(tx(tk.n, l))}</span><span class="mp-tok__m"><b>${tk.hex}</b><span>${tk.var}</span></span></button>`).join('')}</div>
-          </div>
-          <div class="mp-sim" data-reveal>
-            <div><h3 class="mp-sub">${esc(tx(D.ch1.simTitle, l))}</h3><p class="mp-p">${esc(tx(D.ch1.simDesc, l))}</p></div>
-            <div class="mp-pills" data-mp-brand="mp-brand-stage">${D.ch1.brands.map((b, i) => `<button class="mp-pill" type="button" aria-pressed="${i === 0}" data-c="${b.c}" data-ct="${b.ct}" data-name="${esc(b.name)}" data-chap="${esc(tx(b.chap, l))}"><i style="background:${b.c}"></i><span>${esc(b.name)}</span></button>`).join('')}</div>
-            <div class="mp-stage" id="mp-brand-stage">
-              <div class="mp-stage__top">
-                <div class="mp-stage__row"><b class="mp-stage__name" data-mp-name>${esc(D.ch1.brands[0].name)}</b><span class="mp-stage__codes"><span>${esc(tx(D.ch1.simDomLabel, l))}: <b data-mp-hex>${D.ch1.brands[0].c}</b></span><span>${esc(tx(D.ch1.simOnLabel, l))}: <b data-mp-on>${D.ch1.brands[0].ct}</b></span></span></div>
-              </div>
-              <div class="mp-stage__bar"><span>${esc(tx(D.ch1.simCurtain, l))}</span><span class="mp-stage__chip" data-mp-chap>${esc(tx(D.ch1.brands[0].chap, l))}</span></div>
-            </div>
-          </div>
+        <div data-reveal>
+          <h3 class="mp-sub">${esc(tx(D.ch1.tokTitle, l))}</h3>
+          <div class="mp-toks">${D.ch1.tokens.map((tk) => `<button class="mp-tok" type="button" style="background:${tk.hex};color:${tk.on}" data-copy="${tk.hex}" data-copy-msg="${tk.hex} ${esc(tx(D.copied, l))}"><span class="mp-tok__n">${esc(tx(tk.n, l))}</span><span class="mp-tok__m"><b>${tk.hex}</b><span>${tk.var}</span></span></button>`).join('')}</div>
         </div>
         ${vidFigure({ name: '01-abertura-idiomas', urlLabel: 'henrictrl.github.io · PT / EN / ES + 18h–6h', cap: tx(D.ch1.vidCap, l), l, esc })}
       </div>`
@@ -81,15 +69,6 @@ export default {
       lead: D.ch2.lead,
       html: ({ l, esc }) => `<div class="mp-stack">
         ${vidFigure({ name: '02-inicio-mosaico', urlLabel: 'henrictrl.github.io/ · Início', cap: tx(D.ch2.vidCap, l), l, esc })}
-        <div class="mp-rowdemo" data-reveal>
-          <div><h3 class="mp-sub">${esc(tx(D.ch2.rowTitle, l))}</h3><p class="mp-p">${esc(tx(D.ch2.rowDesc, l))}</p></div>
-          <div class="mp-pills" data-mp-row="mp-jrow">${D.ch2.presets.map((pr, i) => `<button class="mp-pill" type="button" aria-pressed="${i === 0}" data-ars="${pr.ars}" data-lbs="${pr.lbs}">${esc(pr.label)}</button>`).join('')}</div>
-          <div class="mp-jrow" id="mp-jrow">
-            <div class="mp-jtile" data-mp-tile style="--ar:1.5"><img src="/assets/projetos/classic-tattoo/capa.webp" alt="Classic Tattoo" loading="lazy" decoding="async" width="1200" height="800"><b>3:2 (1.50)</b></div>
-            <div class="mp-jtile" data-mp-tile style="--ar:0.75"><img src="/assets/projetos/optica-leopoldina/capa.webp" alt="Óptica Leopoldina" loading="lazy" decoding="async" width="1200" height="800"><b>3:4 (0.75)</b></div>
-            <div class="mp-jtile" data-mp-tile style="--ar:1.5"><img src="/assets/projetos/basement/capa.webp" alt="Basement" loading="lazy" decoding="async" width="1200" height="800"><b>3:2 (1.50)</b></div>
-          </div>
-        </div>
         <div class="mp-cols3">${D.ch2.mechanics.map((m, i) => `<article class="mp-item" data-reveal><span class="mp-item__n">0${i + 1}</span><h3>${esc(tx(m.k, l))}</h3><p>${esc(tx(m.d, l))}</p></article>`).join('')}</div>
       </div>`
     },
@@ -98,7 +77,7 @@ export default {
       t: D.ch3.t,
       lead: D.ch3.lead,
       html: ({ l, esc }) => `<div class="mp-stack">
-        ${vidFigure({ name: '03-conteudos-leitor', urlLabel: 'henrictrl.github.io/conteudos/ · 258 itens + leitor', cap: tx(D.ch3.vidCap, l), l, esc })}
+        ${vidFigure({ name: '03-conteudos-leitor', urlLabel: 'henrictrl.github.io/conteudos/ · 259 itens + leitor', cap: tx(D.ch3.vidCap, l), l, esc })}
         <div data-reveal>
           <h3 class="mp-sub">${esc(tx(D.ch3.algTitle, l))}</h3>
           <p class="mp-p">${esc(tx(D.ch3.algDesc, l))}</p>
@@ -110,19 +89,8 @@ export default {
       id: 'cases',
       t: D.ch4.t,
       lead: D.ch4.lead,
-      html: ({ l, esc, I }) => `<div class="mp-stack">
+      html: ({ l, esc }) => `<div class="mp-stack">
         ${vidFigure({ name: '04-cases-vivos', urlLabel: 'henrictrl.github.io/projetos/rino/ · Manual interativo', cap: tx(D.ch4.vidCap, l), l, esc })}
-        <div class="mp-cases">${D.ch4.archetypes.map((a) => {
-          const title = tx(a.t, l), href = `${PRE[l]}${a.href}`;
-          return `<a class="mp-case" href="${href}" data-tr="${esc(title)}" data-c="${a.c}" data-ct="${a.ct}" data-reveal>
-            <div>
-              <div class="mp-case__top"><span class="mp-case__tag">${esc(tx(a.tag, l))}</span><i class="mp-case__dot" style="background:${a.c}"></i></div>
-              <h3>${esc(title)}</h3>
-              <p>${esc(tx(a.d, l))}</p>
-            </div>
-            <span class="mp-case__lk"><span>${esc(tx(D.openLive, l))}</span>${I.arrow}</span>
-          </a>`;
-        }).join('')}</div>
       </div>`
     },
     {
@@ -138,7 +106,7 @@ export default {
       id: 'arquitetura',
       t: D.ch6.t,
       lead: D.ch6.lead,
-      html: ({ l, esc, I }) => `<div class="mp-stack">
+      html: ({ l, esc, I, u }) => `<div class="mp-stack">
         <div class="mp-edbox" data-reveal>
           <div><h3 class="mp-sub">${esc(tx(D.ch6.edTitle, l))}</h3><p class="mp-p">${esc(tx(D.ch6.edDesc, l))}</p></div>
           <div class="mp-pills" role="tablist" data-tabs>${D.ch6.editions.map((ed, i) => `<button class="mp-pill" type="button" role="tab" id="mp-tab-${ed.id}" aria-controls="mp-pan-${ed.id}" aria-selected="${i === 0}">${esc(tx(ed.tab, l))}</button>`).join('')}</div>
@@ -158,6 +126,23 @@ export default {
           <h3 class="mp-sub">${esc(tx(D.ch6.pipeTitle, l))}</h3>
           <div class="mp-pipe">${D.ch6.pipe.map((st) => `<article class="mp-pstep"><code>${esc(st.step)}</code><h4>${esc(tx(st.t, l))}</h4><p>${esc(tx(st.d, l))}</p></article>`).join('')}</div>
         </div>
+        <aside class="mp-coda" data-reveal aria-labelledby="mp-coda-t">
+          <div class="mp-coda__top">
+            <div>
+              <p class="mp-coda__kicker">${esc(tx(D.coda.kicker, l))}</p>
+              <h3 class="mp-coda__title" id="mp-coda-t"><span class="dim">${esc(tx(D.coda.dim, l))}</span> ${esc(tx(D.coda.ink, l))}</h3>
+            </div>
+            <p class="mp-coda__body">${esc(tx(D.coda.body, l))}</p>
+          </div>
+          <div class="mp-coda__stats">${D.coda.stats.map((s) => `<div class="mp-cstat"><b data-count="${s.n}">${s.n}</b><span>${esc(tx(s.l, l))}</span></div>`).join('')}</div>
+          <div class="mp-coda__foot">
+            <p class="mp-coda__spec">${esc(tx(D.coda.spec, l))}</p>
+            <div class="mp-coda__acts">
+              <a class="mp-coda__btn mp-coda__btn--pri" href="${PRE[l]}/conteudos/" data-tr="${esc(u('nav_art'))}"><span>${esc(tx(D.coda.exploreBtn, l))}</span>${I.arrow}</a>
+              <a class="mp-coda__btn mp-coda__btn--sec" href="https://github.com/henrictrl/henrictrl.github.io" target="_blank" rel="noopener"><span>${esc(tx(D.coda.repoBtn, l))}</span>${I.ext}</a>
+            </div>
+          </div>
+        </aside>
       </div>`
     }
   ]
