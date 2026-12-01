@@ -5,6 +5,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const SIL = (() => { try { const s = fs.readFileSync(path.join(ROOT, 'assets/v2/img/rino-silhueta.svg'), 'utf8'); return { d: /d="([^"]+)"/.exec(s)[1], vb: /viewBox="([^"]+)"/.exec(s)[1] }; } catch (e) { return { d: '', vb: '0 0 868 400' }; } })();
+/* Marca oficial: vetores convertidos dos arquivos de Entrega final (Affinity). NUNCA redesenhar silhueta ou assinatura. */
+const VEC = (f) => { try { const s = fs.readFileSync(path.join(ROOT, 'assets/v2/img/' + f), 'utf8'); return { vb: /viewBox="([^"]+)"/.exec(s)[1], d: [...s.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]) }; } catch (e) { return { vb: '0 0 1 1', d: [] }; } };
+const WORD = VEC('rino-tipografico.svg'), LOCK = VEC('rino-assinatura.svg');
+const art = (v, cls = '') => `<svg class="${cls}" viewBox="${v.vb}" aria-hidden="true">${v.d.map((d) => `<path fill="currentColor" d="${d}"/>`).join('')}</svg>`;
 const sil = (cls = '', fill = 'currentColor') => `<svg class="${cls}" viewBox="${SIL.vb}" aria-hidden="true"><path fill="${fill}" d="${SIL.d}"/></svg>`;
 const silURI = (fill, pad = 0) => { const [x, y, w, h] = SIL.vb.split(' ').map(Number); const vb = `${x - pad} ${y - pad} ${w + pad * 2} ${h + pad * 2}`; return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='${vb}'><path fill='${fill}' d='${SIL.d}'/></svg>`)}")`; };
 
@@ -75,9 +79,8 @@ export default {
 .rz{font-family:'Zalando Sans SemiExpanded',sans-serif}.ro{font-family:'Outfit',sans-serif}
 .r-cover{position:absolute;inset:0;display:grid;place-items:center;background:#123458;color:#F1EFEC;overflow:hidden}
 .r-cover__lock{position:relative;display:flex;align-items:center;gap:clamp(14px,2.4vw,36px)}
-.r-cover__word{font:800 clamp(2.6rem,9vw,8rem)/1 'Zalando Sans SemiExpanded',sans-serif;letter-spacing:-.01em}
-.r-cover__sil{width:clamp(110px,22vw,320px);height:auto;color:#F1EFEC}
-@media (prefers-reduced-motion:no-preference){html.js .r-cover__sil{animation:r-walk 1.4s var(--ease) .7s both}html.js .r-cover__word{animation:pop 1s var(--ease) .5s both}}
+.r-cover__logo{width:clamp(240px,62vw,900px);height:auto;color:#F1EFEC}
+@media (prefers-reduced-motion:no-preference){html.js .r-cover__logo{animation:pop 1s var(--ease) .5s both}}
 @keyframes r-walk{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
 .r-defs{border-top:1px solid var(--line)}
 .r-defs div{display:grid;grid-template-columns:minmax(90px,1fr) 3fr;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
@@ -104,7 +107,7 @@ export default {
 .is-grid .r-sil{opacity:.86}
 .r-g line{transition-delay:calc(var(--k,0)*12ms)}
 .r-word{position:relative;display:inline-block;font:800 clamp(3rem,24cqi,13rem)/.8 'Zalando Sans SemiExpanded',sans-serif;color:#3A5674;letter-spacing:.02em;padding:.08em 0}
-.r-word__g{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;background:repeating-linear-gradient(90deg,transparent 0 calc(var(--m) - 1px),#F2541B calc(var(--m) - 1px) var(--m));-webkit-mask:linear-gradient(#000,#000);border-block:1.5px solid #F2541B}
+.r-word__svg{display:block;height:.72em;width:auto}.r-word__g{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s;background:repeating-linear-gradient(90deg,transparent 0 calc(var(--m) - 1px),#F2541B calc(var(--m) - 1px) var(--m));-webkit-mask:linear-gradient(#000,#000);border-block:1.5px solid #F2541B}
 .is-grid .r-word__g{opacity:.55}
 .r-toggle{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:10px 16px;border-radius:999px;border:1.5px solid #123458;background:transparent;color:#123458;font:600 14px/1 var(--f-body);cursor:pointer}
 .r-toggle[aria-pressed="true"]{background:#123458;color:#F1EFEC}
@@ -146,16 +149,16 @@ export default {
 .r-pat__l{position:absolute;left:14px;bottom:14px;padding:7px 12px;border-radius:999px;background:#F1EFEC;color:#123458;font:600 12px/1 var(--f-body);z-index:1}
 .r-pat__bg{position:absolute;inset:-12%;transform:translate3d(calc(var(--mx,0)*-40px),calc(var(--my,0)*-40px),0);transition:transform .9s var(--ease)}
 .r-pat--s .r-pat__bg{background:${silURI('#3A5674', 170)} 0 0/150px 92px repeat,${silURI('#3A5674', 170)} 75px 46px/150px 92px repeat,#123458}
-.r-pat--m .r-pat__bg{display:grid;align-content:start;gap:14px;padding-top:10px;background:#F1EFEC;color:#C3CAD4}.r-pat--m .r-pat__bg div{display:flex;gap:26px;align-items:center;white-space:nowrap;font:800 30px/1 'Zalando Sans SemiExpanded',sans-serif;letter-spacing:.04em}.r-pat--m .r-pat__bg div:nth-child(even){transform:translateX(-50px)}.r-pat--m svg{width:72px;height:34px;flex:none}
+.r-pat--m .r-pat__bg{display:grid;align-content:start;gap:14px;padding-top:10px;background:#F1EFEC;color:#C3CAD4}.r-pat--m .r-pat__bg div{display:flex;gap:26px;align-items:center;white-space:nowrap;font:800 30px/1 'Zalando Sans SemiExpanded',sans-serif;letter-spacing:.04em}.r-pat--m .r-pat__bg div:nth-child(even){transform:translateX(-50px)}.r-pat--m svg{width:72px;height:34px;flex:none}.r-pat--m svg.r-pat__w{width:73px;height:22px}
 .r-pat--t .r-pat__bg{display:grid;align-content:start;gap:2px;color:#3A5674;font:800 34px/1 'Zalando Sans SemiExpanded',sans-serif;white-space:nowrap;letter-spacing:.06em;background:#2B2B2B}
-.r-pat--t .r-pat__bg span:nth-child(odd){transform:translateX(-46px)}
+.r-pat--t .r-pat__bg span:nth-child(odd){transform:translateX(-46px)}.r-pat--t .r-pat__bg span{display:flex;gap:20px;padding-block:5px}.r-pat--t svg.r-pat__w{width:80px;height:24px;flex:none}
 .r-small{margin-top:clamp(40px,5vw,72px)}
 .r-navy{color:#123458}
 html[data-theme=dark] .r-navy,html[data-theme=dark] .r-defs dd,html[data-theme=dark] .r-cols h4{color:#B9C7D8}
 html[data-theme=dark] .r-toggle{color:#B9C7D8;border-color:#B9C7D8}html[data-theme=dark] .r-toggle[aria-pressed=true]{background:#B9C7D8;color:#123458}
 html[data-theme=dark] .r-card{background:#1a1a1a}html[data-theme=dark] .r-tabs [role=tab]{color:#B9C7D8;border-color:#B9C7D8}html[data-theme=dark] .r-tabs [aria-selected=true]{background:#B9C7D8;color:#123458}
 </style>`,
-  cover: (c) => `<div class="r-cover"><div class="r-cover__lock" role="img" aria-label="Rino"><span class="r-cover__word">RINO</span>${sil('r-cover__sil')}</div></div>`,
+  cover: (c) => `<div class="r-cover"><div class="r-cover__lock" role="img" aria-label="Rino">${art(LOCK, 'r-cover__logo')}</div></div>`,
   /* Capítulo extra: mockups da marca aplicada (fotos de produto), entre os capítulos do manual e Peças */
   extra: [{
     id: 'aplicacoes',
@@ -201,7 +204,7 @@ html[data-theme=dark] .r-card{background:#1a1a1a}html[data-theme=dark] .r-tabs [
   <button class="r-toggle" type="button" data-toggle-class="is-grid" data-target="#r-sym" aria-pressed="false"><i></i>${tx(L.grid, l)}</button></div>
 </div>
 <div class="r-sym r-small" id="r-word">
-  <div class="r-stage" data-reveal style="text-align:center;padding-block:clamp(40px,7vw,90px)"><span class="r-word" style="--m:.155em">RINO<span class="r-word__g" aria-hidden="true"></span></span></div>
+  <div class="r-stage" data-reveal style="text-align:center;padding-block:clamp(40px,7vw,90px)"><span class="r-word" style="--m:.163em">${art(WORD, 'r-word__svg')}<span class="r-word__g" aria-hidden="true"></span></span></div>
   <div data-reveal><h3 class="h3 r-navy">${tx(L.assin, l)}</h3><p class="chapter__d" style="margin-top:14px">${tx(L.assinD, l)}</p>
   <button class="r-toggle" type="button" data-toggle-class="is-grid" data-target="#r-word" aria-pressed="false"><i></i>${tx(L.grid, l)}</button></div>
 </div>
@@ -244,8 +247,8 @@ html[data-theme=dark] .r-card{background:#1a1a1a}html[data-theme=dark] .r-tabs [
     'Elementos': ({ l, gallery }) => `
 <div class="r-pats">
   <div class="r-pat r-pat--s" data-pattern-move data-reveal><div class="r-pat__bg" aria-hidden="true"></div><span class="r-pat__l">${tx(L.padN[0], l)}</span></div>
-  <div class="r-pat r-pat--t" data-pattern-move data-reveal><div class="r-pat__bg" aria-hidden="true">${Array.from({ length: 9 }, () => `<span>${'RINO '.repeat(14)}</span>`).join('')}</div><span class="r-pat__l">${tx(L.padN[1], l)}</span></div>
-  <div class="r-pat r-pat--m" data-pattern-move data-reveal><div class="r-pat__bg" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><symbol id="r-s" viewBox="${SIL.vb}"><path fill="currentColor" d="${SIL.d}"/></symbol></svg>${Array.from({ length: 8 }, (_, r) => `<div>${Array.from({ length: 9 }, (_, k) => (k + r) % 2 ? '<span>RINO</span>' : '<svg><use href="#r-s"/></svg>').join('')}</div>`).join('')}</div><span class="r-pat__l">${tx(L.padN[2], l)}</span></div>
+  <div class="r-pat r-pat--t" data-pattern-move data-reveal><div class="r-pat__bg" aria-hidden="true">${Array.from({ length: 9 }, () => `<span>${'<svg class="r-pat__w"><use href="#r-w"/></svg>'.repeat(14)}</span>`).join('')}</div><span class="r-pat__l">${tx(L.padN[1], l)}</span></div>
+  <div class="r-pat r-pat--m" data-pattern-move data-reveal><div class="r-pat__bg" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><symbol id="r-s" viewBox="${SIL.vb}"><path fill="currentColor" d="${SIL.d}"/></symbol><symbol id="r-w" viewBox="${WORD.vb}">${WORD.d.map((d) => `<path fill="currentColor" d="${d}"/>`).join('')}</symbol></svg>${Array.from({ length: 8 }, (_, r) => `<div>${Array.from({ length: 9 }, (_, k) => (k + r) % 2 ? '<svg class="r-pat__w"><use href="#r-w"/></svg>' : '<svg><use href="#r-s"/></svg>').join('')}</div>`).join('')}</div><span class="r-pat__l">${tx(L.padN[2], l)}</span></div>
 </div>
 <div class="r-small"><p style="margin-bottom:20px;font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">${tx(L.tex, l)}</p>${gallery(31, 35, 'el', { pairFirst: true })}</div>`
   }
