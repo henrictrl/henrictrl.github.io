@@ -399,6 +399,11 @@ html[data-theme="dark"] .chapter__n { color: var(--gray-500); }
 .nextp__title { display: inline-flex; align-items: center; gap: .2em; font-size: clamp(2.4rem, 7vw, 5.4rem); font-weight: 500; line-height: .95; letter-spacing: -0.05em; }
 .nextp__title .i-arrow { width: .6em; height: .6em; transition: transform .6s var(--ease); }
 .nextp:hover .nextp__title .i-arrow { transform: translateX(16px); }
+/* próximo projeto com logo: altura óptica por marca (--h, a mesma da faixa de logos) */
+.nextp__title--logo { gap: clamp(14px, 2vw, 28px); max-width: 100%; }
+.nextp__logo { display: block; height: calc(var(--h) * 1.05px); max-width: 78vw; background: currentColor; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+.nextp__img { display: block; height: calc(var(--h) * 1.5px); width: auto; max-width: 78vw; }
+@media (min-width: 768px) { .nextp__logo { height: calc(var(--h) * 1.7px); } .nextp__img { height: calc(var(--h) * 2.2px); } }
 
 /* Página de artigo */
 .art { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding-bottom: calc(var(--space-y) / 2); }

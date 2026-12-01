@@ -74,7 +74,6 @@ export default {
 @font-face{font-family:'Outfit';font-display:swap;font-weight:100 900;src:url(/assets/fonts/outfit-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF}
 .rz{font-family:'Zalando Sans SemiExpanded',sans-serif}.ro{font-family:'Outfit',sans-serif}
 .r-cover{position:absolute;inset:0;display:grid;place-items:center;background:#123458;color:#F1EFEC;overflow:hidden}
-.r-cover__pat{position:absolute;inset:-10%;background:${silURI('#3A5674')} 0 0/120px 56px;opacity:.35;transform:translate3d(calc(var(--mx,0)*-30px),calc(var(--my,0)*-30px),0) rotate(-6deg);transition:transform .8s var(--ease)}
 .r-cover__lock{position:relative;display:flex;align-items:center;gap:clamp(14px,2.4vw,36px)}
 .r-cover__word{font:800 clamp(2.6rem,9vw,8rem)/1 'Zalando Sans SemiExpanded',sans-serif;letter-spacing:-.01em}
 .r-cover__sil{width:clamp(110px,22vw,320px);height:auto;color:#F1EFEC}
@@ -156,7 +155,26 @@ html[data-theme=dark] .r-navy,html[data-theme=dark] .r-defs dd,html[data-theme=d
 html[data-theme=dark] .r-toggle{color:#B9C7D8;border-color:#B9C7D8}html[data-theme=dark] .r-toggle[aria-pressed=true]{background:#B9C7D8;color:#123458}
 html[data-theme=dark] .r-card{background:#1a1a1a}html[data-theme=dark] .r-tabs [role=tab]{color:#B9C7D8;border-color:#B9C7D8}html[data-theme=dark] .r-tabs [aria-selected=true]{background:#B9C7D8;color:#123458}
 </style>`,
-  cover: (c) => `<div class="r-cover" data-pattern-move><div class="r-cover__pat" aria-hidden="true"></div><div class="r-cover__lock" role="img" aria-label="Rino"><span class="r-cover__word">RINO</span>${sil('r-cover__sil')}</div></div>`,
+  cover: (c) => `<div class="r-cover"><div class="r-cover__lock" role="img" aria-label="Rino"><span class="r-cover__word">RINO</span>${sil('r-cover__sil')}</div></div>`,
+  /* Capítulo extra: mockups da marca aplicada (fotos de produto), entre os capítulos do manual e Peças */
+  extra: [{
+    id: 'aplicacoes',
+    t: { pt: 'Aplicações', en: 'Applications', es: 'Aplicaciones' },
+    lead: { pt: 'Mockups de vestuário, brindes e do kit de fim de ano com a marca aplicada.', en: 'Mockups of apparel, giveaways and the year-end kit with the brand applied.', es: 'Mockups de vestuario, regalos corporativos y el kit de fin de año con la marca aplicada.' },
+    html: ({ l, esc }) => {
+      const M = [
+        ['kit-natal', 1920, 1080, { pt: 'Kit de Natal', en: 'Christmas kit', es: 'Kit de Navidad' }],
+        ['caderno', 1920, 1080, { pt: 'Caderno', en: 'Notebook', es: 'Cuaderno' }],
+        ['polos', 1920, 1080, { pt: 'Camisas polo', en: 'Polo shirts', es: 'Camisas polo' }],
+        ['bones', 1920, 1080, { pt: 'Bonés', en: 'Caps', es: 'Gorras' }],
+        ['sacolas', 1920, 1080, { pt: 'Sacolas', en: 'Tote bags', es: 'Bolsas' }],
+        ['garrafas', 1528, 1080, { pt: 'Garrafas', en: 'Bottles', es: 'Botellas' }]
+      ];
+      const fig = ([f, w, h, t], i) => { const src = `/assets/projetos/rino/mockups/${f}.webp`, n = esc(tx(t, l)); return `<figure class="ed__fig" data-reveal><button class="ed__btn" type="button" data-zoom data-lb-g="apl" data-src="${src}" data-cap="${n}"><img src="${src}" alt="${n}" loading="lazy" decoding="async" width="${w}" height="${h}"></button><figcaption class="ed__cap"><span>${String(i + 1).padStart(2, '0')}</span><b>${n}</b></figcaption></figure>`; };
+      let o = ''; for (let i = 0; i < M.length; i += 2) o += `<div class="ed__row ed__row--2">${fig(M[i], i)}${fig(M[i + 1], i + 1)}</div>`;
+      return `<div class="ed">${o}</div>`;
+    }
+  }],
   leads: {
     'Quem somos': L.defsLead, 'Logo': { pt: 'O sistema tem símbolo (silhueta), assinatura tipográfica e quatro arranjos para formatos diferentes.', en: 'The system has a symbol (silhouette), a wordmark and four lockups for different formats.', es: 'El sistema tiene símbolo (silueta), firma tipográfica y cuatro composiciones para distintos formatos.' },
     'Tipografia': L.tipoLead, 'Cor': L.corLead, 'Elementos': L.padD

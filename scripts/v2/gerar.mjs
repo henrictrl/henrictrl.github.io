@@ -192,6 +192,18 @@ const I = {
 /* ---------- Projetos: normalização ---------- */
 const ALIAS = { 'rino-site': 'rino-cores', 'o-hobbit': 'hobbit', 'metaprojeto': 'portfolio', 'dash-geral': 'visao-geral' }; // endereços já publicados
 const pslug = (p) => ALIAS[p.slug] || p.slug;
+/* Logo do próximo projeto (rodapé dos cases): máscara na cor do texto (--ct); selos coloridos entram como imagem */
+const NEXT_ALIAS = { 'rino-pecas': 'rino', 'rino-site': 'rino', 'rino-cores': 'rino', 'sollaris-instagram': 'sollaris', 'prisma-proposta': 'prisma-brandbook' };
+const NEXT_EXTRA = { proec: ['/assets/projetos/proec/capa/logo-d.webp', 375, 360, 56] };
+const NEXT_BADGE = new Set(['encantos-do-brasil', 'prisma-brandbook', 'persona']);
+const nextLogo = (p) => {
+  const s = NEXT_ALIAS[p.slug] || p.slug, L = LOGOS.find((x) => x[0] === s);
+  const e = L ? ['/assets/logos/' + L[1], L[5], L[6], L[3]] : NEXT_EXTRA[s];
+  if (!e) return '';
+  const [src, w, h, hh] = e, n = esc(p.titulo);
+  return NEXT_BADGE.has(s) ? `<img class="nextp__img" src="${src}" alt="${n}" width="${w}" height="${h}" style="--h:${hh}" loading="lazy" decoding="async">`
+    : `<span class="nextp__logo" role="img" aria-label="${n}" style="--logo:url(${src});--h:${hh};aspect-ratio:${w}/${h}"></span>`;
+};
 const projHref = (p, l) => `${PRE[l]}/projetos/${pslug(p)}/`;
 // lista e ordem da página Projetos do site oficial (Rino: peças fica dentro do case Rino)
 const OFICIAL = ['basement', 'desvendando', 'optica-leopoldina', 'rino', 'equity360', 'fellipe-gualberto', 'inspirit', 'pixelar', 'festa-da-polenta', 'metaprojeto', 'tesoura', 'persona', 'nova-rio-branco', 'classic-tattoo', 'congresso-extensao', 'interserv', 'nupe', 'ocupacao-unesp-negra', 'proec', 'encontro-direitos-humanos', 'copa-girlpower', 'oficina-gestao-projetos', 'sollaris', 'csunesp', 'mostra-saude-mental', 'prisma-brandbook', 'prisma-proposta', 'rd-cultural', 'ntaps', 'cminds', 'rp-40-anos', 'setembro-amarelo', 'encantos-do-brasil'];
@@ -547,6 +559,7 @@ function casePage(p, l, i, list) {
     chapters.push({ id: 'c-' + (k + 1), title, html: custom ? custom(ctx) : edGallery(p, l, slice, 'c' + k), lead: custom ? (mod.leads && mod.leads[key] ? T(mod.leads[key], l) : '') : '' });
   });
   else if (telas.length) chapters.push({ id: 'c-1', title: u('present', l), html: edGallery(p, l, telas.filter((t) => !/^(sumário|fim)$/i.test(T(t.t, 'pt').trim())), 'c0', { max: 9 }) });
+  (mod.extra || []).forEach((x) => chapters.push({ id: x.id, title: T(x.t, l), html: x.html(ctx), lead: T(x.lead, l) })); // capítulos extras do case (ex.: Aplicações do Rino)
   Object.keys(LINKED).filter((k) => LINKED[k] === p.slug).forEach((k) => {
     const lk = PROJ.find((x) => x.slug === k); if (!lk) return;
     const lt = (lk.telas || []).map((t, j) => ({ ...t, n: j + 1 }));
@@ -581,7 +594,7 @@ ${chapters.length > 1 ? `<div class="cnav"><nav class="wrap cnav__in" data-cnav 
     ${c.html}
   </section>`).join('')}
 </div></div>
-<a class="nextp" href="${projHref(next, l)}" ${trAttr(next)} style="${cardStyle(next)}"><div class="wrap nextp__in"><p class="nextp__k">${u('next', l)}</p><p class="nextp__title">${esc(next.titulo)} ${I.arrow}</p></div></a>`;
+<a class="nextp" href="${projHref(next, l)}" ${trAttr(next)} style="${cardStyle(next)}"><div class="wrap nextp__in"><p class="nextp__k">${u('next', l)}</p>${nextLogo(next) ? `<p class="nextp__title nextp__title--logo">${nextLogo(next)} ${I.arrow}</p>` : `<p class="nextp__title">${esc(next.titulo)} ${I.arrow}</p>`}</div></a>`;
   return shell(l, {
     path: `/projetos/${pslug(p)}/`, cur: 'projetos', bodyClass: 'is-case', style: `--c:${p._c};--ct:${p._ct};--c2:${p._c2}`, theme: p._c,
     title: `${p.titulo} — Henrique Marinhos`, desc: T(p.resumo, l) || intro, og: has(`assets/og/projetos/${pslug(p)}.jpg`) ? `/assets/og/projetos/${pslug(p)}.jpg` : abs(p.capa), bigContact: false,
