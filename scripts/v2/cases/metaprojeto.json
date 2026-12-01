@@ -1,0 +1,108 @@
+{
+  "vidToggle": { "pt": "Pausar ou reproduzir vídeo", "en": "Pause or play video", "es": "Pausar o reproducir video" },
+  "copied": { "pt": "copiado", "en": "copied", "es": "copiado" },
+  "openLive": { "pt": "Abrir página ao vivo", "en": "Open live page", "es": "Abrir página en vivo" },
+  "hero": {
+    "deskLabel": { "pt": "Computador · troca de idioma e modo noturno ao vivo", "en": "Desktop · live language switch and night mode", "es": "Computadora · cambio de idioma y modo nocturno en vivo" },
+    "mobLabel": { "pt": "Celular · barra flutuante", "en": "Mobile · floating dock", "es": "Móvil · barra flotante" }
+  },
+  "ch1": {
+    "t": { "pt": "Sistema visual", "en": "Visual system", "es": "Sistema visual" },
+    "lead": {
+      "pt": "Uma única família variável, papel branco e tinta preta. A interface recua para que trinta e três identidades diferentes assumam a cor sem disputar espaço com a moldura.",
+      "en": "A single variable typeface, white paper and black ink. The interface steps back so thirty-three distinct identities can own the color without competing with the frame.",
+      "es": "Una única familia variable, papel blanco y tinta negra. La interfaz retrocede para que treinta y tres identidades distintas asuman el color sin competir con el marco."
+    },
+    "specKicker": { "pt": "Tipografia · Inter Variable (300–600)", "en": "Typography · Inter Variable (300–600)", "es": "Tipografía · Inter Variable (300–600)" },
+    "specWeight": { "pt": "Peso", "en": "Weight", "es": "Peso" },
+    "specDim": { "pt": "Designer e relações-públicas.", "en": "Designer and PR specialist.", "es": "Diseñador y relacionista público." },
+    "specInk": { "pt": "Estratégias de comunicação críticas e funcionais para marcas.", "en": "Critical, functional communication strategies for brands.", "es": "Estrategias de comunicación críticas y funcionales para marcas." },
+    "specPh": { "pt": "Edite a frase para testar o ritmo tipográfico", "en": "Edit the sentence to test typographic rhythm", "es": "Edita la frase para probar el ritmo tipográfico" },
+    "specNote": {
+      "pt": "Todas as aberturas do site usam dois tons na mesma frase: o cinza apresenta o contexto ou o cargo; o preto crava a tese.",
+      "en": "Every page opening pairs two tones inside one sentence: gray states the role or context; black lands the thesis.",
+      "es": "Todas las aperturas del sitio usan dos tonos en la misma frase: el gris presenta el contexto o el cargo; el negro fija la tesis."
+    },
+    "tokTitle": { "pt": "Papel, tinta e contraste — clique para copiar", "en": "Paper, ink and contrast — click to copy", "es": "Papel, tinta y contraste — clic para copiar" },
+    "tokens": [
+      { "hex": "#FFFFFF", "on": "#111111", "var": "--white", "n": { "pt": "Papel diurno", "en": "Day paper", "es": "Papel diurno" } },
+      { "hex": "#F5F5F5", "on": "#111111", "var": "--gray-100", "n": { "pt": "Superfície de apoio", "en": "Support surface", "es": "Superficie de apoyo" } },
+      { "hex": "#B2B2B2", "on": "#111111", "var": ".dim", "n": { "pt": "Voz secundária", "en": "Secondary voice", "es": "Voz secundaria" } },
+      { "hex": "#6F6F6F", "on": "#FFFFFF", "var": "--small-ink", "n": { "pt": "Legendas AA (≥ 4,5:1)", "en": "AA captions (≥ 4.5:1)", "es": "Leyendas AA (≥ 4,5:1)" } },
+      { "hex": "#111111", "on": "#FFFFFF", "var": "--ink", "n": { "pt": "Tinta principal", "en": "Primary ink", "es": "Tinta principal" } },
+      { "hex": "#121212", "on": "#EDEDED", "var": "dark --white", "n": { "pt": "Fundo noturno (18h–6h)", "en": "Night surface (6pm–6am)", "es": "Fondo nocturno (18h–6h)" } }
+    ],
+    "simTitle": { "pt": "A cor pertence ao projeto", "en": "Color belongs to the project", "es": "El color pertenece al proyecto" },
+    "simDesc": {
+      "pt": "Na compilação, o gerador lê os pixels de cada capa via ffmpeg, extrai o tom dominante e calcula a luminância WCAG do texto. Teste nos projetos reais:",
+      "en": "At build time, the generator samples each cover via ffmpeg, extracts its dominant hue and computes WCAG text luminance. Try it with real projects:",
+      "es": "Al compilar, el generador lee los píxeles de cada portada con ffmpeg, extrae el tono dominante y calcula la luminancia WCAG del texto. Pruébalo con proyectos reales:"
+    },
+    "simDomLabel": { "pt": "Cor dominante", "en": "Dominant color", "es": "Color dominante" },
+    "simOnLabel": { "pt": "Texto calculado", "en": "Computed text", "es": "Texto calculado" },
+    "simCurtain": { "pt": "Cortina + cabeçalho + barra de capítulos assumem o par cromático", "en": "Page curtain + hero + chapter bar inherit the color pair", "es": "Cortina + encabezado + barra de capítulos heredan el par cromático" },
+    "brands": [
+      { "name": "Rino", "c": "#123458", "ct": "#FFFFFF", "chap": { "pt": "02 · Logo e grade 20:9", "en": "02 · Logo & 20:9 grid", "es": "02 · Logo y retícula 20:9" } },
+      { "name": "Sollaris", "c": "#83322A", "ct": "#FFFFFF", "chap": { "pt": "01 · Identidade solar", "en": "01 · Solar identity", "es": "01 · Identidad solar" } },
+      { "name": "Basement", "c": "#EBF7F4", "ct": "#111111", "chap": { "pt": "01 · Operação B2B", "en": "01 · B2B operation", "es": "01 · Operación B2B" } },
+      { "name": "Óptica Leopoldina", "c": "#EDE6DD", "ct": "#111111", "chap": { "pt": "03 · Direção de arte", "en": "03 · Art direction", "es": "03 · Dirección de arte" } },
+      { "name": "Desvendando", "c": "#0000FC", "ct": "#FFFFFF", "chap": { "pt": "01 · Curadoria musical", "en": "01 · Music curation", "es": "01 · Curaduría musical" } },
+      { "name": "Classic Tattoo", "c": "#27272C", "ct": "#FFFFFF", "chap": { "pt": "02 · Estúdio na Califórnia", "en": "02 · California studio", "es": "02 · Estudio en California" } }
+    ],
+    "vidCap": {
+      "pt": "Gravação real da abertura: o tema acompanha o relógio local (escuro das 18h às 6h, com troca automática de 14 logos para versões claras) e os três idiomas alternam o DOM sem recarregar fotos nem vídeos.",
+      "en": "Live capture of the opening: the theme follows the visitor's clock (dark from 6pm to 6am, swapping 14 client logos to light cuts) while all three languages diff the DOM in place without reloading media.",
+      "es": "Grabación real de la apertura: el tema sigue el reloj local (oscuro de 18h a 6h, cambiando 14 logos a versiones claras) y los tres idiomas actualizan el DOM sin recargar fotos ni videos."
+    }
+  },
+  "ch2": {
+    "t": { "pt": "Início", "en": "Home", "es": "Inicio" },
+    "lead": {
+      "pt": "Uma primeira página desenhada como capa de revista: retrato que desperta em cores, faixa de marcas com inércia física, mosaico justificado vivo e linha do tempo ligada à rolagem.",
+      "en": "A front page composed like a magazine issue: a portrait that wakes into color, an inertia-driven client strip, a living justified mosaic and a scroll-linked timeline.",
+      "es": "Una portada compuesta como edición de revista: retrato que despierta en color, franja de marcas con inercia física, mosaico justificado vivo y línea de tiempo ligada al desplazamiento."
+    },
+    "vidCap": {
+      "pt": "Percurso completo da página inicial ao vivo: faixa arrastável de 18 marcas, mosaico com troca de camadas por visibilidade, linha do tempo progressiva e faixa dupla de obras.",
+      "en": "Full live walkthrough of the home page: draggable 18-brand strip, viewport-gated multi-layer mosaic, scroll-progress timeline and dual cultural works ticker.",
+      "es": "Recorrido completo de la portada en vivo: franja arrastrable de 18 marcas, mosaico con capas activadas en pantalla, línea de tiempo progresiva y doble franja de obras."
+    },
+    "rowTitle": { "pt": "Geometria do mosaico justificado sem cortes", "en": "Zero-crop justified mosaic geometry", "es": "Geometría del mosaico justificado sin recortes" },
+    "rowDesc": {
+      "pt": "Em vez de forçar formatos diferentes numa grade quadrada, cada peça declara sua razão largura/altura em flex: var(--ar) 1 0. A soma das razões divide a linha com altura idêntica ao pixel. Alterne os formatos:",
+      "en": "Instead of forcing disparate formats into square cells, each piece declares its width/height ratio in flex: var(--ar) 1 0. The sum of ratios splits the row at an exact shared height. Switch ratios:",
+      "es": "En lugar de forzar formatos distintos en celdas cuadradas, cada pieza declara su razón ancho/alto en flex: var(--ar) 1 0. La suma de razones reparte la fila con altura exacta. Cambia las proporciones:"
+    },
+    "presets": [
+      { "label": "3:2 · 3:4 · 3:2", "ars": "1.5,0.75,1.5", "lbs": "3:2 (1.50),3:4 (0.75),3:2 (1.50)" },
+      { "label": "16:9 · 1:1 · 4:5", "ars": "1.778,1,0.8", "lbs": "16:9 (1.78),1:1 (1.00),4:5 (0.80)" },
+      { "label": "4:5 · 16:9 · 4:5", "ars": "0.8,1.778,0.8", "lbs": "4:5 (0.80),16:9 (1.78),4:5 (0.80)" }
+    ],
+    "mechanics": [
+      {
+        "k": { "pt": "12 modelos de capas em código", "en": "12 coded cover models", "es": "12 modelos de portadas en código" },
+        "d": {
+          "pt": "capas.js monta capas vetoriais e tipográficas (modelos C, D, E, M, H, P, L, K, S e V) direto no HTML estático, e um algoritmo anticolisão impede que o mesmo modelo apareça lado a lado.",
+          "en": "capas.js builds vector and typographic covers (models C, D, E, M, H, P, L, K, S and V) right into static HTML, while an anti-collision pass prevents identical motion models from sitting adjacent.",
+          "es": "capas.js genera portadas vectoriales y tipográficas (modelos C, D, E, M, H, P, L, K, S y V) directo en el HTML estático, y un pase anticolisión evita que el mismo modelo quede contiguo."
+        }
+      },
+      {
+        "k": { "pt": "Inércia física nas faixas", "en": "Velocity-lerped strips", "es": "Inercia física en las franjas" },
+        "d": {
+          "pt": "A faixa de logos corre a 38 px/s mas aceita arraste no mouse ou impulso no toque; na seção Textos, duas fileiras de pôsteres aceleram em sentidos opostos conforme a velocidade da rolagem.",
+          "en": "The client strip cruises at 38 px/s yet accepts pointer drag and touch fling; down in Cultural Writing, two poster rails accelerate in opposite directions proportional to scroll velocity.",
+          "es": "La franja de logos avanza a 38 px/s pero acepta arrastre o impulso táctil; en Textos, dos rieles de pósteres aceleran en sentidos opuestos según la velocidad del desplazamiento."
+        }
+      },
+      {
+        "k": { "pt": "Decodificação sem clarões", "en": "Flash-free decoding", "es": "Decodificación sin destellos" },
+        "d": {
+          "pt": "Cada cartão do mosaico só alterna camadas enquanto está visível na janela e aguarda image.decode() antes da transição, eliminando quadros brancos e poupando bateria fora de foco.",
+          "en": "Each mosaic card cycles layers only while intersecting the viewport and awaits image.decode() before crossfading, eliminating blank frames and sparing battery offscreen.",
+          "es": "Cada tarjeta del mosaico alterna capas solo mientras es visible en pantalla y espera image.decode() antes de cruzar, eliminando cuadros en blanco y ahorrando batería."
+        }
+      }
+    ]
+  }
+}

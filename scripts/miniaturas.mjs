@@ -100,7 +100,7 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
 
 /* ---------- 1. Miniaturas dos projetos: a capa do próprio card, em 1200×800 ---------- */
-await page.goto(LOCAL + '/projetos/?nomotion', { waitUntil: 'networkidle' });
+await page.goto(LOCAL + '/conteudos/#projetos', { waitUntil: 'networkidle' });
 await page.addStyleTag({ content: `
   #work-case-grid { grid-template-columns: 1200px !important; gap: 40px !important; }
   #work-case-grid .work-card-media { width: 1200px !important; height: 800px !important; aspect-ratio: auto !important; border-radius: 0 !important; margin: 0 !important; }
@@ -132,7 +132,7 @@ for (const p of PROJETOS) {
   projImg[p.slug] = file;
 }
 /* ---------- 2. Páginas de projeto ----------
-   PT: projetos/<pasta>/index.html (escrita à mão; aqui só entram metatags e texto). EN/ES: cópias em en/ e es/. */
+   v2: cada idioma já tem HTML próprio gerado por scripts/v2/gerar.mjs; aqui só atualizamos metatags OG/JSON-LD sem sobrescrever o corpo traduzido. */
 for (const p of PROJETOS) {
   const dir = ALIAS[p.slug] || p.slug, f = `projetos/${dir}/index.html`;
   if (!fs.existsSync(path.join(ROOT, f)) || !projImg[p.slug]) continue;
@@ -140,29 +140,36 @@ for (const p of PROJETOS) {
   const ptTitle = (base.match(/<title>([^<]*)<\/title>/) || [])[1] || `${T(p.tituloI18n || { pt: p.titulo }, 'pt')} — Henrique Marinhos`;
   const ptDesc = (base.match(/<meta name="description" content="([^"]*)"/) || [])[1] || T(p.resumo, 'pt');
   for (const l of LANGS) {
+    const lf = l === 'pt' ? f : `${l}/projetos/${dir}/index.html`;
+    const own = fs.existsSync(path.join(ROOT, lf)) ? read(lf) : null;
+    const isV2 = own && /<body class="/.test(own);
     const name = T(p.tituloI18n || { pt: p.titulo }, l), cat = T(p.cat, l);
-    const title = l === 'pt' ? ptTitle.replace(/&amp;/g, '&') : `${name} — Henrique Marinhos`;
-    const desc = l === 'pt' ? ptDesc.replace(/&quot;/g, '"').replace(/&amp;/g, '&') : (T(p.intro, l) || T(p.resumo, l));
+    const title = (isV2 && (own.match(/<title>([^<]*)<\/title>/) || [])[1]?.replace(/&amp;/g, '&')) || (l === 'pt' ? ptTitle.replace(/&amp;/g, '&') : `${name} — Henrique Marinhos`);
+    const desc = (isV2 && (own.match(/<meta name="description" content="([^"]*)"/) || [])[1]?.replace(/&quot;/g, '"').replace(/&amp;/g, '&')) || (l === 'pt' ? ptDesc.replace(/&quot;/g, '"').replace(/&amp;/g, '&') : (T(p.intro, l) || T(p.resumo, l)));
     const ld = { '@context': 'https://schema.org', '@type': 'CreativeWork', name, description: desc, url: SITE + PRE[l] + pth, image: img, creator: PERSON, inLanguage: HTML_LANG[l], ...(p.ano ? { dateCreated: String(p.ano) } : {}), ...(cat ? { genre: cat } : {}) };
-    let html = setOg(base, ogBlock({ title, desc, path: pth, lang: l, img, w: 1200, h: 800, ld }));
-    html = setBody(html, `${H1(name)}<p>${esc([cat, p.ano].filter(Boolean).join(' · '))}</p><p>${esc(desc)}</p><p><a href="${PRE[l]}/projetos/">${T(W.todosP, l)}</a> · <a href="${PRE[l]}/">Henrique Marinhos</a></p>`);
-    if (l !== 'pt') {
-      html = setTitle(setLang(html, l), title)
-        .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`)
-        .split(`'href="${pth}#$1"'`).join(`'href="${PRE[l]}${pth}#$1"'`); // âncoras internas da página
+    const blk = ogBlock({ title, desc, path: pth, lang: l, img, w: 1200, h: 800, ld });
+    if (isV2) {
+      write(lf, setOg(own, blk));
+    } else {
+      let html = setOg(own || base, blk);
+      html = setBody(html, `${H1(name)}<p>${esc([cat, p.ano].filter(Boolean).join(' · '))}</p><p>${esc(desc)}</p><p><a href="${PRE[l]}/projetos/">${T(W.todosP, l)}</a> · <a href="${PRE[l]}/">Henrique Marinhos</a></p>`);
+      if (l !== 'pt') {
+        html = setTitle(setLang(html, l), title)
+          .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(desc)}">`)
+          .split(`'href="${pth}#$1"'`).join(`'href="${PRE[l]}${pth}#$1"'`);
+      }
+      write(lf, html);
     }
-    write(l === 'pt' ? f : `${l}/projetos/${dir}/index.html`, html);
-  }
-  // pasta antiga com o slug original (antes do apelido): mesmas metatags, canonical no apelido
-  if (dir !== p.slug && fs.existsSync(path.join(ROOT, `projetos/${p.slug}/index.html`))) {
-    const old = read(`projetos/${p.slug}/index.html`);
-    write(`projetos/${p.slug}/index.html`, setOg(old, ogBlock({ title: ptTitle.replace(/&amp;/g, '&'), desc: ptDesc.replace(/&quot;/g, '"').replace(/&amp;/g, '&'), path: pth, img, w: 1200, h: 800 })));
+    if (dir !== p.slug) {
+      const af = l === 'pt' ? `projetos/${p.slug}/index.html` : `${l}/projetos/${p.slug}/index.html`;
+      if (fs.existsSync(path.join(ROOT, af))) write(af, setOg(read(af), blk));
+    }
   }
   sitemap.push([pth, today]);
 }
 
 /* ---------- 3. Artigos: capa em 1200×630 + página leve em cada idioma ---------- */
-const stub = read('404.html'); // página leve que carrega o site; o site abre o artigo pelo endereço
+const stub = fs.existsSync(path.join(ROOT, 'conteudos/index.html')) ? read('conteudos/index.html') : read('404.html'); // página leve que carrega oficial.html
 let nArt = 0;
 for (const a of ARTIGOS) {
   const slug = a.project ? '' : articleSlug(a);
@@ -229,20 +236,26 @@ for (const [c, ano] of colPages) {
 /* ---------- 4. Páginas fixas: miniatura geral do site ---------- */
 const PERSON_LD = (l) => ({ '@context': 'https://schema.org', ...PERSON, jobTitle: T(W.job, l), image: `${SITE}/assets/img/retrato-cor.webp`, address: { '@type': 'PostalAddress', addressLocality: 'São Paulo', addressCountry: 'BR' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Unesp' }, sameAs: ['https://www.linkedin.com/in/henrique-marinhos/', 'https://www.behance.net/henriquemarinhos', 'http://lattes.cnpq.br/8181966688647381'] });
-const pageStub = read('sobre/index.html'); // página leve que carrega index.html
+const pageStub = stub; // página leve de reserva para rotas sem HTML próprio
 const og = { img: `${SITE}/assets/img/og.jpg`, w: 1200, h: 630 };
-// index.html é o próprio site em "/": recebe só as metatags em PT (o idioma.js corrige canonical/hreflang em cada rota)
 write('index.html', setOg(read('index.html'), ogBlock({ title: W.site.pt, desc: W.desc.pt, path: '/', ...og, ld: PERSON_LD('pt') })));
-write('404.html', setBody(setOg(read('404.html'), ogBlock({ title: W.site.pt, desc: W.desc.pt, path: '/', ...og })), ''));
+write('404.html', setOg(read('404.html'), ogBlock({ title: W.site.pt, desc: W.desc.pt, path: '/', ...og })));
 const FIXED = [['/', null], ['/sobre/', 'sobre'], ['/projetos/', 'projetos'], ['/artigos/', 'artigos']];
 for (const [pth, key] of FIXED) {
   for (const l of LANGS) {
     if (l === 'pt' && pth === '/') continue; // "/" é o index.html
+    const target = `${PRE[l].slice(1) ? PRE[l].slice(1) + '/' : ''}${pth.slice(1)}index.html`;
+    const own = fs.existsSync(path.join(ROOT, target)) ? read(target) : null;
     const name = key ? T(W[key], l) : 'Henrique Marinhos', title = key ? `${name} — Henrique Marinhos` : T(W.site, l);
-    const nav = ['home', 'projetos', 'artigos', 'sobre'].map((k) => `<a href="${PRE[l]}${k === 'home' ? '/' : `/${k}/`}">${T(W[k], l)}</a>`).join(' · ');
-    let html = setOg(setTitle(setLang(pageStub, l), title), ogBlock({ title, desc: T(W.desc, l), path: pth, lang: l, ...og, ld: key ? null : PERSON_LD(l) }));
-    html = setBody(html, `${H1(name)}<p>Henrique Marinhos — ${esc(T(W.desc, l))}</p><p>${nav}</p>`);
-    write(`${PRE[l].slice(1) ? PRE[l].slice(1) + '/' : ''}${pth.slice(1)}index.html`, html);
+    const blk = ogBlock({ title, desc: T(W.desc, l), path: pth, lang: l, ...og, ld: key ? null : PERSON_LD(l) });
+    if (own && (/<body class="/.test(own) || /http-equiv="refresh"/.test(own))) {
+      write(target, setOg(own, blk));
+    } else {
+      const nav = ['home', 'projetos', 'artigos', 'sobre'].map((k) => `<a href="${PRE[l]}${k === 'home' ? '/' : `/${k}/`}">${T(W[k], l)}</a>`).join(' · ');
+      let html = setOg(setTitle(setLang(own || pageStub, l), title), blk);
+      html = setBody(html, `${H1(name)}<p>Henrique Marinhos — ${esc(T(W.desc, l))}</p><p>${nav}</p>`);
+      write(target, html);
+    }
   }
   sitemap.unshift([pth, today]);
 }

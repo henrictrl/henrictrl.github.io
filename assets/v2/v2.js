@@ -109,7 +109,7 @@
   })();
   /* ---------- Troca de idioma sem recarregar a página: a mesma página no outro idioma é buscada e só textos,
      links, rótulos e imagens que têm texto mudam (fotos não piscam). Se a estrutura não bater, navega normalmente. ---------- */
-  var ATTRS = ['href', 'alt', 'title', 'aria-label', 'placeholder', 'content', 'data-cap', 'data-tr', 'data-open', 'data-close', 'hreflang', 'datetime', 'src', 'poster', 'aria-current', 'aria-pressed'];
+  var ATTRS = ['href', 'alt', 'title', 'aria-label', 'placeholder', 'content', 'data-cap', 'data-tr', 'data-open', 'data-close', 'data-copy-msg', 'data-chap', 'hreflang', 'datetime', 'src', 'poster', 'aria-current', 'aria-pressed'];
   var HEAVY = 'img,video,canvas,iframe,button,input,select,textarea,[data-swap],[data-zoom]';
   var texts = function (el) { return Array.prototype.filter.call(el.childNodes, function (n) { return n.nodeType === 3; }); };
   var syncAttrs = function (L, N) {
@@ -149,6 +149,7 @@
       });
       if (push) history.pushState({ hmLang: 1 }, '', url);
       LANG = (html.lang || 'pt').slice(0, 2);
+      $$('[data-mp-brand] [aria-pressed="true"], [data-mp-row] [aria-pressed="true"]').forEach(function (b) { b.click(); });
       $$('[data-scr]').forEach(Scramble);
       swapping = false;
     }).catch(function (err) { ss.set('hm-swap-err', String(err && err.message)); location.href = url; }); // registra o motivo e navega normalmente
@@ -668,13 +669,41 @@
     new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { o.disconnect(); startTools(); } }, { rootMargin: '600px 0px' }).observe(foot);
   }
 
-  /* ---------- Blocos dos cases (espécime, padrões, abas, grade) ---------- */
+  /* ---------- Blocos dos cases (espécime, padrões, abas, grade, copiar, vídeo e demos) ---------- */
   $$('[data-wght]').forEach(function (r) { var t = document.querySelector(r.dataset.wght), o = $('[data-wght-out="' + r.id + '"]'); var set = function () { t.style.fontWeight = r.value; if (o) o.textContent = r.value; }; r.addEventListener('input', set); set(); });
   $$('[data-specimen-input]').forEach(function (i) { var t = document.querySelector(i.dataset.specimenInput), b = t.textContent; i.addEventListener('input', function () { t.textContent = i.value || b; }); });
   $$('[data-grow]').forEach(function (el) { if (reduce) { el.classList.add('is-in'); return; } new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { el.classList.add('is-in'); o.disconnect(); } }, { threshold: .3 }).observe(el); });
   $$('[data-toggle-class]').forEach(function (b) { var t = document.querySelector(b.dataset.target), c = b.dataset.toggleClass; b.addEventListener('click', function () { b.setAttribute('aria-pressed', String(t.classList.toggle(c))); }); });
   $$('[data-pattern-move]').forEach(function (el) { if (reduce || !fine) return; el.addEventListener('pointermove', function (e) { var r = el.getBoundingClientRect(); el.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); el.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3)); }); el.addEventListener('pointerleave', function () { el.style.setProperty('--mx', 0); el.style.setProperty('--my', 0); }); });
   $$('[data-tabs]').forEach(function (g) { var bs = $$('[role="tab"]', g), ps = bs.map(function (b) { return document.getElementById(b.getAttribute('aria-controls')); }); bs.forEach(function (b, i) { b.addEventListener('click', function () { bs.forEach(function (x, j) { x.setAttribute('aria-selected', String(i === j)); ps[j].hidden = i !== j; }); }); }); });
+  $$('[data-copy]').forEach(function (b) { b.addEventListener('click', function () { var v = b.dataset.copy, m = b.dataset.copyMsg || v; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).catch(function () {}); toast(m); }); });
+  $$('[data-case-vid]').forEach(function (w) {
+    var v = $('video', w), bt = $('[data-vid-btn]', w); if (!v) return;
+    var sync = function () { w.classList.toggle('is-paused', v.paused); if (bt) bt.setAttribute('aria-pressed', String(v.paused)); };
+    var play = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    if (!reduce && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { if (e[0].isIntersecting) { if (!w.dataset.manualPause) play(); } else v.pause(); }, { threshold: .18 }).observe(w);
+    v.addEventListener('play', sync); v.addEventListener('pause', sync);
+    var tog = function () { if (v.paused) { delete w.dataset.manualPause; play(); } else { w.dataset.manualPause = '1'; v.pause(); } };
+    if (bt) bt.addEventListener('click', tog); else v.addEventListener('click', tog);
+    sync();
+  });
+  $$('[data-mp-brand]').forEach(function (g) {
+    var stage = document.getElementById(g.dataset.mpBrand), bs = $$('[data-c]', g); if (!stage) return;
+    bs.forEach(function (b) { b.addEventListener('click', function () {
+      bs.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      stage.style.setProperty('--mc', b.dataset.c); stage.style.setProperty('--mct', b.dataset.ct);
+      var n = $('[data-mp-name]', stage), hx = $('[data-mp-hex]', stage), ct = $('[data-mp-on]', stage), cp = $('[data-mp-chap]', stage);
+      if (n) n.textContent = b.dataset.name; if (hx) hx.textContent = b.dataset.c; if (ct) ct.textContent = b.dataset.ct; if (cp && b.dataset.chap) cp.textContent = b.dataset.chap;
+    }); });
+  });
+  $$('[data-mp-row]').forEach(function (g) {
+    var row = document.getElementById(g.dataset.mpRow), bs = $$('[data-ars]', g); if (!row) return;
+    bs.forEach(function (b) { b.addEventListener('click', function () {
+      bs.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      var ars = b.dataset.ars.split(','), lbs = (b.dataset.lbs || '').split(',');
+      $$('[data-mp-tile]', row).forEach(function (t, i) { if (!ars[i]) return; t.style.setProperty('--ar', ars[i]); var sp = $('b', t); if (sp && lbs[i]) sp.textContent = lbs[i]; });
+    }); });
+  });
 
   /* ---------- Endereço com âncora (ex.: /projetos/rino/#pecas): reposiciona depois que as imagens assentam ---------- */
   if (location.hash.length > 1) addEventListener('load', function () { var t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) setTimeout(function () { t.scrollIntoView(); }, 120); });

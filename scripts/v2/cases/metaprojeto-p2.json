@@ -1,0 +1,174 @@
+{
+  "ch3": {
+    "t": { "pt": "Conteúdos e leitura", "en": "Content & reader", "es": "Contenidos y lectura" },
+    "lead": {
+      "pt": "Duzentos e cinquenta e oito itens — 32 projetos visíveis, 82 ensaios críticos e 144 publicações sociais — reunidos num único catálogo filtrável, com leitor editorial próprio.",
+      "en": "Two hundred and fifty-eight items — 32 visible projects, 82 critical essays and 144 social posts — unified in one filterable catalog with its own in-page editorial reader.",
+      "es": "Doscientos cincuenta y ocho ítems — 32 proyectos visibles, 82 ensayos críticos y 144 publicaciones sociales — reunidos en un catálogo filtrable con lector editorial propio."
+    },
+    "vidCap": {
+      "pt": "Página Conteúdos em uso real: alternância entre 2 e 5 colunas, filtros cruzados por tipo, coleção (Cabines, Mostra SP, Premiações) e tema, e abertura de artigo externo direto na página.",
+      "en": "Live Content hub in action: switching between 2 and 5 columns, cross-filtering by format, collection (Press screenings, Mostra SP, Awards) and topic, and opening external essays right in-page.",
+      "es": "Página Contenidos en uso real: cambio entre 2 y 5 columnas, filtros cruzados por formato, colección (Preestrenos, Mostra SP, Premios) y tema, y lectura de artículos sin salir del sitio."
+    },
+    "algTitle": { "pt": "Ordem editorial por janela de 18 itens", "en": "18-item lookahead editorial balancing", "es": "Equilibrio editorial con ventana de 18 ítems" },
+    "algDesc": {
+      "pt": "Uma ordem puramente cronológica agrupa dezenas de posts do mesmo cliente ou cria colunas tortas. conteudos.js resolve isso em três etapas antes de distribuir nas colunas:",
+      "en": "Purely chronological sorting clumps dozens of posts from one account and skews column heights. conteudos.js resolves both in three passes before distributing cards:",
+      "es": "Un orden puramente cronológico agrupa decenas de piezas de una misma cuenta y desnivela columnas. conteudos.js lo resuelve en tres pasadas antes de repartir las tarjetas:"
+    },
+    "steps": [
+      {
+        "n": "01",
+        "t": { "pt": "Diversidade de origem", "en": "Source diversity", "es": "Diversidad de origen" },
+        "d": { "pt": "Olha até 18 posições à frente para evitar que o mesmo veículo ou marca repita em sequência.", "en": "Looks up to 18 items ahead so the same outlet or client never clusters back-to-back.", "es": "Mira hasta 18 posiciones adelante para evitar que el mismo medio o marca se repita seguido." }
+      },
+      {
+        "n": "02",
+        "t": { "pt": "Alternância 3:2 e 4:5", "en": "3:2 and 4:5 cadence", "es": "Alternancia 3:2 y 4:5" },
+        "d": { "pt": "Intercala cartões horizontais (projetos e textos, 3:2) com verticais (Instagram, 4:5) para manter ritmo visual.", "en": "Interleaves horizontal cards (projects and essays, 3:2) with vertical cards (Instagram, 4:5) for visual rhythm.", "es": "Intercala tarjetas horizontales (proyectos y textos, 3:2) con verticales (Instagram, 4:5) para sostener el ritmo." }
+      },
+      {
+        "n": "03",
+        "t": { "pt": "Coluna mais curta + glossário de 303 obras", "en": "Shortest-column + 303-work glossary", "es": "Columna más corta + glosario de 303 obras" },
+        "d": { "pt": "Cada cartão entra na coluna de menor altura acumulada. Ao abrir um artigo em EN ou ES, o leitor busca o texto via API WordPress e protege 303 títulos oficiais de filmes e livros com glossario.js.", "en": "Each card lands in the column with the lowest accumulated height. Opening an essay in EN or ES fetches the full text via WordPress REST API while glossario.js protects 303 official film and book titles.", "es": "Cada tarjeta cae en la columna de menor altura acumulada. Al abrir un texto en EN o ES, el lector consulta la API de WordPress y protege 303 títulos oficiales de cine y libros con glossario.js." }
+      }
+    ]
+  },
+  "ch4": {
+    "t": { "pt": "Páginas de projeto", "en": "Project cases", "es": "Páginas de proyecto" },
+    "lead": {
+      "pt": "Nem todo trabalho cabe na mesma fôrma. O gerador combina quatro arquétipos de página — de manuais vivos em SVG e ferramentas WebGL a operações de conteúdo com métricas verificáveis.",
+      "en": "Not every project fits one mold. The generator combines four case archetypes — from live SVG brand manuals and WebGL tools to ongoing content operations with verifiable metrics.",
+      "es": "No todo trabajo cabe en el mismo molde. El generador combina cuatro arquetipos de caso — desde manuales vivos en SVG y herramientas WebGL hasta operaciones de contenido con métricas reales."
+    },
+    "vidCap": {
+      "pt": "Case da Rino em execução: grade geométrica 20:9 acionável por botão, espécimes variáveis editáveis em tempo real e padrões vetoriais sensíveis ao cursor.",
+      "en": "Rino case live: toggleable 20:9 construction grid, real-time editable variable type specimens and cursor-reactive vector brand patterns.",
+      "es": "Caso de Rino en vivo: retícula geométrica 20:9 activable, especímenes variables editables en tiempo real y patrones vectoriales sensibles al cursor."
+    },
+    "archetypes": [
+      {
+        "tag": { "pt": "Manual vivo em código", "en": "Live coded brand manual", "es": "Manual vivo en código" },
+        "t": "Rino",
+        "d": { "pt": "Substitui lâminas estáticas por vetores reais do manual, grade construtiva 20:9 interativa, testes de tipografia e amostras clicáveis em HEX, CMYK e Pantone.", "en": "Replaces flat slides with true brand vectors, an interactive 20:9 construction grid, live type testers and click-to-copy HEX, CMYK and Pantone swatches.", "es": "Sustituye láminas fijas por vectores reales, retícula constructiva 20:9 interactiva, pruebas tipográficas y muestras copiables en HEX, CMYK y Pantone." },
+        "href": "/projetos/rino/",
+        "c": "#123458",
+        "ct": "#FFFFFF"
+      },
+      {
+        "tag": { "pt": "Operação B2B, métricas e gráfica", "en": "B2B operation, metrics & print", "es": "Operación B2B, métricas e impresos" },
+        "t": "Basement",
+        "d": { "pt": "Cruza carrosséis reais arrastáveis, contadores de engajamento da conta e desdobramentos impressos para eventos corporativos.", "en": "Combines draggable multi-slide carousels, account engagement counters and print collateral for corporate events.", "es": "Cruza carruseles reales arrastrables, contadores de interacción de la cuenta y piezas impresas para eventos corporativos." },
+        "href": "/projetos/basement/",
+        "c": "#EBF7F4",
+        "ct": "#111111"
+      },
+      {
+        "tag": { "pt": "Aplicação própria em WebGL", "en": "Custom WebGL application", "es": "Aplicación propia en WebGL" },
+        "t": "Pixelar",
+        "d": { "pt": "Embute a ferramenta funcionando ao vivo dentro da página de projeto, permitindo processar imagens e vídeo direto no navegador.", "en": "Embeds the live working tool right inside the project page, letting visitors process images and video directly in the browser.", "es": "Integra la herramienta funcionando en vivo dentro del caso, permitiendo procesar imágenes y video directo en el navegador." },
+        "href": "/projetos/pixelar/",
+        "c": "#1F1F1F",
+        "ct": "#FFFFFF"
+      },
+      {
+        "tag": { "pt": "Painel transversal de dados", "en": "Cross-account data dashboard", "es": "Panel transversal de datos" },
+        "t": { "pt": "Visão geral", "en": "Overview dashboard", "es": "Visión general" },
+        "d": { "pt": "Soma 37.766 seguidores, 14.507 curtidas visíveis e 487 slides publicados em dez contas entre 2022 e 2026 com gráficos interativos.", "en": "Aggregates 37,766 followers, 14,507 visible likes and 487 slides across ten accounts from 2022 to 2026 with interactive charts.", "es": "Suma 37.766 seguidores, 14.507 me gusta visibles y 487 diapositivas en diez cuentas entre 2022 y 2026 con gráficos interactivos." },
+        "href": "/projetos/visao-geral/",
+        "c": "#1D70D6",
+        "ct": "#FFFFFF"
+      }
+    ]
+  },
+  "ch5": {
+    "t": { "pt": "Sobre, física e celular", "en": "About, physics & mobile", "es": "Sobre mí, física y móvil" },
+    "lead": {
+      "pt": "Currículo estruturado em JSON com onze certificados verificáveis, rodapé com motor físico 2D de trinta e três ferramentas e navegação móvel pensada para o polegar.",
+      "en": "A JSON-driven résumé with eleven verifiable certificates, a 33-tool 2D rigid-body physics footer and thumb-first mobile navigation.",
+      "es": "Currículum estructurado en JSON con once certificados verificables, pie con motor físico 2D de treinta y tres herramientas y navegación móvil pensada para el pulgar."
+    },
+    "deskCap": {
+      "pt": "Sobre e Contato no computador: certificados em mesa de luz e espiral de Fermat com 33 ferramentas que fogem do cursor, colidem entre si, aceitam arremesso e adormecem após 2s de repouso (incluindo o easter egg do Letterboxd).",
+      "en": "About & Contact on desktop: lightbox certificates and a 33-tool Fermat spiral whose icons flee the cursor, collide elastically, accept pointer throws and sleep after 2s at rest (including a Letterboxd easter egg).",
+      "es": "Sobre mí y Contacto en escritorio: certificados ampliables y espiral de Fermat con 33 herramientas que huyen del cursor, chocan entre sí, aceptan lanzamientos y duermen tras 2s en calma."
+    },
+    "mobCap": {
+      "pt": "Experiência no celular: dock inferior translúcido que encolhe ao rolar, pílulas superiores de idioma e tema e botão rápido de contato.",
+      "en": "Mobile experience: scroll-scaling translucent bottom dock, top glass pills for language and theme, and quick-contact sheet.",
+      "es": "Experiencia móvil: barra inferior translúcida que se reduce al desplazar, píldoras de idioma y tema y contacto rápido."
+    }
+  },
+  "ch6": {
+    "t": { "pt": "Recortes e engenharia", "en": "Editions & engineering", "es": "Ediciones e ingeniería" },
+    "lead": {
+      "pt": "Um mesmo código-fonte gera quatro recortes profissionais independentes e 354 rotas estáticas sem dependências de runtime, cookies ou rastreadores invasivos.",
+      "en": "One source tree compiles four role-tailored portfolio editions and 354 static routes with zero runtime dependencies, cookies or invasive trackers.",
+      "es": "Un mismo código fuente genera cuatro ediciones profesionales independientes y 354 rutas estáticas sin dependencias de ejecución, cookies ni rastreadores."
+    },
+    "edTitle": { "pt": "Quatro portfólios a partir da mesma base", "en": "Four portfolios from a single codebase", "es": "Cuatro portafolios desde la misma base" },
+    "edDesc": {
+      "pt": "Para vagas e clientes diferentes, a curadoria muda: além da edição completa na raiz, três edições dedicadas (com noindex para não duplicar SEO) reordenam projetos, números de capa e texto de currículo.",
+      "en": "Different roles call for different curation: alongside the full root edition, three focused editions (marked noindex to avoid duplicate SEO) reorder projects, hero counters and résumé framing.",
+      "es": "Distintos perfiles requieren distinta curaduría: junto a la edición raíz completa, tres ediciones enfocadas (con noindex para cuidar el SEO) reordenan proyectos, cifras y enfoque curricular."
+    },
+    "editions": [
+      {
+        "id": "geral",
+        "tab": { "pt": "Geral · /", "en": "General · /", "es": "General · /" },
+        "img": "/assets/projetos/metaprojeto/edicoes/geral.webp",
+        "url": "/",
+        "stats": { "pt": "33 projetos · 82 artigos · 144 posts", "en": "33 projects · 82 articles · 144 posts", "es": "33 proyectos · 82 artículos · 144 posts" },
+        "role": { "pt": "Designer e relações-públicas — visão integral de marcas, crítica cultural e código.", "en": "Designer and PR specialist — full view across brands, cultural criticism and code.", "es": "Diseñador y relacionista público — visión integral de marcas, crítica cultural y código." }
+      },
+      {
+        "id": "design",
+        "tab": { "pt": "Design · /design/", "en": "Design · /design/", "es": "Diseño · /design/" },
+        "img": "/assets/projetos/metaprojeto/edicoes/design.webp",
+        "url": "/design/",
+        "stats": { "pt": "22 projetos · 142 peças sociais · 16 marcas", "en": "22 projects · 142 social pieces · 16 brands", "es": "22 proyectos · 142 piezas sociales · 16 marcas" },
+        "role": { "pt": "Designer gráfico e de marcas — foco em sistemas visuais, interfaces web e materiais B2B.", "en": "Graphic & brand designer — focused on visual systems, web interfaces and B2B collateral.", "es": "Diseñador gráfico y de marcas — foco en sistemas visuales, interfaces web y piezas B2B." }
+      },
+      {
+        "id": "redacao",
+        "tab": { "pt": "Redação · /redacao/", "en": "Writing · /redacao/", "es": "Redacción · /redacao/" },
+        "img": "/assets/projetos/metaprojeto/edicoes/redacao.webp",
+        "url": "/redacao/",
+        "stats": { "pt": "82 artigos · 142 posts · 12 projetos", "en": "82 articles · 142 posts · 12 projects", "es": "82 artículos · 142 posts · 12 proyectos" },
+        "role": { "pt": "Redator e jornalista cultural — crítica de cinema e música, coberturas de imprensa e conteúdo editorial.", "en": "Copywriter & cultural journalist — film and music criticism, press coverage and editorial copy.", "es": "Redactor y periodista cultural — crítica de cine y música, cobertura de prensa y contenido editorial." }
+      },
+      {
+        "id": "marketing",
+        "tab": { "pt": "Marketing · /marketing/", "en": "Marketing · /marketing/", "es": "Marketing · /marketing/" },
+        "img": "/assets/projetos/metaprojeto/edicoes/marketing.webp",
+        "url": "/marketing/",
+        "stats": { "pt": "16 projetos · 142 posts · 82 artigos", "en": "16 projects · 142 posts · 82 articles", "es": "16 proyectos · 142 posts · 82 artículos" },
+        "role": { "pt": "Comunicação e marketing — posicionamento institucional, campanhas, eventos e gestão de redes.", "en": "Communications & marketing — institutional positioning, campaigns, events and social strategy.", "es": "Comunicación y marketing — posicionamiento institucional, campañas, eventos y estrategia social." }
+      }
+    ],
+    "pipeTitle": { "pt": "Da base estruturada ao HTML estático", "en": "From structured data to static HTML", "es": "De datos estructurados al HTML estático" },
+    "pipe": [
+      {
+        "step": "01 · assets/data/*",
+        "t": { "pt": "9 módulos de dados + cv.json", "en": "9 data modules + cv.json", "es": "9 módulos de datos + cv.json" },
+        "d": { "pt": "Projetos, artigos, posts, coleções, métricas, etiquetas, ferramentas e glossário cultural num único vocabulário.", "en": "Projects, essays, posts, collections, metrics, tags, tools and cultural glossary in one shared schema.", "es": "Proyectos, artículos, posts, colecciones, métricas, etiquetas, herramientas y glosario en un esquema único." }
+      },
+      {
+        "step": "02 · scripts/v2/gerar.mjs",
+        "t": { "pt": "Dimensões binárias e cor dominante", "en": "Binary dimensions & dominant color", "es": "Dimensiones binarias y color dominante" },
+        "d": { "pt": "Lê cabeçalhos WebP/PNG/JPG byte a byte para travar width/height (CLS zero) e extrai cores de marca via ffmpeg.", "en": "Reads WebP/PNG/JPG headers byte-by-byte to lock width/height (zero CLS) and extracts brand colors via ffmpeg.", "es": "Lee cabeceras WebP/PNG/JPG byte a byte para fijar width/height (CLS cero) y extrae colores de marca con ffmpeg." }
+      },
+      {
+        "step": "03 · scripts/miniaturas.mjs",
+        "t": { "pt": "Cartões Open Graph por rota", "en": "Per-route Open Graph cards", "es": "Tarjetas Open Graph por ruta" },
+        "d": { "pt": "Gera miniaturas 1200×630 em JPEG para cada projeto, artigo e página em PT, EN e ES via GitHub Actions.", "en": "Renders 1200×630 JPEG social cards for every project, essay and page across PT, EN and ES via GitHub Actions.", "es": "Genera miniaturas 1200×630 en JPEG para cada proyecto, artículo y página en PT, EN y ES mediante GitHub Actions." }
+      },
+      {
+        "step": "04 · Runtime enxuto",
+        "t": { "pt": "Acessibilidade e privacidade", "en": "Accessibility & privacy", "es": "Accesibilidad y privacidad" },
+        "d": { "pt": "Zero frameworks, respeito integral a prefers-reduced-motion e ?nomotion, e estatísticas sem cookies via GoatCounter.", "en": "Zero frameworks, full support for prefers-reduced-motion and ?nomotion, and cookie-free analytics via GoatCounter.", "es": "Cero frameworks, respeto total a prefers-reduced-motion y ?nomotion, y analítica sin cookies con GoatCounter." }
+      }
+    ]
+  }
+}

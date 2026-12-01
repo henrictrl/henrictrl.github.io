@@ -2900,18 +2900,25 @@ window.PROJETOS = [
   },
   "ano": "2026",
   "cat": {
-   "pt": "Programação",
-   "en": "Programming",
-   "es": "Programación"
+   "pt": "Design e programação",
+   "en": "Design & programming",
+   "es": "Diseño y programación"
   },
   "filtro": "programacao",
+  "entrega": {
+   "pt": "Sistema editorial · Código autoral · 3 idiomas · 4 edições",
+   "en": "Editorial system · Custom code · 3 languages · 4 editions",
+   "es": "Sistema editorial · Código propio · 3 idiomas · 4 ediciones"
+  },
   "etiquetas": {
    "entrega": [
     "portfolio-site",
-    "processo"
+    "site",
+    "ferramenta-propria"
    ],
    "setor": [
     "design",
+    "comunicacao",
     "tecnologia"
    ],
    "contexto": [
@@ -2919,462 +2926,28 @@ window.PROJETOS = [
     "projeto-independente"
    ],
    "competencias": [
+    "direcao-arte",
+    "design-interface",
     "programacao",
-    "design-interface"
+    "redacao"
    ]
   },
+  "link": "https://github.com/henrictrl/henrictrl.github.io",
   "capa": "assets/projetos/metaprojeto/capa.webp",
   "resumo": {
-   "pt": "Design e código deste site",
-   "en": "Design and code of this site",
-   "es": "Diseño y código de este sitio"
+   "pt": "Arquitetura, direção de arte e engenharia de um portfólio vivo para marcas, textos e sistemas interativos.",
+   "en": "Architecture, art direction and engineering of a living portfolio for brands, writing and interactive systems.",
+   "es": "Arquitectura, dirección de arte e ingeniería de un portafolio vivo para marcas, textos y sistemas interactivos."
   },
   "dir": "assets/projetos/metaprojeto/",
   "intro": {
-   "pt": "Manual do site: identidade, cada página e os recursos, com telas no computador e no celular. Design e código próprios, em português, inglês e espanhol.",
-   "en": "Site manual: identity, every page and the features, with screens on computer and phone. Own design and code, in Portuguese, English and Spanish.",
-   "es": "Manual del sitio: identidad, cada página y los recursos, con pantallas en computadora y celular. Diseño y código propios, en portugués, inglés y español."
+   "pt": "Trinta e três projetos, oitenta e dois textos culturais e cento e quarenta e quatro publicações conviviam antes em lugares separados. Este site reúne marcas, redação e código sob uma mesma arquitetura estática — neutra na moldura para que cada trabalho assuma a cor, instantânea na troca entre três idiomas e desdobrada em quatro edições de carreira.",
+   "en": "Thirty-three projects, eighty-two cultural essays and one hundred and forty-four social posts previously lived in separate places. This site brings brand systems, writing and code under a single static architecture — neutral in its frame so each work owns the color, instant across three languages, and tailored into four career editions.",
+   "es": "Treinta y tres proyectos, ochenta y dos textos culturales y ciento cuarenta y cuatro publicaciones convivían antes en lugares separados. Este sitio reúne marcas, redacción y código bajo una misma arquitectura estática — neutra en el marco para que cada trabajo asuma el color, instantánea entre tres idiomas y desplegada en cuatro ediciones profesionales."
   },
-  "telas": [
-   {
-    "img": "01",
-    "t": {
-     "pt": "Este portfólio",
-     "en": "This portfolio",
-     "es": "Este portafolio"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   },
-   {
-    "img": "02",
-    "t": {
-     "pt": "Sumário",
-     "en": "Contents",
-     "es": "Sumario"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   },
-   {
-    "img": "03",
-    "t": {
-     "pt": "Identidade",
-     "en": "Identity",
-     "es": "Identidad"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   },
-   {
-    "img": "04",
-    "t": {
-     "pt": "Retrato",
-     "en": "Portrait",
-     "es": "Retrato"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   },
-   {
-    "img": "05",
-    "t": {
-     "pt": "Tipografia",
-     "en": "Typography",
-     "es": "Tipografía"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   },
-   {
-    "img": "06",
-    "t": {
-     "pt": "Cores",
-     "en": "Colours",
-     "es": "Colores"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   },
-   {
-    "img": "07",
-    "t": {
-     "pt": "Dia e noite",
-     "en": "Day and night",
-     "es": "Día y noche"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   },
-   {
-    "img": "08",
-    "t": {
-     "pt": "Páginas",
-     "en": "Pages",
-     "es": "Páginas"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   },
-   {
-    "img": "09",
-    "t": {
-     "pt": "Mapa do site",
-     "en": "Site map",
-     "es": "Mapa del sitio"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   },
-   {
-    "img": "10",
-    "t": {
-     "pt": "Início",
-     "en": "Home",
-     "es": "Inicio"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   },
-   {
-    "img": "11",
-    "t": {
-     "pt": "Início, do topo ao rodapé",
-     "en": "Home, top to bottom",
-     "es": "Inicio, de arriba abajo"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   },
-   {
-    "img": "12",
-    "t": {
-     "pt": "Projetos",
-     "en": "Projects",
-     "es": "Proyectos"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   },
-   {
-    "img": "13",
-    "t": {
-     "pt": "Página de projeto",
-     "en": "Project page",
-     "es": "Página de proyecto"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   },
-   {
-    "img": "14",
-    "t": {
-     "pt": "Páginas ou mesa de luz",
-     "en": "Pages or light table",
-     "es": "Páginas o mesa de luz"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   },
-   {
-    "img": "15",
-    "t": {
-     "pt": "Artigos",
-     "en": "Articles",
-     "es": "Artículos"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   },
-   {
-    "img": "16",
-    "t": {
-     "pt": "Sobre",
-     "en": "About",
-     "es": "Sobre mí"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   },
-   {
-    "img": "17",
-    "t": {
-     "pt": "Recursos",
-     "en": "Features",
-     "es": "Recursos"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   },
-   {
-    "img": "18",
-    "t": {
-     "pt": "Três idiomas",
-     "en": "Three languages",
-     "es": "Tres idiomas"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   },
-   {
-    "img": "19",
-    "t": {
-     "pt": "Contato",
-     "en": "Contact",
-     "es": "Contacto"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   },
-   {
-    "img": "20",
-    "t": {
-     "pt": "Menu no celular",
-     "en": "Phone menu",
-     "es": "Menú en el celular"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   },
-   {
-    "img": "21",
-    "t": {
-     "pt": "Compartilhamento",
-     "en": "Sharing",
-     "es": "Compartir"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   },
-   {
-    "img": "22",
-    "t": {
-     "pt": "Faixas",
-     "en": "Strips",
-     "es": "Franjas"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   },
-   {
-    "img": "23",
-    "t": {
-     "pt": "Ficha técnica",
-     "en": "Credits",
-     "es": "Ficha técnica"
-    },
-    "d": {
-     "pt": "",
-     "en": "",
-     "es": ""
-    },
-    "idiomasImg": [
-     "en",
-     "es"
-    ]
-   }
-  ],
-  "secoes": [
-   {
-    "p": 1,
-    "t": {
-     "pt": "Este portfólio",
-     "en": "This portfolio",
-     "es": "Este portafolio"
-    }
-   },
-   {
-    "p": 3,
-    "t": {
-     "pt": "Identidade",
-     "en": "Identity",
-     "es": "Identidad"
-    }
-   },
-   {
-    "p": 8,
-    "t": {
-     "pt": "Páginas",
-     "en": "Pages",
-     "es": "Páginas"
-    }
-   },
-   {
-    "p": 17,
-    "t": {
-     "pt": "Recursos",
-     "en": "Features",
-     "es": "Recursos"
-    }
-   },
-   {
-    "p": 23,
-    "t": {
-     "pt": "Ficha técnica",
-     "en": "Credits",
-     "es": "Ficha técnica"
-    }
-   }
-  ],
+  "telas": [],
+  "secoes": [],
   "shots": [],
-  "idiomasImg": [
-   "en",
-   "es"
-  ],
   "oculto": true
  },
  {
