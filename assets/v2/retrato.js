@@ -85,9 +85,24 @@
   document.querySelectorAll('.pf').forEach(function (fig) {
     var go = fig.classList.contains('pf--pont') ? pont(fig) : null;
     var set = function (on) { fig.classList.toggle('on', on); fig.setAttribute('aria-pressed', String(on)); if (go) go(on); };
-    fig.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') set(true); });
-    fig.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') set(false); });
-    fig.addEventListener('click', function (e) { if (e.pointerType !== 'mouse') set(!fig.classList.contains('on')); });
+    var touch = matchMedia('(hover: none), (pointer: coarse)'), last = touch.matches ? 'touch' : 'mouse';
+    fig.addEventListener('pointerdown', function (e) { last = e.pointerType || 'touch'; });
+    fig.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !touch.matches) set(true); });
+    fig.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !touch.matches) set(false); });
+    // toque: o Safari do iPhone às vezes marca o clique como "mouse", então decide pelo último pointerdown
+    fig.addEventListener('click', function () { if (last !== 'mouse' || touch.matches) set(!fig.classList.contains('on')); });
     fig.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(!fig.classList.contains('on')); } });
+
+    // celular: ao rolar para baixo a foto ativa sozinha; de volta ao topo, retorna ao estado inicial
+    if (touch.matches) {
+      var ticking = false, state = null;
+      var check = function () {
+        ticking = false;
+        var y = window.scrollY || document.documentElement.scrollTop, on = y > 24 ? true : y < 4 ? false : state;
+        if (on !== null && on !== state) { state = on; set(on); }
+      };
+      addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
+      fig.addEventListener('click', function () { state = fig.classList.contains('on'); });   // toque manual vira o estado atual
+    }
   });
 })();
