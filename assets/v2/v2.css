@@ -64,6 +64,18 @@ a.lang-btn { line-height: 0; }
   .hero-grid .hport__fig.about-photo { width: 100%; height: calc(var(--w) * 6 / 5); aspect-ratio: auto; }
   .hero-grid .hport__fig.about-photo img { object-position: 40% 50%; }
 } /* mobile centralizado; desktop mostra mais do lado esquerdo da foto */
+/* ---------- Retrato da abertura (dez 2026): .pf--pont pontilhado que se dissolve · .pf--foco fundo desfoca e aproxima ---------- */
+.pf picture { position: absolute; inset: 0; display: block; }
+.hport__fig.pf img, .pf canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+.pf canvas { pointer-events: none; }
+.pf.pf-wait .pf-cor { opacity: 0; }
+.pf--foco img { transition: transform .7s var(--ease), filter .7s var(--ease), opacity .7s var(--ease); }
+.pf--foco .pf-bg { opacity: 0; }
+.pf--foco .pf-rec { transform-origin: 50% 100%; }
+.pf--foco.on .pf-bg { opacity: 1; filter: blur(8px) brightness(.93); transform: scale(1.06); }
+.pf--foco.on .pf-cor, .pf--foco.on .pf-rec { transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce) { .pf--foco img { transition-duration: .01s; } }
+
 
 /* Sobre mim (abaixo da abertura) */
 .about-row { display: flex; flex-direction: column; gap: 24px; }
