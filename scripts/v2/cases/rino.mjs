@@ -9,8 +9,6 @@ const SIL = (() => { try { const s = fs.readFileSync(path.join(ROOT, 'assets/v2/
 const VEC = (f) => { try { const s = fs.readFileSync(path.join(ROOT, 'assets/v2/img/' + f), 'utf8'); return { vb: /viewBox="([^"]+)"/.exec(s)[1], d: [...s.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]) }; } catch (e) { return { vb: '0 0 1 1', d: [] }; } };
 const WORD = VEC('rino-tipografico.svg'), LOCK = VEC('rino-assinatura.svg');
 const art = (v, cls = '') => `<svg class="${cls}" viewBox="${v.vb}" aria-hidden="true">${v.d.map((d) => `<path fill="currentColor" d="${d}"/>`).join('')}</svg>`;
-const sil = (cls = '', fill = 'currentColor') => `<svg class="${cls}" viewBox="${SIL.vb}" aria-hidden="true"><path fill="${fill}" d="${SIL.d}"/></svg>`;
-const silURI = (fill, pad = 0) => { const [x, y, w, h] = SIL.vb.split(' ').map(Number); const vb = `${x - pad} ${y - pad} ${w + pad * 2} ${h + pad * 2}`; return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='${vb}'><path fill='${fill}' d='${SIL.d}'/></svg>`)}")`; };
 
 const COR = [
   { n: { pt: 'Azul Rino', en: 'Rino Blue', es: 'Azul Rino' }, hex: '#123458', cmyk: '92 · 65 · 20 · 52', rgb: '18 · 52 · 88', pms: '534', on: '#F1EFEC', pct: 30 },
@@ -60,16 +58,13 @@ const L = {
   prop: { pt: 'Proporção de uso', en: 'Usage proportion', es: 'Proporción de uso' },
   propD: { pt: 'Off-white e Azul Rino sustentam a identidade. As demais entram como apoio, nunca como protagonistas.', en: 'Off-white and Rino Blue carry the identity. The others are support, never the lead.', es: 'Blanco roto y Azul Rino sostienen la identidad. Las demás son apoyo, nunca protagonistas.' },
   comb: { pt: 'Combinações', en: 'Combinations', es: 'Combinaciones' }, ok: { pt: 'Aprovadas', en: 'Approved', es: 'Aprobadas' }, no: { pt: 'Evitar', en: 'Avoid', es: 'Evitar' },
-  pad: { pt: 'Padrões', en: 'Patterns', es: 'Patrones' },
-  padD: { pt: 'A silhueta e a assinatura se repetem em grade para fundos, embalagens e peças. Passe o mouse sobre o padrão.', en: 'The silhouette and the wordmark repeat on a grid for backgrounds, packaging and pieces. Hover over the pattern.', es: 'La silueta y la firma se repiten en retícula para fondos, empaques y piezas. Pasa el mouse sobre el patrón.' },
-  padN: [{ pt: 'Silhueta', en: 'Silhouette', es: 'Silueta' }, { pt: 'Tipográfico', en: 'Typographic', es: 'Tipográfico' }, { pt: 'Misto', en: 'Mixed', es: 'Mixto' }],
   tex: { pt: 'Texturas e iconografia', en: 'Textures and iconography', es: 'Texturas e iconografía' },
   copied: { pt: 'copiado', en: 'copied', es: 'copiado' }
 };
 
 export default {
   cor: '#123458', ct: '#F1EFEC', c2: '#617890',
-  skip: ['Início'],
+  skip: ['Início', 'Checklists'],
   head: () => `<link rel="preload" href="/assets/fonts/zalando-sans-semiexpanded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:'Zalando Sans SemiExpanded';font-display:swap;font-weight:200 900;src:url(/assets/fonts/zalando-sans-semiexpanded-latin-wght-normal.woff2) format('woff2')}
@@ -77,11 +72,16 @@ export default {
 @font-face{font-family:'Outfit';font-display:swap;font-weight:100 900;src:url(/assets/fonts/outfit-latin-wght-normal.woff2) format('woff2')}
 @font-face{font-family:'Outfit';font-display:swap;font-weight:100 900;src:url(/assets/fonts/outfit-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF}
 .rz{font-family:'Zalando Sans SemiExpanded',sans-serif}.ro{font-family:'Outfit',sans-serif}
+.r-title{display:block;width:clamp(96px,14vw,180px);height:auto}
+.chero__cover{aspect-ratio:2.8 / 1}
+.pecas-grp{border-bottom:1px solid var(--line)}
+.pecas-grp + .pecas-grp{margin-top:0}
+.pecas-grp summary{cursor:pointer;padding:18px 0;font-size:1.15rem;font-weight:500}
+.pecas-grp[open] .ed{margin:12px 0 32px}
 .r-cover{position:absolute;inset:0;display:grid;place-items:center;background:#123458;color:#F1EFEC;overflow:hidden}
 .r-cover__lock{position:relative;display:flex;align-items:center;gap:clamp(14px,2.4vw,36px)}
-.r-cover__logo{width:clamp(240px,62vw,900px);height:auto;color:#F1EFEC}
+.r-cover__logo{width:clamp(140px,34vw,440px);height:auto;color:#F1EFEC}
 @media (prefers-reduced-motion:no-preference){html.js .r-cover__logo{animation:pop 1s var(--ease) .5s both}}
-@keyframes r-walk{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
 .r-defs{border-top:1px solid var(--line)}
 .r-defs div{display:grid;grid-template-columns:minmax(90px,1fr) 3fr;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line)}
 .r-defs dt{color:var(--muted);font:500 14px/1.2 'Outfit',sans-serif}
@@ -143,25 +143,16 @@ export default {
 .r-tabs{display:flex;gap:6px;margin-bottom:16px}
 .r-tabs [role=tab]{padding:8px 14px;border-radius:999px;border:1.5px solid #123458;background:transparent;color:#123458;font:600 13px/1 var(--f-body);cursor:pointer}
 .r-tabs [aria-selected=true]{background:#123458;color:#F1EFEC}
-.r-pats{display:grid;gap:14px}
-@media(min-width:900px){.r-pats{grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr}.r-pats>:first-child{grid-row:1/3}}
-.r-pat{position:relative;min-height:240px;border-radius:14px;overflow:hidden;background:var(--b)}
-.r-pat__l{position:absolute;left:14px;bottom:14px;padding:7px 12px;border-radius:999px;background:#F1EFEC;color:#123458;font:600 12px/1 var(--f-body);z-index:1}
-.r-pat__bg{position:absolute;inset:-12%;transform:translate3d(calc(var(--mx,0)*-40px),calc(var(--my,0)*-40px),0);transition:transform .9s var(--ease)}
-.r-pat--s .r-pat__bg{background:${silURI('#3A5674', 170)} 0 0/150px 92px repeat,${silURI('#3A5674', 170)} 75px 46px/150px 92px repeat,#123458}
-.r-pat--m .r-pat__bg{display:grid;align-content:start;gap:14px;padding-top:10px;background:#F1EFEC;color:#C3CAD4}.r-pat--m .r-pat__bg div{display:flex;gap:26px;align-items:center;white-space:nowrap;font:800 30px/1 'Zalando Sans SemiExpanded',sans-serif;letter-spacing:.04em}.r-pat--m .r-pat__bg div:nth-child(even){transform:translateX(-50px)}.r-pat--m svg{width:72px;height:34px;flex:none}.r-pat--m svg.r-pat__w{width:73px;height:22px}
-.r-pat--t .r-pat__bg{display:grid;align-content:start;gap:2px;color:#3A5674;font:800 34px/1 'Zalando Sans SemiExpanded',sans-serif;white-space:nowrap;letter-spacing:.06em;background:#2B2B2B}
-.r-pat--t .r-pat__bg span:nth-child(odd){transform:translateX(-46px)}.r-pat--t .r-pat__bg span{display:flex;gap:20px;padding-block:5px}.r-pat--t svg.r-pat__w{width:80px;height:24px;flex:none}
 .r-small{margin-top:clamp(40px,5vw,72px)}
 .r-navy{color:#123458}
 html[data-theme=dark] .r-navy,html[data-theme=dark] .r-defs dd,html[data-theme=dark] .r-cols h4{color:#B9C7D8}
 html[data-theme=dark] .r-toggle{color:#B9C7D8;border-color:#B9C7D8}html[data-theme=dark] .r-toggle[aria-pressed=true]{background:#B9C7D8;color:#123458}
 html[data-theme=dark] .r-card{background:#1a1a1a}html[data-theme=dark] .r-tabs [role=tab]{color:#B9C7D8;border-color:#B9C7D8}html[data-theme=dark] .r-tabs [aria-selected=true]{background:#B9C7D8;color:#123458}
 </style>`,
-  cover: (c) => `<div class="r-cover"><div class="r-cover__lock" role="img" aria-label="Rino">${art(LOCK, 'r-cover__logo')}</div></div>`,
-  /* Capítulo extra: mockups da marca aplicada (fotos de produto), entre os capítulos do manual e Peças */
+  title: () => art(WORD, 'r-title'),
+  cover: () => `<div class="r-cover"><div class="r-cover__lock" role="img" aria-label="Rino">${art(LOCK, 'r-cover__logo')}</div></div>`,
   extra: [{
-    id: 'aplicacoes',
+    id: 'aplicacoes', first: true,
     t: { pt: 'Aplicações', en: 'Applications', es: 'Aplicaciones' },
     lead: { pt: 'Mockups de vestuário, brindes e do kit de fim de ano com a marca aplicada.', en: 'Mockups of apparel, giveaways and the year-end kit with the brand applied.', es: 'Mockups de vestuario, regalos corporativos y el kit de fin de año con la marca aplicada.' },
     html: ({ l, esc }) => {
@@ -180,7 +171,7 @@ html[data-theme=dark] .r-card{background:#1a1a1a}html[data-theme=dark] .r-tabs [
   }],
   leads: {
     'Quem somos': L.defsLead, 'Logo': { pt: 'O sistema tem símbolo (silhueta), assinatura tipográfica e quatro arranjos para formatos diferentes.', en: 'The system has a symbol (silhouette), a wordmark and four lockups for different formats.', es: 'El sistema tiene símbolo (silueta), firma tipográfica y cuatro composiciones para distintos formatos.' },
-    'Tipografia': L.tipoLead, 'Cor': L.corLead, 'Elementos': L.padD
+    'Tipografia': L.tipoLead, 'Cor': L.corLead
   },
   chapters: {
     'Quem somos': ({ l }) => `
@@ -245,11 +236,8 @@ html[data-theme=dark] .r-card{background:#1a1a1a}html[data-theme=dark] .r-tabs [
     },
 
     'Elementos': ({ l, gallery }) => `
-<div class="r-pats">
-  <div class="r-pat r-pat--s" data-pattern-move data-reveal><div class="r-pat__bg" aria-hidden="true"></div><span class="r-pat__l">${tx(L.padN[0], l)}</span></div>
-  <div class="r-pat r-pat--t" data-pattern-move data-reveal><div class="r-pat__bg" aria-hidden="true">${Array.from({ length: 9 }, () => `<span>${'<svg class="r-pat__w"><use href="#r-w"/></svg>'.repeat(14)}</span>`).join('')}</div><span class="r-pat__l">${tx(L.padN[1], l)}</span></div>
-  <div class="r-pat r-pat--m" data-pattern-move data-reveal><div class="r-pat__bg" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><symbol id="r-s" viewBox="${SIL.vb}"><path fill="currentColor" d="${SIL.d}"/></symbol><symbol id="r-w" viewBox="${WORD.vb}">${WORD.d.map((d) => `<path fill="currentColor" d="${d}"/>`).join('')}</symbol></svg>${Array.from({ length: 8 }, (_, r) => `<div>${Array.from({ length: 9 }, (_, k) => (k + r) % 2 ? '<svg class="r-pat__w"><use href="#r-w"/></svg>' : '<svg><use href="#r-s"/></svg>').join('')}</div>`).join('')}</div><span class="r-pat__l">${tx(L.padN[2], l)}</span></div>
-</div>
-<div class="r-small"><p style="margin-bottom:20px;font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">${tx(L.tex, l)}</p>${gallery(31, 35, 'el', { pairFirst: true })}</div>`
+<h3 class="h3 r-navy" style="margin-bottom:20px">${tx(L.tex, l)}</h3>
+${gallery(32, 35, 'el', { stacked: true })}`,
+    'Dicas e regras': ({ gallery }) => gallery(38, 43, 'regras')
   }
 };

@@ -487,8 +487,8 @@ function edGallery(p, l, list, g, opts = {}) {
   const flush = () => { if (!buf.length) return; out += buf.length === 2 ? `<div class="ed__row ed__row--2">${buf.map((t) => fig(t)).join('')}</div>` : `<div class="ed__row zoomin">${fig(buf[0])}</div>`; buf = []; };
   main.forEach((t, i) => {
     const d = T(t.d, l);
-    if (d) { flush(); out += `<div class="ed__row ed__row--side${k++ % 2 ? ' is-rev' : ''}"><div class="ed__txt" data-reveal><h3>${esc(T(t.t, l))}</h3><p>${esc(d)}</p></div>${fig(t)}</div>`; }
-    else if (i === 0 && !opts.pairFirst) { out += `<div class="ed__row zoomin">${fig(t)}</div>`; }
+    if (d) { flush(); out += `<div class="ed__row${opts.stacked ? '' : ` ed__row--side${k++ % 2 ? ' is-rev' : ''}`}"><div class="ed__txt" data-reveal><h3>${esc(T(t.t, l))}</h3><p>${esc(d)}</p></div>${fig(t)}</div>`; }
+    else if (opts.stacked || (i === 0 && !opts.pairFirst)) { out += `<div class="ed__row zoomin">${fig(t)}</div>`; }
     else { buf.push(t); if (buf.length === 2) flush(); }
   });
   flush();
@@ -547,12 +547,15 @@ function casePage(p, l, i, list) {
     chapters.push({ id: 'c-' + (k + 1), title, html: custom ? custom(ctx) : edGallery(p, l, slice, 'c' + k), lead: custom ? (mod.leads && mod.leads[key] ? T(mod.leads[key], l) : '') : '' });
   });
   else if (telas.length) chapters.push({ id: 'c-1', title: u('present', l), html: edGallery(p, l, telas.filter((t) => !/^(sumário|fim)$/i.test(T(t.t, 'pt').trim())), 'c0', { max: 9 }) });
-  (mod.extra || []).forEach((x) => chapters.push({ id: x.id, title: T(x.t, l), html: x.html(ctx), lead: T(x.lead, l) })); // capítulos extras do case (ex.: Aplicações do Rino)
+  (mod.extra || []).forEach((x) => {
+    const chapter = { id: x.id, title: T(x.t, l), html: x.html(ctx), lead: T(x.lead, l) };
+    if (x.first) chapters.unshift(chapter); else chapters.push(chapter);
+  });
   Object.keys(LINKED).filter((k) => LINKED[k] === p.slug).forEach((k) => {
     const lk = PROJ.find((x) => x.slug === k); if (!lk) return;
     const lt = (lk.telas || []).map((t, j) => ({ ...t, n: j + 1 }));
     const ls = (lk.secoes || []).map((s2, j, a) => ({ t: s2.t, from: s2.p, to: (a[j + 1] ? a[j + 1].p : lt.length + 1) - 1 }));
-    const html = ls.length ? ls.map((s2, j) => `<div class="pecas-grp"><h3 class="pecas-grp__t" data-reveal>${esc(T(s2.t, l))}</h3>${edGallery(lk, l, lt.slice(s2.from - 1, s2.to), 'pc' + j, { max: 3, pairFirst: true })}</div>`).join('') : edGallery(lk, l, lt, 'pc', { max: 9 });
+    const html = ls.length ? ls.map((s2, j) => `<details class="pecas-grp"><summary>${esc(T(s2.t, l))}</summary>${edGallery(lk, l, lt.slice(s2.from - 1, s2.to), 'pc' + j, { max: 3, pairFirst: true })}</details>`).join('') : edGallery(lk, l, lt, 'pc', { max: 9 });
     chapters.push({ id: 'pecas', title: u('pieces', l), html, lead: T(lk.resumo, l) });
   });
   if (p.web) chapters.push({ id: 'c-site', title: u('site_t', l), html: webBlock(p, l) });
@@ -567,7 +570,7 @@ function casePage(p, l, i, list) {
   const body = `
 <section class="chero"><div class="wrap chero__in">
   <nav class="crumbs" aria-label="${u('a_crumb', l)}"><a href="${PRE[l]}/conteudos/#projetos" data-tr="${u('nav_art', l)}" data-c="${p._c}" data-ct="${p._ct}">${u('nav_art', l)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.titulo)}</span></nav>
-  <h1 class="chero__title" aria-label="${esc(p.titulo)}"><span aria-hidden="true">${words(p.titulo)}</span></h1>
+  <h1 class="chero__title" aria-label="${esc(p.titulo)}">${mod.title ? mod.title(ctx) : `<span aria-hidden="true">${words(p.titulo)}</span>`}</h1>
   <p class="chero__lead">${esc(T(p.resumo, l))}</p>
   ${ent.length ? `<ul class="chips">${ent.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
   <dl class="chero__meta"><div><dt>${u('year', l)}</dt><dd>${esc(p.ano)}</dd></div>${(e.contexto || []).length ? `<div><dt>${u('ctx', l)}</dt><dd>${esc(e.contexto.map((x) => etq(x, l)).join(', '))}</dd></div>` : ''}${(e.setor || []).length ? `<div><dt>${u('sector', l)}</dt><dd>${esc(e.setor.map((x) => etq(x, l)).join(', '))}</dd></div>` : ''}${telas.length ? `<div><dt>${u('pages', l)}</dt><dd>${telas.length}</dd></div>` : ''}</dl>
