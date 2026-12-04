@@ -235,7 +235,7 @@ for (const [c, ano] of colPages) {
 
 /* ---------- 4. Páginas fixas: miniatura geral do site ---------- */
 const PERSON_LD = (l) => ({ '@context': 'https://schema.org', ...PERSON, jobTitle: T(W.job, l), image: `${SITE}/assets/img/retrato-cor.webp`, address: { '@type': 'PostalAddress', addressLocality: 'São Paulo', addressCountry: 'BR' },
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Unesp' }, sameAs: ['https://www.linkedin.com/in/henrique-marinhos/', 'https://www.behance.net/henriquemarinhos', 'http://lattes.cnpq.br/8181966688647381'] });
+  alumniOf: [{ '@type': 'EducationalOrganization', name: 'Centro Universitário Belas Artes de São Paulo', url: 'https://www.belasartes.br' }, { '@type': 'CollegeOrUniversity', name: 'Unesp' }], sameAs: ['https://www.linkedin.com/in/henrique-marinhos/', 'https://www.behance.net/henriquemarinhos', 'http://lattes.cnpq.br/8181966688647381'] });
 const pageStub = stub; // página leve de reserva para rotas sem HTML próprio
 const og = { img: `${SITE}/assets/img/og.jpg`, w: 1200, h: 630 };
 write('index.html', setOg(read('index.html'), ogBlock({ title: W.site.pt, desc: W.desc.pt, path: '/', ...og, ld: PERSON_LD('pt') })));

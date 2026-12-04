@@ -907,6 +907,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 { r: { pt: 'Jovem Aprendiz', en: 'Young Apprentice', es: 'Joven Aprendiz' }, d: { pt: 'Set 2020 – Nov 2021', en: 'Sep 2020 – Nov 2021', es: 'Sep 2020 – Nov 2021' } }] }
     ],
     edu: [
+      { txt: 'BA', url: 'https://www.belasartes.br', name: 'Centro Universitário Belas Artes de São Paulo',
+        roles: [{ r: { pt: 'Pós-graduação Lato Sensu em Design Estratégico e Inovação', en: 'Postgraduate Specialization (Lato Sensu) in Strategic Design and Innovation', es: 'Posgrado Lato Sensu en Diseño Estratégico e Innovación' }, d: { pt: 'nov 2026 – nov 2027 (em andamento)', en: 'Nov 2026 – Nov 2027 (in progress)', es: 'nov 2026 – nov 2027 (en curso)' } }] },
       { logo: 'unesp.svg', pad: 1, url: 'https://www2.unesp.br', name: 'UNESP | Universidade Estadual Paulista “Julio de Mesquita Filho”',
         roles: [{ r: { pt: 'Bacharel em Relações Públicas', en: "Bachelor's degree in Public Relations", es: 'Licenciatura en Relaciones Públicas' }, d: { pt: 'Jul 2021 - Dez 2024', en: 'Jul 2021 - Dec 2024', es: 'Jul 2021 - Dic 2024' } }] },
       { logo: 'senai.svg', pad: 1, url: 'https://www.sp.senai.br', name: 'SENAI',

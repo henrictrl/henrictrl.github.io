@@ -183,6 +183,25 @@
  ],
  "edu": [
   {
+   "txt": "BA",
+   "url": "https://www.belasartes.br",
+   "name": "Centro Universitário Belas Artes de São Paulo",
+   "roles": [
+    {
+     "r": {
+      "pt": "Pós-graduação Lato Sensu em Design Estratégico e Inovação",
+      "en": "Postgraduate Specialization (Lato Sensu) in Strategic Design and Innovation",
+      "es": "Posgrado Lato Sensu en Diseño Estratégico e Innovación"
+     },
+     "d": {
+      "pt": "nov 2026 – nov 2027 (em andamento)",
+      "en": "Nov 2026 – Nov 2027 (in progress)",
+      "es": "nov 2026 – nov 2027 (en curso)"
+     }
+    }
+   ]
+  },
+  {
    "logo": "unesp.svg",
    "pad": 1,
    "url": "https://www2.unesp.br",
