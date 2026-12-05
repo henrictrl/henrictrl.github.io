@@ -78,7 +78,9 @@ const setOg = (html, block) => html
   .replace(/<!-- compartilhamento \(gerado[^>]*-->\n[\s\S]*?<!-- \/compartilhamento -->\n/g, '')
   .replace(/<\/head>/, block + '</head>');
 const setLang = (html, l) => html.replace(/<html lang="[^"]*">/, `<html lang="${HTML_LANG[l]}">`);
-const setTitle = (html, t) => html.replace(/<title>[^<]*<\/title>/, `<title>${esc(t)}</title>`);
+// aba do navegador: home = "Portfolio | Henrique Marinhos"; demais = só o nome da página (og:title segue completo)
+const tabT = (t) => /^Henrique Marinhos/.test(t) ? 'Portfolio | Henrique Marinhos' : t.replace(/ — (Artigos de )?Henrique Marinhos.*$/, '');
+const setTitle = (html, t) => html.replace(/<title>[^<]*<\/title>/, `<title>${esc(tabT(t))}</title>`);
 
 // Página leve: o texto (para buscadores) fica fora da vista; na tela, só o fundo no tema atual e os
 // pontos do logo, que aparecem se o carregamento passar de 0,25 s. Some quando o site é escrito por cima.
@@ -137,14 +139,14 @@ for (const p of PROJETOS) {
   const dir = ALIAS[p.slug] || p.slug, f = `projetos/${dir}/index.html`;
   if (!fs.existsSync(path.join(ROOT, f)) || !projImg[p.slug]) continue;
   const base = read(f), pth = `/projetos/${dir}/`, img = `${SITE}/${projImg[p.slug]}`;
-  const ptTitle = (base.match(/<title>([^<]*)<\/title>/) || [])[1] || `${T(p.tituloI18n || { pt: p.titulo }, 'pt')} — Henrique Marinhos`;
+  const ptTitle = (base.match(/<meta property="og:title" content="([^"]*)"/) || [])[1] || `${T(p.tituloI18n || { pt: p.titulo }, 'pt')} — Henrique Marinhos`;
   const ptDesc = (base.match(/<meta name="description" content="([^"]*)"/) || [])[1] || T(p.resumo, 'pt');
   for (const l of LANGS) {
     const lf = l === 'pt' ? f : `${l}/projetos/${dir}/index.html`;
     const own = fs.existsSync(path.join(ROOT, lf)) ? read(lf) : null;
     const isV2 = own && /<body class="/.test(own);
     const name = T(p.tituloI18n || { pt: p.titulo }, l), cat = T(p.cat, l);
-    const title = (isV2 && (own.match(/<title>([^<]*)<\/title>/) || [])[1]?.replace(/&amp;/g, '&')) || (l === 'pt' ? ptTitle.replace(/&amp;/g, '&') : `${name} — Henrique Marinhos`);
+    const title = (isV2 && (own.match(/<meta property="og:title" content="([^"]*)"/) || [])[1]?.replace(/&amp;/g, '&')) || (l === 'pt' ? ptTitle.replace(/&amp;/g, '&') : `${name} — Henrique Marinhos`);
     const desc = (isV2 && (own.match(/<meta name="description" content="([^"]*)"/) || [])[1]?.replace(/&quot;/g, '"').replace(/&amp;/g, '&')) || (l === 'pt' ? ptDesc.replace(/&quot;/g, '"').replace(/&amp;/g, '&') : (T(p.intro, l) || T(p.resumo, l)));
     const ld = { '@context': 'https://schema.org', '@type': 'CreativeWork', name, description: desc, url: SITE + PRE[l] + pth, image: img, creator: PERSON, inLanguage: HTML_LANG[l], ...(p.ano ? { dateCreated: String(p.ano) } : {}), ...(cat ? { genre: cat } : {}) };
     const blk = ogBlock({ title, desc, path: pth, lang: l, img, w: 1200, h: 800, ld });
