@@ -12,9 +12,13 @@
     var c = document.createElement('canvas'); c.width = w; c.height = h;
     var x = c.getContext('2d'), iw = img.naturalWidth, ih = img.naturalHeight, r = Math.max(w / iw, h / ih);
     x.drawImage(img, (w - iw * r) / 2, (h - ih * r) / 2, iw * r, ih * r);
-    var d = x.getImageData(0, 0, w, h).data, n = w * h, L = new Float32Array(n), i;
-    for (i = 0; i < n; i++) L[i] = (d[i * 4] * .299 + d[i * 4 + 1] * .587 + d[i * 4 + 2] * .114) / 255;
+    var d, n = w * h, L = new Float32Array(n), i, vis = 0;
+    try { d = x.getImageData(0, 0, w, h).data; } catch (e) { return null; }
+    c.width = c.height = 0;                              // libera memória (iOS tem teto de canvas)
+    for (i = 0; i < n; i++) { L[i] = (d[i * 4] * .299 + d[i * 4 + 1] * .587 + d[i * 4 + 2] * .114) / 255; if (d[i * 4 + 3]) vis++; }
+    if (vis < n * .5) return null;                       // foto não desenhou (decodificação/memória): evita quadro preto
     var s = Float32Array.from(L).sort(), lo = s[Math.floor(n * .01)], hi = s[Math.floor(n * .99)] || 1;
+    if (hi - lo < .04) return null;                      // imagem chapada = leitura falhou
     for (i = 0; i < n; i++) L[i] = Math.min(1, Math.max(0, ((L[i] - lo) / (hi - lo || 1) - .5) * 1.15 + .5));
     return L;
   }
@@ -40,13 +44,23 @@
       var la = a[0] + a[1] + a[2], lb = b[0] + b[1] + b[2];
       return la >= lb ? { hi: a, lo: b } : { hi: b, lo: a };
     }
+    var tries = 0;
+    function fail() {                                   // sem pontilhado: mostra só a foto, nunca um quadro preto
+      S = null; cv.style.visibility = 'hidden'; fig.classList.remove('pf-wait');
+    }
     function setup() {
       if (!img.complete || !img.naturalWidth) return;
       var dpr = Math.min(devicePixelRatio || 1, 2), W = Math.round(cv.clientWidth * dpr), H = Math.round(cv.clientHeight * dpr);
       if (!W || !H) return;
+      var s = Math.max(1, Math.round(dpr)), w = Math.ceil(W / s), h = Math.ceil(H / s), L = lum(img, w, h);
+      if (!L) {                                         // 1ª falha: espera decodificar e tenta de novo; depois desiste
+        if (tries++ < 2 && img.decode) img.decode().then(function () { setTimeout(setup, 60); }, fail);
+        else fail();
+        return;
+      }
+      tries = 0; cv.style.visibility = '';
       cv.width = W; cv.height = H;
-      var s = Math.max(1, Math.round(dpr)), w = Math.ceil(W / s), h = Math.ceil(H / s), B = floyd(lum(img, w, h), w, h);
-      var cell = new Float32Array(w * h); for (var j = 0; j < cell.length; j++) cell[j] = Math.random();  // ordem de dissolução
+      var B = floyd(L, w, h), cell = new Float32Array(w * h); for (var j = 0; j < cell.length; j++) cell[j] = Math.random();  // ordem de dissolução
       S = { W: W, H: H, s: s, w: w, B: B, cell: cell, img: ctx.createImageData(W, H), c: colors() };
       draw(); fig.classList.remove('pf-wait');
     }
@@ -75,8 +89,12 @@
       };
       raf = requestAnimationFrame(tick);
     }
-    img.addEventListener('load', setup);              // inclui troca de recorte mobile ↔ desktop
-    if (img.complete) setup();
+    img.addEventListener('load', function () { tries = 0; setup(); });   // inclui troca de recorte mobile ↔ desktop
+    img.addEventListener('error', fail);
+    if (img.complete) (img.decode ? img.decode().then(setup, setup) : setup());
+    cv.addEventListener('contextlost', function () { S = null; });          // Chrome descarta canvas em aba inativa
+    cv.addEventListener('contextrestored', setup);
+    addEventListener('pageshow', function (e) { if (e.persisted) setup(); }); // volta pelo histórico (bfcache)
     var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(setup, 200); });
     new MutationObserver(function () { if (S) { S.c = colors(); draw(); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
     return go;
