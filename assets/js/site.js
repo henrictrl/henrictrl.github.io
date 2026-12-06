@@ -228,7 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let homeBooted = false;
   const showRoute = (route, navId, skipScroll = false) => {
     document.body.classList.toggle('home-route', route === 'home');
-    document.title = route === 'home' ? 'Portfolio | Henrique Marinhos' : ({ work: i18n('nav.work', 'Projetos'), articles: i18n('nav.articles', 'Conteúdos'), about: i18n('nav.about', 'Sobre') })[route];
+    document.title = route === 'home' ? 'Henrique Marinhos — Portfolio' : ({ work: i18n('nav.work', 'Projetos'), articles: i18n('nav.articles', 'Conteúdos'), about: i18n('nav.about', 'Sobre') })[route] + ' — Henrique Marinhos';
     ROUTES.forEach(r => document.getElementById('view-' + r).style.display = (r === route) ? 'block' : 'none');
     if (navId) {
       document.querySelectorAll('[data-nav-id]').forEach(a => a.classList.toggle('current', a.dataset.navId === navId));
@@ -518,7 +518,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let amFrom = null;
   const openArticle = (a) => {
     if (!amOverlay.classList.contains('open')) { amPrevTitle = document.title; amFrom = { url: location.pathname + location.search + location.hash, y: window.scrollY }; } // de onde o modal abriu: ao fechar, volta para a mesma rolagem
-    document.title = artTitle(a);
+    document.title = artTitle(a) + ' — Henrique Marinhos';
     const articlePath = articleRoute(a);
     if (HMI.path() !== articlePath) history.pushState({ portfolioArticle: articleSlug(a) }, '', articlePath);
     const tok = ++amToken;
@@ -846,7 +846,7 @@ document.addEventListener('DOMContentLoaded', () => {
           ${anos.length ? `<div class="col-bar" role="navigation" aria-label="Edições"><a class="art-filter" href="${base}"${!C.ano ? ' aria-current="page"' : ''}>Todas</a>${anos.map(y => `<a class="art-filter" href="${base}${y}/"${C.ano === y ? ' aria-current="page"' : ''}>${y}</a>`).join('')}</div>` : ''}
           <div class="col-bar"><button type="button" class="art-filter col-copy">${LINK_ICO}<span>Copiar link</span></button></div>
           <div class="col-bar col-others" role="navigation" aria-label="Outras coleções">${outras.map(x => `<a class="art-filter" href="/conteudos/${x.s}/">${x.t}</a>`).join('')}</div>`;
-        document.title = `${c.t}${C.ano ? ' ' + C.ano : ''}`;
+        document.title = `${c.t}${C.ano ? ' ' + C.ano : ''} — Henrique Marinhos`;
         const btn = colHead.querySelector('.col-copy'), lbl = btn.querySelector('span');
         btn.onclick = async () => {
           const url = location.origin + base + (C.ano ? C.ano + '/' : '');

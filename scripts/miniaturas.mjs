@@ -5,13 +5,14 @@
      2) node scripts/miniaturas.mjs          (FORCE=1 node scripts/miniaturas.mjs refaz todas as imagens)
    No GitHub isso roda sozinho: .github/workflows/miniaturas.yml
    Gera:
-     assets/og/projetos/<pasta>.jpg   capa do card do projeto (1200×800, igual ao card)
+     assets/og/projetos/<pasta>.jpg   capa do card do projeto, recorte central 1200×630 (formato das redes)
      assets/og/artigos/<slug>.jpg     capa do artigo (1200×630)
-     páginas leves em PT, EN e ES     /, /sobre/, /projetos/, /artigos/, cada projeto e cada artigo
+     páginas leves em PT, EN e ES     /, /sobre/, /projetos/, /conteudos/, cada projeto e cada artigo
+                                      (/artigos/... antigos viram redirecionamento para /conteudos/...)
                                       (PT sem prefixo; EN em /en/..., ES em /es/...). Cada uma tem metatags
                                       de compartilhamento no idioma, canonical, hreflang, JSON-LD e texto legível
                                       sem JS; ao abrir, carregam o site (index.html ou projeto.html).
-     assets/og/colecoes/<slug>.jpg  mosaico de cada coleção de artigos + página leve /artigos/<slug>/ (só PT)
+     assets/og/colecoes/<slug>.jpg  mosaico de cada coleção de artigos + página leve /conteudos/<slug>/ (só PT)
      sitemap.xml e robots.txt
    ========================================================================= */
 import { createRequire } from 'node:module';
@@ -46,7 +47,7 @@ const W = { // textos das páginas leves
   desc: { pt: 'Estratégias de comunicação críticas e funcionais para marcas. Design gráfico, social media, redação e landing pages.',
           en: 'Critical, functional communication strategies for brands. Graphic design, social media, copywriting and landing pages.',
           es: 'Estrategias de comunicación críticas y funcionales para marcas. Diseño gráfico, redes sociales, redacción y landing pages.' },
-  home: { pt: 'Início', en: 'Home', es: 'Inicio' }, sobre: { pt: 'Sobre', en: 'About', es: 'Sobre mí' },
+  home: { pt: 'Início', en: 'Home', es: 'Inicio' }, conteudos: { pt: 'Conteúdos', en: 'Content', es: 'Contenidos' }, sobre: { pt: 'Sobre', en: 'About', es: 'Sobre mí' },
   projetos: { pt: 'Projetos', en: 'Projects', es: 'Proyectos' }, artigos: { pt: 'Artigos', en: 'Articles', es: 'Artículos' },
   todosP: { pt: 'Todos os projetos', en: 'All projects', es: 'Todos los proyectos' }, todosA: { pt: 'Todos os artigos', en: 'All articles', es: 'Todos los artículos' },
   ler: { pt: 'Ler no', en: 'Read on', es: 'Leer en' }, job: { pt: 'Designer e relações-públicas', en: 'Designer and PR specialist', es: 'Diseñador y relacionista público' },
@@ -78,8 +79,10 @@ const setOg = (html, block) => html
   .replace(/<!-- compartilhamento \(gerado[^>]*-->\n[\s\S]*?<!-- \/compartilhamento -->\n/g, '')
   .replace(/<\/head>/, block + '</head>');
 const setLang = (html, l) => html.replace(/<html lang="[^"]*">/, `<html lang="${HTML_LANG[l]}">`);
-// aba do navegador: home = "Portfolio | Henrique Marinhos"; demais = só o nome da página (og:title segue completo)
-const tabT = (t) => /^Henrique Marinhos/.test(t) ? 'Portfolio | Henrique Marinhos' : t.replace(/ — (Artigos de )?Henrique Marinhos.*$/, '');
+// aba do navegador: home = "Henrique Marinhos — Portfolio"; demais = "Nome — Henrique Marinhos" (igual ao og:title)
+const tabT = (t) => /^Henrique Marinhos/.test(t) ? 'Henrique Marinhos — Portfolio' : t.replace(/ — Artigos de Henrique Marinhos/, ' — Henrique Marinhos');
+// endereço antigo /artigos/... → /conteudos/... (mantém #âncora)
+const redirect = (to, l) => `<!doctype html><html lang="${HTML_LANG[l]}"><meta charset="utf-8"><title>Henrique Marinhos</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}${to}"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace('${to}'+location.hash)</script><a href="${to}">${SITE}${to}</a></html>\n`;
 const setTitle = (html, t) => html.replace(/<title>[^<]*<\/title>/, `<title>${esc(tabT(t))}</title>`);
 
 // Página leve: o texto (para buscadores) fica fora da vista; na tela, só o fundo no tema atual e os
@@ -101,11 +104,11 @@ const today = new Date().toISOString().slice(0, 10);
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
 
-/* ---------- 1. Miniaturas dos projetos: a capa do próprio card, em 1200×800 ---------- */
+/* ---------- 1. Miniaturas dos projetos: a capa do próprio card, recortada no centro em 1200×630 ---------- */
 await page.goto(LOCAL + '/conteudos/#projetos', { waitUntil: 'networkidle' });
 await page.addStyleTag({ content: `
   #work-case-grid { grid-template-columns: 1200px !important; gap: 40px !important; }
-  #work-case-grid .work-card-media { width: 1200px !important; height: 800px !important; aspect-ratio: auto !important; border-radius: 0 !important; margin: 0 !important; }
+  #work-case-grid .work-card-media { width: 1200px !important; height: 630px !important; aspect-ratio: auto !important; border-radius: 0 !important; margin: 0 !important; }
   #mx-cursor, header { display: none !important; }` });
 await page.waitForTimeout(800);
 const onGrid = await page.$$eval('#work-case-grid .work-card[data-pj]', (els) => els.map((e) => e.dataset.pj));
@@ -117,17 +120,17 @@ for (const slug of onGrid) {
   await media.scrollIntoViewIfNeeded();
   await page.waitForFunction((s) => [...document.querySelectorAll(`.work-card[data-pj="${s}"] img`)].every((i) => i.complete), slug, { timeout: 15000 }).catch(() => {});
   await page.waitForTimeout(3000); // capas animadas: espera a animação assentar
-  const box = await media.boundingBox(); // recorte exato 1200×800 (evita 1 px a mais por arredondamento)
-  await page.screenshot({ path: path.join(ROOT, file), type: 'jpeg', quality: 82, clip: { x: Math.round(box.x), y: Math.round(box.y), width: 1200, height: 800 } });
+  const box = await media.boundingBox(); // recorte exato 1200×630 (evita 1 px a mais por arredondamento)
+  await page.screenshot({ path: path.join(ROOT, file), type: 'jpeg', quality: 82, clip: { x: Math.round(box.x), y: Math.round(box.y), width: 1200, height: 630 } });
   projImg[slug] = file;
 }
 // fora da grade (projetos ocultos da lista): a capa do cadastro, recortada como no card
-const solo = await browser.newPage({ viewport: { width: 1200, height: 800 } });
+const solo = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 for (const p of PROJETOS) {
   if (projImg[p.slug] || !p.capa) continue;
   if (has(`assets/og/projetos/${ALIAS[p.slug] || p.slug}.jpg`)) { projImg[p.slug] = `assets/og/projetos/${ALIAS[p.slug] || p.slug}.jpg`; continue; }
   const src = /^https?:/.test(p.capa) ? p.capa : `${LOCAL}/${p.capa}`;
-  await solo.setContent(`<body style="margin:0;background:#f5f5f5"><img src="${src}" style="width:1200px;height:800px;object-fit:cover;display:block"></body>`);
+  await solo.setContent(`<body style="margin:0;background:#f5f5f5"><img src="${src}" style="width:1200px;height:630px;object-fit:cover;display:block"></body>`);
   await solo.waitForFunction(() => document.images[0].complete, null, { timeout: 15000 }).catch(() => {});
   const file = `assets/og/projetos/${ALIAS[p.slug] || p.slug}.jpg`;
   await solo.screenshot({ path: path.join(ROOT, file), type: 'jpeg', quality: 82 });
@@ -149,7 +152,7 @@ for (const p of PROJETOS) {
     const title = (isV2 && (own.match(/<meta property="og:title" content="([^"]*)"/) || [])[1]?.replace(/&amp;/g, '&')) || (l === 'pt' ? ptTitle.replace(/&amp;/g, '&') : `${name} — Henrique Marinhos`);
     const desc = (isV2 && (own.match(/<meta name="description" content="([^"]*)"/) || [])[1]?.replace(/&quot;/g, '"').replace(/&amp;/g, '&')) || (l === 'pt' ? ptDesc.replace(/&quot;/g, '"').replace(/&amp;/g, '&') : (T(p.intro, l) || T(p.resumo, l)));
     const ld = { '@context': 'https://schema.org', '@type': 'CreativeWork', name, description: desc, url: SITE + PRE[l] + pth, image: img, creator: PERSON, inLanguage: HTML_LANG[l], ...(p.ano ? { dateCreated: String(p.ano) } : {}), ...(cat ? { genre: cat } : {}) };
-    const blk = ogBlock({ title, desc, path: pth, lang: l, img, w: 1200, h: 800, ld });
+    const blk = ogBlock({ title, desc, path: pth, lang: l, img, w: 1200, h: 630, ld });
     if (isV2) {
       write(lf, setOg(own, blk));
     } else {
@@ -186,13 +189,15 @@ for (const a of ARTIGOS) {
     await solo.waitForFunction(() => document.images[0].complete, null, { timeout: 15000 }).catch(() => {});
     await solo.screenshot({ path: path.join(ROOT, img), type: 'jpeg', quality: 82 });
   }
-  const pth = `/artigos/${encodeURIComponent(slug)}/`;
+  const pth = `/conteudos/${encodeURIComponent(slug)}/`;
   for (const l of LANGS) {
     const t = (l !== 'pt' && a['t_' + l]) || a.t, title = `${t} — Henrique Marinhos`;
     const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: t, url: SITE + PRE[l] + pth, image: `${SITE}/${img}`, author: { ...PERSON, name: a.a || 'Henrique Marinhos' }, ...(a.d ? { datePublished: a.d } : {}), ...(a.site ? { publisher: { '@type': 'Organization', name: a.site } } : {}), sameAs: a.u, inLanguage: HTML_LANG[l] };
-    const inner = `${H1(t)}<p>${esc([a.site, a.d && a.d.split('-').reverse().join('/'), a.a].filter(Boolean).join(' · '))}</p><p><a href="${esc(a.u)}" rel="noopener">${T(W.ler, l)} ${esc(a.site || 'site')}</a> · <a href="${PRE[l]}/artigos/">${T(W.todosA, l)}</a></p>`;
+    const inner = `${H1(t)}<p>${esc([a.site, a.d && a.d.split('-').reverse().join('/'), a.a].filter(Boolean).join(' · '))}</p><p><a href="${esc(a.u)}" rel="noopener">${T(W.ler, l)} ${esc(a.site || 'site')}</a> · <a href="${PRE[l]}/conteudos/">${T(W.todosA, l)}</a></p>`;
     const html = setBody(setOg(setTitle(setLang(stub, l), title), ogBlock({ title, desc: a.site || 'Henrique Marinhos', path: pth, lang: l, img: `${SITE}/${img}`, w: 1200, h: 630, ld })), inner);
-    write(`${PRE[l].slice(1) ? PRE[l].slice(1) + '/' : ''}artigos/${slug}/index.html`, html);
+    const dir = PRE[l].slice(1) ? PRE[l].slice(1) + '/' : '';
+    write(`${dir}conteudos/${slug}/index.html`, html);
+    write(`${dir}artigos/${slug}/index.html`, redirect(`${PRE[l]}${pth}`, l));
   }
   sitemap.push([pth, a.d || today]);
   nArt++;
@@ -201,7 +206,7 @@ for (const a of ARTIGOS) {
 /* ---------- 3b. Coleções de artigos: /artigos/<slug>/ e /artigos/mostra-sp/<ano>/ (só PT) + mosaico 1200×630 ---------- */
 const { COLECOES, colMatch } = data('assets/data/colecoes.js');
 const artSrc = (a) => a.img ? (a.img.startsWith('../') ? 'assets/' + a.img.slice(3) : 'assets/artigos/' + a.img) : (a.imgPath && !/^https?:/.test(a.imgPath) ? a.imgPath : '');
-const artHref = (a) => a.project ? `/projetos/${ALIAS[a.project] || a.project}/` : `/artigos/${encodeURIComponent(articleSlug(a))}/`;
+const artHref = (a) => a.project ? `/projetos/${ALIAS[a.project] || a.project}/` : `/conteudos/${encodeURIComponent(articleSlug(a))}/`;
 const sitemapPT = []; // coleções existem só em PT
 const colPages = [];
 for (const c of COLECOES) {
@@ -222,16 +227,17 @@ for (const [c, ano] of colPages) {
   await solo.waitForFunction(() => [...document.images].every((i) => i.complete), null, { timeout: 15000 }).catch(() => {});
   fs.mkdirSync(path.join(ROOT, 'assets/og/colecoes'), { recursive: true });
   await solo.screenshot({ path: path.join(ROOT, img), type: 'jpeg', quality: 82 });
-  const pth = `/artigos/${c.s}/${ano ? ano + '/' : ''}`;
+  const pth = `/conteudos/${c.s}/${ano ? ano + '/' : ''}`;
   const name = c.t + (ano ? ' ' + ano : '');
-  const title = `${name} — Artigos de Henrique Marinhos`;
+  const title = `${name} — Henrique Marinhos`;
   const desc = `${c.d} ${lista.length} ${lista.length === 1 ? 'texto' : 'textos'}.`;
   const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: SITE + pth, description: desc, author: PERSON, inLanguage: 'pt-br',
     hasPart: lista.map((a) => ({ '@type': 'Article', headline: a.t, url: SITE + artHref(a) })) };
   const block = ogBlock({ title, desc, path: pth, lang: 'pt', img: `${SITE}/${img}`, w: 1200, h: 630, ld })
     .replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n/g, '').replace(/<meta property="og:locale:alternate"[^>]*>\n?/g, '');
-  const inner = `${H1(name)}<p>${esc(desc)}</p><ul>${lista.map((a) => `<li><a href="${artHref(a)}">${esc(a.t)}</a></li>`).join('')}</ul><p><a href="/artigos/">${T(W.todosA, 'pt')}</a></p>`;
-  write(`artigos/${c.s}/${ano ? ano + '/' : ''}index.html`, setBody(setOg(setTitle(setLang(stub, 'pt'), title), block), inner));
+  const inner = `${H1(name)}<p>${esc(desc)}</p><ul>${lista.map((a) => `<li><a href="${artHref(a)}">${esc(a.t)}</a></li>`).join('')}</ul><p><a href="/conteudos/">${T(W.todosA, 'pt')}</a></p>`;
+  write(`conteudos/${c.s}/${ano ? ano + '/' : ''}index.html`, setBody(setOg(setTitle(setLang(stub, 'pt'), title), block), inner));
+  write(`artigos/${c.s}/${ano ? ano + '/' : ''}index.html`, redirect(pth, 'pt'));
   sitemapPT.push([pth, today]);
 }
 
@@ -242,7 +248,8 @@ const pageStub = stub; // página leve de reserva para rotas sem HTML próprio
 const og = { img: `${SITE}/assets/img/og.jpg`, w: 1200, h: 630 };
 write('index.html', setOg(read('index.html'), ogBlock({ title: W.site.pt, desc: W.desc.pt, path: '/', ...og, ld: PERSON_LD('pt') })));
 write('404.html', setOg(read('404.html'), ogBlock({ title: W.site.pt, desc: W.desc.pt, path: '/', ...og })));
-const FIXED = [['/', null], ['/sobre/', 'sobre'], ['/projetos/', 'projetos'], ['/artigos/', 'artigos']];
+const FIXED = [['/', null], ['/sobre/', 'sobre'], ['/projetos/', 'projetos'], ['/conteudos/', 'conteudos']];
+for (const l of LANGS) write(`${PRE[l].slice(1) ? PRE[l].slice(1) + '/' : ''}artigos/index.html`, redirect(`${PRE[l]}/conteudos/`, l));
 for (const [pth, key] of FIXED) {
   for (const l of LANGS) {
     if (l === 'pt' && pth === '/') continue; // "/" é o index.html
@@ -253,13 +260,13 @@ for (const [pth, key] of FIXED) {
     if (own && (/<body class="/.test(own) || /http-equiv="refresh"/.test(own))) {
       write(target, setOg(own, blk));
     } else {
-      const nav = ['home', 'projetos', 'artigos', 'sobre'].map((k) => `<a href="${PRE[l]}${k === 'home' ? '/' : `/${k}/`}">${T(W[k], l)}</a>`).join(' · ');
+      const nav = ['home', 'conteudos', 'sobre'].map((k) => `<a href="${PRE[l]}${k === 'home' ? '/' : `/${k}/`}">${T(W[k], l)}</a>`).join(' · ');
       let html = setOg(setTitle(setLang(own || pageStub, l), title), blk);
       html = setBody(html, `${H1(name)}<p>Henrique Marinhos — ${esc(T(W.desc, l))}</p><p>${nav}</p>`);
       write(target, html);
     }
   }
-  sitemap.unshift([pth, today]);
+  if (key !== 'projetos') sitemap.unshift([pth, today]); // /projetos/ redireciona para /conteudos/#projetos
 }
 
 /* ---------- 5. Mapa do site (com as versões de idioma) e robots.txt ---------- */

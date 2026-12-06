@@ -248,7 +248,7 @@ function head(l, o) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(/^Henrique Marinhos/.test(o.title) ? 'Portfolio | Henrique Marinhos' : o.title.replace(/ — (Artigos de )?Henrique Marinhos.*$/, ''))}</title>
+<title>${esc(/^Henrique Marinhos/.test(o.title) ? 'Henrique Marinhos — Portfolio' : o.title.replace(/ — Artigos de Henrique Marinhos/, ' — Henrique Marinhos'))}</title>
 <meta name="description" content="${esc(o.desc)}">
 <meta name="theme-color" content="#ffffff">
 <!-- compartilhamento (gerado por scripts/v2/gerar.mjs; o scripts/miniaturas.mjs substitui este bloco) -->
