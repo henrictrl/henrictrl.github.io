@@ -79,8 +79,8 @@ const setOg = (html, block) => html
   .replace(/<!-- compartilhamento \(gerado[^>]*-->\n[\s\S]*?<!-- \/compartilhamento -->\n/g, '')
   .replace(/<\/head>/, block + '</head>');
 const setLang = (html, l) => html.replace(/<html lang="[^"]*">/, `<html lang="${HTML_LANG[l]}">`);
-// aba do navegador: home = "Henrique Marinhos — Portfolio"; demais = "Nome — Henrique Marinhos" (igual ao og:title)
-const tabT = (t) => /^Henrique Marinhos/.test(t) ? 'Henrique Marinhos — Portfolio' : t.replace(/ — Artigos de Henrique Marinhos/, ' — Henrique Marinhos');
+// aba do navegador: home = "Henrique Marinhos — Portfolio"; demais = só o nome da página (og:title segue completo)
+const tabT = (t) => /^Henrique Marinhos/.test(t) ? 'Henrique Marinhos — Portfolio' : t.replace(/ — (Artigos de )?Henrique Marinhos.*$/, '');
 // endereço antigo /artigos/... → /conteudos/... (mantém #âncora)
 const redirect = (to, l) => `<!doctype html><html lang="${HTML_LANG[l]}"><meta charset="utf-8"><title>Henrique Marinhos</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}${to}"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace('${to}'+location.hash)</script><a href="${to}">${SITE}${to}</a></html>\n`;
 const setTitle = (html, t) => html.replace(/<title>[^<]*<\/title>/, `<title>${esc(tabT(t))}</title>`);

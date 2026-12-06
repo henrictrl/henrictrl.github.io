@@ -248,7 +248,7 @@ function head(l, o) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(/^Henrique Marinhos/.test(o.title) ? 'Henrique Marinhos — Portfolio' : o.title.replace(/ — Artigos de Henrique Marinhos/, ' — Henrique Marinhos'))}</title>
+<title>${esc(/^Henrique Marinhos/.test(o.title) ? 'Henrique Marinhos — Portfolio' : o.title.replace(/ — (Artigos de )?Henrique Marinhos.*$/, ''))}</title>
 <meta name="description" content="${esc(o.desc)}">
 <meta name="theme-color" content="#ffffff">
 <!-- compartilhamento (gerado por scripts/v2/gerar.mjs; o scripts/miniaturas.mjs substitui este bloco) -->
@@ -257,7 +257,7 @@ function head(l, o) {
 <meta property="og:title" content="${esc(o.title)}"><meta property="og:description" content="${esc(o.desc)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${og}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(o.title)}"><meta name="twitter:description" content="${esc(o.desc)}"><meta name="twitter:image" content="${og}">
 ${o.jsonld ? `<script type="application/ld+json">${JSON.stringify(o.jsonld)}</script>\n` : ''}<!-- /compartilhamento -->
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png?v=2"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=2"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/js/tema.js?v=${V}"></script>
 <script>(function(h){h.classList.add('js');try{if(/[?&]nomotion/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('mx-off');else if(sessionStorage.getItem('mx-seen'))h.classList.add('mx-seen');sessionStorage.removeItem('cortina')}catch(e){}})(document.documentElement)</script>
