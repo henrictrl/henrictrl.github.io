@@ -4,7 +4,7 @@
    O script recorta cada moldura (visor em pé, visor deitado e miniaturas) com o rosto no centro,
    usando o maior recorte possível; só aproxima o necessário para centralizar. */
 window.RETRATOS = [
-  { src:'/assets/img/retratos/parque.webp', thumb:'/assets/img/retratos/parque-p.webp', w:2364, h:1330,
+  { src:'/assets/img/retratos/parque-2026.webp', thumb:'/assets/img/retratos/parque-2026-p.webp', w:2364, h:1330,
     fx:0.51, fy:0.286, fw:0.123, cy:0.34, by:0.9, // menos zoom; recorte acaba acima dos antebraços
     alt:{ pt:'Henrique sorrindo num parque arborizado, de camisa verde-oliva', en:'Henrique smiling in a leafy park, wearing an olive shirt', es:'Henrique sonriendo en un parque arbolado, con camisa verde oliva' } },
   { src:'/assets/img/retratos/curitiba.webp', thumb:'/assets/img/retratos/curitiba-p.webp', w:768, h:1024,
