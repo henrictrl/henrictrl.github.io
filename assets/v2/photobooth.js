@@ -26,10 +26,10 @@
   var MAIN = 0.14, THUMB = 0.34, FYD = 0.45;
   function crop(el, r, box, minFace) {
     var bw = box.clientWidth, bh = box.clientHeight; if (!bw || !bh) return;
-    // ajustes por foto (retratos.js): cy = altura do rosto na moldura; mf = rosto mínimo no visor (menor = menos zoom)
+    // ajustes por foto (retratos.js): cy = altura do rosto na moldura; mf = rosto mínimo no visor (menor = menos zoom); by = limite de baixo do recorte
     var FY = r.cy || FYD; if (minFace === MAIN && r.mf) minFace = r.mf;
     var a = bw / bh, W = r.w, H = r.h, X = r.fx * W, Y = r.fy * H;
-    var w = Math.min(2 * Math.min(X, W - X), a * Y / FY, a * (H - Y) / (1 - FY), r.fw * W / minFace), h = w / a;
+    var w = Math.min(2 * Math.min(X, W - X), a * Y / FY, a * ((r.by || 1) * H - Y) / (1 - FY), r.fw * W / minFace), h = w / a;
     var s = el.style;
     s.objectFit = 'fill'; s.right = s.bottom = 'auto';
     s.width = (W / w * 100) + '%'; s.height = (H / h * 100) + '%';
