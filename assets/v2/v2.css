@@ -505,11 +505,10 @@ html.js .piece img.piece__i:not(.is-ready) { opacity: 0 !important; } /* mosaico
 .pb__n { font-size: 12px; font-weight: 500; color: var(--gray-500); font-variant-numeric: tabular-nums; }
 .pb__body { display: flex; flex-direction: column; }
 .pb__view { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--gray-200); touch-action: pan-y; }
-.pb__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--x) var(--y);
-  transform: scale(var(--z)); transform-origin: var(--x) var(--y); transition: transform .7s var(--ease); }
+.pb__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; } /* recorte com rosto no centro: photobooth.js */
 .pb__img.is-in { animation: pbSettle .9s var(--ease); }
-@keyframes pbSettle { from { transform: scale(calc(var(--z) + .04)); } }
-.pb.is-whole .pb__img { object-fit: contain; transform: none; }
+@keyframes pbSettle { from { transform: scale(1.04); } } /* origem no centro = no rosto */
+.pb.is-whole .pb__img { object-fit: contain; }
 .pb__flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
 .pb__flash.go { animation: pbFlash .5s ease-out; }
 @keyframes pbFlash { 12% { opacity: .9; } 100% { opacity: 0; } }
@@ -522,9 +521,9 @@ html.js .piece img.piece__i:not(.is-ready) { opacity: 0 !important; } /* mosaico
 .pb__tray { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 10px; margin: 0; list-style: none; max-height: 140px;
   transition: max-height .4s var(--ease), padding .4s var(--ease), opacity .3s; }
 .pb.no-tray .pb__tray { max-height: 0; padding-block: 0; opacity: 0; overflow: hidden; }
-.pb__thumb { display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 5px; overflow: hidden; cursor: pointer; background: var(--gray-200);
+.pb__thumb { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 5px; overflow: hidden; cursor: pointer; background: var(--gray-200);
   opacity: .5; box-shadow: 0 0 0 2px transparent; transition: opacity .25s, box-shadow .25s; }
-.pb__thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pb__thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; max-width: none; }
 .pb__thumb:hover { opacity: .85; }
 .pb__thumb[aria-pressed="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--ink); }
 .pb button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -534,7 +533,6 @@ html.js .piece img.piece__i:not(.is-ready) { opacity: 0 !important; } /* mosaico
 @media (min-width: 768px), (orientation: landscape) and (max-height: 520px) {
   .pb__body { flex-direction: row; }
   .pb__view { flex: 1; aspect-ratio: 4 / 3; }
-  .pb__img { object-position: var(--lx) var(--ly); transform: scale(var(--lz)); transform-origin: var(--lx) var(--ly); }
   .pb__tray { grid-template-columns: 1fr; grid-template-rows: repeat(4, minmax(0, 1fr)); width: 72px; max-height: none; }
   .pb__thumb { aspect-ratio: auto; height: 100%; } /* miniaturas ocupam a altura toda da coluna */
   .pb.no-tray .pb__tray { width: 0; padding-inline: 0; }

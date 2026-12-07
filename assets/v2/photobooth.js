@@ -21,14 +21,28 @@
   full.querySelector('button').addEventListener('click', function () { full.close(); });
   full.addEventListener('click', function (e) { if (e.target === full) full.close(); });
 
+  /* Recorte: rosto no centro horizontal e a 45% da altura (centro ótico). Pega o maior recorte que
+     mantém o rosto nessa posição sem sair da foto; o rosto ocupa no mínimo MAIN/THUMB da largura. */
+  var MAIN = 0.14, THUMB = 0.34, FY = 0.45;
+  function crop(el, r, box, minFace) {
+    var bw = box.clientWidth, bh = box.clientHeight; if (!bw || !bh) return;
+    var a = bw / bh, W = r.w, H = r.h, X = r.fx * W, Y = r.fy * H;
+    var w = Math.min(2 * Math.min(X, W - X), a * Y / FY, a * (H - Y) / (1 - FY), r.fw * W / minFace), h = w / a;
+    var s = el.style;
+    s.objectFit = 'fill'; s.right = s.bottom = 'auto';
+    s.width = (W / w * 100) + '%'; s.height = (H / h * 100) + '%';
+    s.left = (-(X - w / 2) / w * 100) + '%'; s.top = (-(Y - FY * h) / h * 100) + '%';
+  }
+  function clear(el) { var s = el.style; s.objectFit = s.width = s.height = s.left = s.top = s.right = s.bottom = ''; }
+
   roots.forEach(function (root) {
     var img = root.querySelector('.pb__img'), flash = root.querySelector('.pb__flash'), num = root.querySelector('.pb__n'),
         view = root.querySelector('.pb__view'), thumbs = [].slice.call(root.querySelectorAll('.pb__thumb')), i = 0;
 
     function paint(k) {
       var r = R[k];
-      ['x', 'y', 'z', 'lx', 'ly', 'lz'].forEach(function (p) { img.style.setProperty('--' + p, r[p]); });
       img.width = r.w; img.height = r.h; img.src = r.src; img.alt = r.alt[L];
+      fit();
       thumbs.forEach(function (b, n) { b.setAttribute('aria-pressed', n === k); });
       num.textContent = (k + 1) + ' / ' + R.length;
       if (!calm) { img.classList.remove('is-in'); void img.offsetWidth; img.classList.add('is-in'); }
@@ -49,6 +63,7 @@
       else if (a === 'tray' || a === 'whole') {
         var on = root.classList.toggle(a === 'tray' ? 'no-tray' : 'is-whole'), lab = (a === 'tray' ? t.r : t.y)[on ? 1 : 0];
         b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', lab); b.title = lab;
+        requestAnimationFrame(fitAll);
       } else if (a === 'full') {
         fullImg.src = R[i].src; fullImg.alt = R[i].alt[L];
         full.showModal ? full.showModal() : full.setAttribute('open', '');
@@ -58,6 +73,12 @@
       if (e.key === 'ArrowRight') { go(i + 1); e.preventDefault(); }
       if (e.key === 'ArrowLeft') { go(i - 1); e.preventDefault(); }
     });
+    // recorta cada moldura com o rosto no centro (recalcula quando a moldura muda de tamanho)
+    function fit() { if (root.classList.contains('is-whole')) { clear(img); return; } crop(img, R[i], view, MAIN); }
+    function fitAll() { fit(); thumbs.forEach(function (b, n) { crop(b.firstElementChild, R[n], b, THUMB); }); }
+    if (window.ResizeObserver) { var ro = new ResizeObserver(fitAll); ro.observe(view); thumbs.forEach(function (b) { ro.observe(b); }); }
+    fitAll();
+
     var x0 = null; // deslizar no celular
     view.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
     view.addEventListener('pointerup', function (e) {
