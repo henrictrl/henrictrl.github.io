@@ -518,7 +518,7 @@ html.js .piece img.piece__i:not(.is-ready) { opacity: 0 !important; } /* mosaico
 .pb__arrow--p { left: 10px; } .pb__arrow--n { right: 10px; }
 .pb__view:hover .pb__arrow, .pb__arrow:focus-visible { opacity: 1; }
 @media (hover: none) { .pb__arrow { opacity: .75; } }
-.pb__tray { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 10px; margin: 0; list-style: none; max-height: 140px;
+.pb__tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px; margin: 0; list-style: none; max-height: 140px;
   transition: max-height .4s var(--ease), padding .4s var(--ease), opacity .3s; }
 .pb.no-tray .pb__tray { max-height: 0; padding-block: 0; opacity: 0; overflow: hidden; }
 .pb__thumb { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 5px; overflow: hidden; cursor: pointer; background: var(--gray-200);
@@ -533,7 +533,7 @@ html.js .piece img.piece__i:not(.is-ready) { opacity: 0 !important; } /* mosaico
 @media (min-width: 768px), (orientation: landscape) and (max-height: 520px) {
   .pb__body { flex-direction: row; }
   .pb__view { flex: 1; aspect-ratio: 4 / 3; }
-  .pb__tray { grid-template-columns: 1fr; grid-template-rows: repeat(4, minmax(0, 1fr)); width: 72px; max-height: none; }
+  .pb__tray { grid-template-columns: 1fr; grid-template-rows: repeat(3, minmax(0, 1fr)); width: 72px; max-height: none; }
   .pb__thumb { aspect-ratio: auto; height: 100%; } /* miniaturas ocupam a altura toda da coluna */
   .pb.no-tray .pb__tray { width: 0; padding-inline: 0; }
 }
