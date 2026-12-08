@@ -55,6 +55,13 @@ a.lang-btn { line-height: 0; }
 .hero-grid { display: flex; flex-direction: column; align-items: center; gap: 28px; padding-block: 8px 72px; }
 @media (min-width: 768px) { .hero-grid { flex-direction: row; justify-content: space-between; align-items: center; gap: 24px; padding-block: 16px 104px; } }
 .hero-grid .headline { white-space: nowrap; }
+/* subtítulo da home: uma área por vertente do site, cada uma leva à sua versão */
+.hero-copy { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.hero-sub { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-sub a { display: inline-block; font-size: 13px; line-height: 1; padding: 9px 13px; border-radius: 999px; color: var(--gray-600); box-shadow: inset 0 0 0 1px var(--gray-200); text-decoration: none; transition: color .2s, box-shadow .2s; }
+.hero-sub a:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--gray-400); }
+.hero-sub a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (min-width: 768px) { .hero-sub a { font-size: 14px; } }
 .hport { --w: min(270px, 66vw); display: flex; flex-direction: column; align-items: center; flex: none; }
 .hport__fig.about-photo { width: var(--w); aspect-ratio: 5 / 6; margin: 0; box-shadow: 0 0 0 1px var(--gray-200); }
 .hport__fig.about-photo img { object-position: 50% 50%; }
@@ -91,7 +98,8 @@ a.lang-btn { line-height: 0; }
 @media (prefers-reduced-motion: no-preference) {
   html.js .headline[data-rise] .w > span { animation: rise .85s var(--ease) both; animation-delay: calc(.06s + var(--i) * .038s); }
   html.js .hport { animation: pop .85s var(--ease) .18s both; }
-  html.js.is-loading .headline[data-rise] .w > span, html.js.is-loading .hport { animation: none; opacity: 0; }
+  html.js .hero-sub { animation: pop .85s var(--ease) .42s both; }
+  html.js.is-loading .headline[data-rise] .w > span, html.js.is-loading .hport, html.js.is-loading .hero-sub { animation: none; opacity: 0; }
 }
 @keyframes rise { from { transform: translateY(108%); } to { transform: none; } }
 @keyframes pop { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }

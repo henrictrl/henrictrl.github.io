@@ -41,13 +41,20 @@
     var img = root.querySelector('.pb__img'), flash = root.querySelector('.pb__flash'), num = root.querySelector('.pb__n'),
         view = root.querySelector('.pb__view'), thumbs = [].slice.call(root.querySelectorAll('.pb__thumb')), i = 0;
 
+    /* Correção da foto esticada: trocar src e recorte juntos fazia o navegador mostrar a foto antiga
+       com as medidas da nova até a nova carregar. Agora decodifica antes e aplica tudo no mesmo quadro. */
     function paint(k) {
-      var r = R[k];
-      img.width = r.w; img.height = r.h; img.src = r.src; img.alt = r.alt[L];
-      fit();
+      var r = R[k], pre = new Image();
       thumbs.forEach(function (b, n) { b.setAttribute('aria-pressed', n === k); });
       num.textContent = (k + 1) + ' / ' + R.length;
-      if (!calm) { img.classList.remove('is-in'); void img.offsetWidth; img.classList.add('is-in'); }
+      pre.src = r.src;
+      function apply() {
+        if (k !== i) return; // usuário já trocou de novo; ignora a foto antiga
+        img.src = r.src; img.width = r.w; img.height = r.h; img.alt = r.alt[L];
+        fit();
+        if (!calm) { img.classList.remove('is-in'); void img.offsetWidth; img.classList.add('is-in'); }
+      }
+      (pre.decode ? pre.decode() : Promise.resolve()).then(apply, apply);
     }
     function go(k) {
       k = (k + R.length) % R.length; if (k === i) return; i = k;
