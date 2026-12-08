@@ -104,7 +104,9 @@ function dominantColor(files) {
 const UI = {
   role: { pt: 'Designer e relações-públicas', en: 'Designer and PR specialist', es: 'Diseñador y relacionista público' },
   desc: { pt: 'Estratégias de comunicação críticas e funcionais para marcas. Design gráfico, social media, redação e landing pages.', en: 'Critical, functional communication strategies for brands. Graphic design, social media, copywriting and landing pages.', es: 'Estrategias de comunicación críticas y funcionales para marcas. Diseño gráfico, redes sociales, redacción y landing pages.' },
-  hero: { pt: '<span class="dim">Designer e<br>relações-públicas.</span><br>Estratégias de<br>comunicação críticas e<br>funcionais para marcas.', en: '<span class="dim">Designer and<br>PR specialist.</span><br>Critical, functional<br>communication<br>strategies for brands.', es: '<span class="dim">Diseñador y<br>relacionista público.</span><br>Estrategias de<br>comunicación críticas y<br>funcionales para marcas.' },
+  hero: { pt: '<span class="dim">relações-públicas pela<br>unesp</span> e pós-graduando<br>na belas artes.', en: '<span class="dim">pr specialist from<br>unesp</span> and postgraduate<br>student at belas artes.', es: '<span class="dim">relacionista público<br>por la unesp</span> y<br>estudiante de posgrado<br>en belas artes.' },
+  areas: { pt: 'Áreas de atuação', en: 'Areas of work', es: 'Áreas de actuación' },
+  traj: { pt: 'Trajetória', en: 'Background', es: 'Trayectoria' },
   bio: { pt: 'Bacharel em Relações Públicas pela Unesp e pós-graduando em Design Estratégico e Inovação (Belas Artes), desenvolvo marcas e estratégias de <em>branding</em> e <em>design</em>. Desenvolvo identidades visuais, <em>landing pages</em> e peças gráficas para marcas. Também sou redator cultural em portais jornalísticos independentes.', en: 'With a bachelor\'s degree in Public Relations from Unesp and currently a postgraduate student in Strategic Design and Innovation (Belas Artes), I develop brands and <em>branding</em> and <em>design</em> strategies. I develop visual identities, <em>landing pages</em> and graphic assets for brands. I am also a cultural writer for independent news outlets.', es: 'Soy bachiller en Relaciones Públicas por la Unesp, estudiante de posgrado en Diseño Estratégico e Innovación (Belas Artes), y desarrollo marcas y estrategias de <em>branding</em> y diseño. Desarrollo identidades visuales, <em>landing pages</em> y piezas gráficas para marcas. También soy redactor cultural en portales periodísticos independientes.' },
   loc: { pt: '— São Paulo, Brasil', en: '— São Paulo, Brazil', es: '— São Paulo, Brasil' },
   nav_home: { pt: 'Início', en: 'Home', es: 'Inicio' }, nav_proj: { pt: 'Projetos', en: 'Projects', es: 'Proyectos' }, nav_art: { pt: 'Conteúdos', en: 'Content', es: 'Contenidos' },
@@ -393,12 +395,35 @@ function cvItem(e, l, opts = {}) {
   const roles = e.roles || [];
   const inline = roles.length === 1 && !T(roles[0].r, l) ? `<span class="d">${esc(T(roles[0].d, l))}</span>` : '';
   const caso = visible.find((p) => p.exp && p.exp === T(e.name, 'pt'));
-  return `<div class="cv-head">${logo}<div class="cv-main"><p class="cv-name"><span>${esc(T(e.name, l))}</span>${inline}</p>${inline ? '' : roles.map((r) => `<p class="cv-role"><span>${esc(T(r.r, l))}</span><span class="d">${esc(T(r.d, l))}</span></p>`).join('')}${e.desc ? `<p class="cv-desc">${T(e.desc, l).replace(/assets\/exp/g, '/assets/exp')}</p>` : ''}${caso ? `<a class="cv-case" href="${projHref(caso, l)}" ${trAttr(caso)}>${u('see_case', l)}: ${esc(caso.titulo)} ${I.arrow}</a>` : ''}</div></div>`;
+  return `<div class="cv-head">${logo}<div class="cv-main"><p class="cv-name"><span>${esc(T(e.name, l))}</span>${inline}</p>${inline ? '' : roles.map((r) => `<p class="cv-role"><span>${esc(T(r.r, l))}</span><span class="d">${esc(T(r.d, l))}</span></p>`).join('')}${e.desc ? (opts.noDesc ? ((T(e.desc, l).match(/<span class="cv-apps">.*?<\/span>/) || [''])[0] ? `<p class="cv-desc">${T(e.desc, l).match(/<span class="cv-apps">.*?<\/span>/)[0].replace(/assets\/exp/g, '/assets/exp')}</p>` : '') : `<p class="cv-desc">${T(e.desc, l).replace(/assets\/exp/g, '/assets/exp')}</p>`) : ''}${caso ? `<a class="cv-case" href="${projHref(caso, l)}" ${trAttr(caso)}>${u('see_case', l)}: ${esc(caso.titulo)} ${I.arrow}</a>` : ''}</div></div>`;
 }
 
-function timeline(l) {
+// subtítulo da home: uma área por vertente do site (cada vertente tem a própria versão do portfólio)
+const AREAS = [
+  ['/design', { pt: 'Design gráfico', en: 'Graphic design', es: 'Diseño gráfico' }],
+  ['/marketing', { pt: 'Marketing e RP', en: 'Marketing and PR', es: 'Marketing y RR. PP.' }],
+  ['/redacao', { pt: 'Redação', en: 'Copywriting', es: 'Redacción' }]
+];
+const heroAreas = (l) => `<ul class="hero-sub" aria-label="${u('areas', l)}">${AREAS.map(([h, t]) => `<li><a href="${h}${PRE[l]}/">${T(t, l)}</a></li>`).join('')}</ul>`;
+
+/* Trajetória (só na home): experiência + formação numa linha do tempo, sem descrições,
+   ordenada pela data de término (atual/em andamento no topo; empate = início mais recente). */
+const MES = { jan: 1, fev: 2, mar: 3, abr: 4, mai: 5, jun: 6, jul: 7, ago: 8, set: 9, out: 10, nov: 11, dez: 12 };
+function cvDates(e) {
+  const d = T(((e.roles || [])[0] || {}).d, 'pt');
+  const toks = [...d.matchAll(/(?:([A-Za-zçÇ]+)\.?\s+)?((?:19|20)\d\d)/g)].map((m) => +m[2] * 100 + (MES[(m[1] || '').slice(0, 3).toLowerCase()] || 12));
+  const start = toks[0] || 0;
+  return { start, end: /atual|andamento/i.test(d) ? 999999 : toks[toks.length - 1] || 0 };
+}
+function trajetoria(l) {
+  const list = [...CV.exp, ...CV.edu].map((e, k) => ({ e, k, ...cvDates(e) }))
+    .sort((a, b) => b.end - a.end || b.start - a.start || a.k - b.k).map((x) => x.e);
+  return timeline(l, list, { noDesc: true });
+}
+
+function timeline(l, list = CV.exp, opts = {}) {
   return `<div class="timeline" data-timeline><div class="timeline__track" aria-hidden="true"><div class="timeline__fill" data-timeline-fill></div></div>
-<ol class="timeline__list">${CV.exp.map((e, i) => `<li class="layer${i % 2 ? ' layer--r' : ''}" data-layer><span class="layer__node" aria-hidden="true"></span><div class="layer__card">${cvItem(e, l)}</div></li>`).join('')}</ol></div>`;
+<ol class="timeline__list">${list.map((e, i) => `<li class="layer${i % 2 ? ' layer--r' : ''}" data-layer><span class="layer__node" aria-hidden="true"></span><div class="layer__card">${cvItem(e, l, opts)}</div></li>`).join('')}</ol></div>`;
 }
 
 const secHead = (label, note, link) => `<div class="sec-head"><div><h2 class="section-label" data-scr>${label}</h2>${note ? `<p class="sec-note">${note}</p>` : ''}</div>${link || ''}</div>`;
@@ -416,7 +441,7 @@ function home(l) {
   const body = `
 <div class="first-screen">
   <section class="wrap"><div class="hero-grid">
-    <h1 class="headline" data-rise data-scr>${riseHTML(u('hero', l))}</h1>
+    <div class="hero-copy"><h1 class="headline" data-rise data-scr>${riseHTML(u('hero', l))}</h1>${heroAreas(l)}</div>
     ${heroPortrait(l)}
   </div></section>
   <section class="wrap sec" style="padding-top:0"><div class="about-row">
@@ -439,7 +464,7 @@ ${logosMarquee(l)}
   <div class="sec-foot"><a class="section-link" href="${PRE[l]}/conteudos/#projetos" data-tr="${u('nav_proj', l)}">${u('see_all', l)} (${visible.length}) ${I.arrow}</a></div>
 </div></section>
 
-<section class="sec" id="experiencia"><div class="wrap">${secHead(u('exp', l), u('exp_n', l), `<a class="section-link" href="${PRE[l]}/sobre/" data-tr="${u('nav_about', l)}">${u('more', l)} ${I.arrow}</a>`)}${timeline(l)}</div></section>
+<section class="sec" id="trajetoria"><div class="wrap">${secHead(u('traj', l), u('exp_n', l), `<a class="section-link" href="${PRE[l]}/sobre/" data-tr="${u('nav_about', l)}">${u('more', l)} ${I.arrow}</a>`)}${trajetoria(l)}</div></section>
 
 <section class="sec" id="destaques"><div class="wrap">
   ${secHead(u('dest', l))}
