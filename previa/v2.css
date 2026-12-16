@@ -568,8 +568,8 @@ html.js .piece img.piece__i:not(.is-ready) { opacity: 0 !important; } /* mosaico
 @media (max-width: 639px) { .post__t { font-size: 12px; } .hub-types { width: 100%; } .hub-types .art-filter { flex: 1 1 auto; justify-content: center; } }
 
 /* Coleção e página de artigo */
-.col-title { display: block; text-align: start; }
-.col-note { margin-inline: 0; text-align: start; }
+.phead .col-title { display: block; text-align: start; }
+.phead .col-note { margin-inline: 0; text-align: start; }
 .art-wrap .crumbs { margin-bottom: 24px; color: var(--gray-500); }
 .art__title { font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.15; letter-spacing: -0.03em; font-weight: 500; text-wrap: balance; }
 .art__facts { display: grid; gap: 8px; font-size: 14px; }
