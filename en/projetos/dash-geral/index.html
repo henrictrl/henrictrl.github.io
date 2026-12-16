@@ -14,8 +14,11 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/js/tema.js?v=mwn4aov5"></script>
 <script>(function(h){h.classList.add('js');try{if(/[?&]nomotion/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('mx-off');else if(sessionStorage.getItem('mx-seen'))h.classList.add('mx-seen');if(sessionStorage.getItem('cortina')==='1')h.classList.add('curtain-cover')}catch(e){}})(document.documentElement)</script>
+<!-- troca de página: pré-carrega ao passar o mouse; a capa do card vira a capa do case (View Transitions) -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/assets/*","/*.pdf"]}}]},"eagerness":"moderate"}]}</script>
+<script>addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var p;try{p=sessionStorage.getItem('vt-cover');sessionStorage.removeItem('vt-cover')}catch(x){}var c=p===location.pathname&&document.querySelector('.chero__cover');if(!c)return;c.style.viewTransitionName='cover';e.viewTransition.finished.finally(function(){c.style.viewTransitionName=''})})</script>
 <link rel="stylesheet" href="/assets/v2/casa.css?v=mwn4aov5">
-<link rel="stylesheet" href="/assets/v2/v2.css?v=nxl1">
+<link rel="stylesheet" href="/assets/v2/v2.css?v=mxpoycji">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Overview","url":"https://henrictrl.github.io/en/projetos/visao-geral/","image":"https://henrictrl.github.io/assets/projetos/dashboards/geral.svg","dateCreated":"2022","creator":{"@type":"Person","name":"Henrique Marinhos","url":"https://henrictrl.github.io/"},"description":"","inLanguage":"en"}</script>
 <!-- compartilhamento (gerado por scripts/miniaturas.mjs) -->
 <link rel="canonical" href="https://henrictrl.github.io/en/projetos/visao-geral/">
@@ -88,7 +91,7 @@
 <div class="toast" data-toast role="status" aria-live="polite"></div>
 
 <script src="/assets/data/ferramentas.js?v=mwn4aov5" defer></script>
-<script src="/assets/v2/v2.js?v=mwn4aov5" defer></script>
+<script src="/assets/v2/v2.js?v=mxpoycji" defer></script>
 <script src="/assets/js/estatisticas.js" defer></script>
 <script src="/assets/js/contato.js?v=mwn4aov5" defer></script>
 <script src="/assets/js/barra.js?v=mwn4aov5" defer></script>

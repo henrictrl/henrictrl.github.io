@@ -490,6 +490,31 @@
     if (bar) $$('[data-t]', bar).forEach(function (b) { b.addEventListener('click', function () { tag = b.dataset.t; $$('[data-t]', bar).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); run(); }); });
   });
 
+  /* ---------- Conteúdos: tipo (Todos, Projetos, Artigos, Posts) + busca; #projetos, #artigos e #posts abrem filtrados ---------- */
+  $$('[data-hub]').forEach(function (hub) {
+    var inp = $('[data-hub-q]', hub), btns = $$('[data-hub-t]', hub), secs = $$('[data-hub-sec]', hub), empty = $('[data-empty]', hub), t = '*';
+    var norm = function (s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+    var run = function () {
+      var q = norm(inp ? inp.value.trim() : ''), total = 0;
+      secs.forEach(function (s) {
+        var on = t === '*' || s.dataset.hubSec === t, n = 0;
+        if (on) $$('[data-q]', s).forEach(function (it) { var ok = !q || norm(it.dataset.q).indexOf(q) > -1; it.hidden = !ok; if (ok) n++; });
+        s.hidden = !on || !n; total += n;
+        var c = $('[data-hub-n]', s); if (c) c.textContent = n;
+      });
+      if (empty) empty.hidden = total > 0;
+    };
+    var pick = function (v, save) {
+      t = v; btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.hubT === v)); }); run();
+      if (save) history.replaceState(history.state, '', v === '*' ? location.pathname + location.search : '#' + v);
+    };
+    var fromHash = function () { var v = decodeURIComponent(location.hash.slice(1)); pick(btns.some(function (b) { return b.dataset.hubT === v; }) ? v : '*', false); };
+    btns.forEach(function (b) { b.addEventListener('click', function () { pick(b.dataset.hubT, true); }); });
+    if (inp) inp.addEventListener('input', run);
+    addEventListener('hashchange', fromHash);
+    if (location.hash.length > 1) fromHash();
+  });
+
   /* ---------- Colunas da grade de Projetos (mesma regra e chave do site oficial: hm-wcols2) ---------- */
   $$('[data-cols-for]').forEach(function (g) {
     var grid = document.querySelector(g.dataset.colsFor), mq = matchMedia('(max-width:767px)');
@@ -537,17 +562,32 @@
     cLabel.textContent = ss.get('cortina-label') || ''; paint(ss.get('cortina-c'), ss.get('cortina-ct'));
     requestAnimationFrame(function () { requestAnimationFrame(function () { curtain.classList.add('is-out'); html.classList.remove('curtain-cover'); setTimeout(function () { curtain.classList.remove('is-out'); }, 850); }); });
   })();
-  if (curtain && !reduce) document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[data-tr]');
-    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-    var href = a.getAttribute('href'); if (!href || href.charAt(0) === '#') return;
-    e.preventDefault();
-    var l = a.dataset.tr || '', c = a.dataset.c || '', ct = a.dataset.ct || '';
-    cLabel.textContent = l; paint(c, ct);
-    ss.set('cortina', '1'); ss.set('cortina-label', l); ss.set('cortina-c', c); ss.set('cortina-ct', ct);
-    curtain.classList.remove('is-out'); curtain.classList.add('is-in');
-    setTimeout(function () { location.href = href; }, 560);
+  /* ---------- Troca de página sem espera: transição nativa entre páginas (View Transitions, ligada no CSS)
+     e pré-carregamento ao passar o mouse. A capa do card vira a capa do case; o resto faz um fade curto.
+     Navegador sem suporte ou com movimento reduzido: navegação normal, sem atraso. ---------- */
+  addEventListener('pageswap', function (e) {
+    if (!e.viewTransition || !e.activation || !e.activation.entry) return;
+    var to = new URL(e.activation.entry.url).pathname, m = null;
+    $$('a.work-card[href]').some(function (a) {
+      var r = a.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight && new URL(a.href, location.href).pathname === to) { m = $('.work-card-media', a); return true; }
+      return false;
+    });
+    if (!m) return;
+    m.style.viewTransitionName = 'cover'; ss.set('vt-cover', to);
+    e.viewTransition.finished.finally(function () { m.style.viewTransitionName = ''; });
   });
+  var warm = {};
+  var prefetch = function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target || a.hasAttribute('download')) return;
+    var u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || u.pathname === location.pathname || /\.(pdf|zip|jpe?g|png|webp|mp4)$/i.test(u.pathname) || warm[u.pathname]) return;
+    warm[u.pathname] = 1;
+    if (HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) return; // Chrome/Edge: as regras do <head> já cuidam
+    var l = document.createElement('link'); l.rel = 'prefetch'; l.href = u.pathname; document.head.appendChild(l);
+  };
+  document.addEventListener('pointerover', prefetch, { passive: true });
+  document.addEventListener('touchstart', prefetch, { passive: true });
   addEventListener('pageshow', function (e) { if (e.persisted && curtain) { curtain.classList.remove('is-in', 'is-out'); html.classList.remove('curtain-cover'); } });
 
   /* ---------- Imagem ampliada (grupos por data-lb-g; conjunto próprio por data-lb-set) ---------- */

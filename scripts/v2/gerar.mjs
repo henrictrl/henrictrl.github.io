@@ -263,6 +263,9 @@ ${o.jsonld ? `<script type="application/ld+json">${JSON.stringify(o.jsonld)}</sc
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/js/tema.js?v=${V}"></script>
 <script>(function(h){h.classList.add('js');try{if(/[?&]nomotion/.test(location.search)||matchMedia('(prefers-reduced-motion: reduce)').matches)h.classList.add('mx-off');else if(sessionStorage.getItem('mx-seen'))h.classList.add('mx-seen');sessionStorage.removeItem('cortina')}catch(e){}})(document.documentElement)</script>
+<!-- troca de página: pré-carrega ao passar o mouse; a capa do card vira a capa do case (View Transitions) -->
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/assets/*","/*.pdf"]}}]},"eagerness":"moderate"}]}</script>
+<script>addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var p;try{p=sessionStorage.getItem('vt-cover');sessionStorage.removeItem('vt-cover')}catch(x){}var c=p===location.pathname&&document.querySelector('.chero__cover');if(!c)return;c.style.viewTransitionName='cover';e.viewTransition.finished.finally(function(){c.style.viewTransitionName=''})})</script>
 <link rel="stylesheet" href="/assets/v2/casa.css?v=${V}">
 <link rel="stylesheet" href="/assets/v2/v2.css?v=${V}">${o.extraHead || ''}
 </head>`;
@@ -652,6 +655,112 @@ function notFound(l) {
   return shell(l, { path: '/404.html', cur: '', title: `404 — Henrique Marinhos`, desc: u('desc', l) }, body);
 }
 
+/* ---------- Conteúdos (/conteudos/), coleções e páginas de artigo: HTML pronto, sem o app antigo ---------- */
+const HUB = {
+  title: { pt: '<span class="dim">Projetos gráficos, marcas e conteúdos</span><br>sobre cultura, cinema, música, televisão,<br>literatura e tecnologia.', en: '<span class="dim">Graphic projects, brands and content</span><br>on culture, film, music, TV,<br>literature and technology.', es: '<span class="dim">Proyectos gráficos, marcas y contenidos</span><br>sobre cultura, cine, música, televisión,<br>literatura y tecnología.' },
+  filter: { pt: 'Filtrar conteúdos', en: 'Filter content', es: 'Filtrar contenidos' },
+  posts: { pt: 'Posts', en: 'Posts', es: 'Posts' }, all: { pt: 'Ver tudo', en: 'See everything', es: 'Ver todo' },
+  texts: { pt: 'textos', en: 'texts', es: 'textos' }, text: { pt: 'texto', en: 'text', es: 'texto' },
+  open_ig: { pt: 'Abrir no Instagram', en: 'Open on Instagram', es: 'Abrir en Instagram' }, back: { pt: 'Todos os conteúdos', en: 'All content', es: 'Todos los contenidos' }
+};
+const h = (k, l) => T(HUB[k], l);
+const COL_I18N = {
+  cinema: { en: ['Film', 'Film criticism and writing.'], es: ['Cine', 'Críticas y textos sobre películas.'] },
+  musica: { en: ['Music', 'Writing on albums, shows and artists.'], es: ['Música', 'Textos sobre discos, conciertos y artistas.'] },
+  televisao: { en: ['TV', 'Writing on series and reality shows.'], es: ['Televisión', 'Textos sobre series y realities.'] },
+  literatura: { en: ['Literature', 'Writing on books and comics.'], es: ['Literatura', 'Textos sobre libros y cómics.'] },
+  'mostra-sp': { en: ['Mostra SP', 'Reviews from the São Paulo International Film Festival.'], es: ['Mostra SP', 'Críticas de la Muestra Internacional de Cine de São Paulo.'] },
+  cabines: { en: ['Press screenings', 'Reviews from press screenings.'], es: ['Preestrenos', 'Críticas de pases de prensa.'] },
+  listas: { en: ['Lists', 'Best of the year and Oscar shorts, written with other critics.'], es: ['Listas', 'Lo mejor del año y cortos del Óscar, escritos con otros críticos.'] },
+  destaques: { en: ['Highlights', 'Selected writing.'], es: ['Destacados', 'Textos seleccionados.'] },
+  tesoura: { en: ['Tesoura com Ponta', 'Writing published on Tesoura com Ponta.'], es: ['Tesoura com Ponta', 'Textos publicados en Tesoura com Ponta.'] },
+  persona: { en: ['Persona', 'Writing published on Persona, Unesp’s cultural criticism outlet.'], es: ['Persona', 'Textos publicados en Persona, el portal de crítica cultural de la Unesp.'] }
+};
+const colT = (c, l) => (l !== 'pt' && (COL_I18N[c.s] || {})[l]) ? COL_I18N[c.s][l][0] : c.t;
+const colD = (c, l) => (l !== 'pt' && (COL_I18N[c.s] || {})[l]) ? COL_I18N[c.s][l][1] : c.d;
+const colHref = (c, ano, l) => `${PRE[l]}/conteudos/${c.s}/${ano ? ano + '/' : ''}`;
+const ARTS = ART.filter((a) => !a.project).sort((a, b) => (b.d || '').localeCompare(a.d || ''));
+const colList = (c, ano) => ARTS.filter((a) => W.colMatch(c, a, ano));
+const mostraAnos = [...new Set(ART.filter((a) => a.mostra).map((a) => String(a.mostra)))].sort().reverse();
+const nTxt = (n, l) => `${n} ${n === 1 ? h('text', l) : h('texts', l)}`;
+const ogArt = (a) => { const f = `/assets/og/artigos/${artSlug(a)}.jpg`; return has(f) ? f : (artImg(a) || ''); };
+const postTitle = (x, l) => T((W.POST_TITULOS || {})[x.c], l) || T({ pt: x.cap, en: x.cap_en, es: x.cap_es }, l).split('\n')[0].slice(0, 120);
+const qOf = (...xs) => esc(xs.filter(Boolean).join(' '));
+// links das coleções (uma linha, sem contagem de cliques extras)
+const colRow = (l, cur) => `<nav class="col-row" aria-label="${u('collections', l)}"><span>${u('collections', l)}</span>${COL.filter((c) => colList(c).length).map((c) => `<a class="art-filter" href="${colHref(c, '', l)}"${cur === c.s ? ' aria-current="page"' : ''}>${esc(colT(c, l))}</a>`).join('')}</nav>`;
+
+function postCard(x, l) {
+  const set = postSet(x); if (!set.length) return '';
+  const t = postTitle(x, l), meta = `${x.v} · ${fmtDate(x.d, l)}`;
+  return `<figure class="post" data-reveal data-q="${qOf(t, x.v, x.user)}"><button class="post__btn" type="button" data-zoom data-lb-g="post-${x.c}" data-lb-set='${JSON.stringify(set)}' data-cap="${esc(meta)}"><img src="${set[0]}" alt="${esc(t)}" loading="lazy" decoding="async"${wh(set[0])}>${set.length > 1 ? `<span class="post__n">${I.stack}${set.length}</span>` : ''}</button><figcaption><span class="post__t">${esc(t)}</span><span class="post__d">${esc(meta)}</span></figcaption></figure>`;
+}
+
+function hubPage(l) {
+  setLang(l);
+  const projs = visible.map((p) => pcard(p, l).replace('<a class="work-card"', `<a class="work-card" data-pj="${p.slug}" data-q="${qOf(p.titulo, T(p.entrega, l), T(p.resumo, l), T(p.cat, l))}"`));
+  const posts = POSTS.slice().sort((a, b) => (b.d || '').localeCompare(a.d || '')).map((x) => postCard(x, l)).filter(Boolean);
+  const types = [['*', u('allF', l), projs.length + ARTS.length + posts.length], ['projetos', u('st_proj', l), projs.length], ['artigos', u('st_art', l), ARTS.length], ['posts', h('posts', l), posts.length]];
+  const sec = (k, label, n, grid) => `<section class="hub-sec" data-hub-sec="${k}" id="lista-${k}"><div class="sec-head"><h2 class="section-label">${label} <small data-hub-n>${n}</small></h2></div>${grid}</section>`;
+  const body = `<section class="phead"><div class="wrap"><h1 class="headline" data-rise>${riseHTML(h('title', l))}</h1></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap" data-hub>
+  <div class="toolbar hub-bar">
+    <div class="hub-types" role="group" aria-label="${h('filter', l)}">${types.map(([k, t, n]) => `<button class="art-filter" type="button" data-hub-t="${k}" aria-pressed="${k === '*'}">${t} <small>${n}</small></button>`).join('')}</div>
+    <label class="search">${I.search}<span class="sr-only">${u('search', l)}</span><input type="search" data-hub-q placeholder="${u('search', l)}" autocomplete="off"></label>
+  </div>
+  ${colRow(l)}
+  ${sec('projetos', u('st_proj', l), projs.length, `<div class="work-grid" id="grid-c">${projs.join('')}</div>`)}
+  ${sec('artigos', u('st_art', l), ARTS.length, `<div class="art-grid">${ARTS.map((a) => acard(a, l)).join('')}</div>`)}
+  ${sec('posts', h('posts', l), posts.length, `<div class="post-grid">${posts.join('')}</div>`)}
+  <p class="empty" data-empty hidden>${u('none', l)}</p>
+</div></section>`;
+  return shell(l, { path: '/conteudos/', cur: 'artigos', title: `${u('nav_art', l)} — Henrique Marinhos`, desc: u('desc', l), capas: true,
+    jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${u('nav_art', l)} — Henrique Marinhos`, url: SITE + PRE[l] + '/conteudos/', inLanguage: HTML_LANG[l], author: { '@type': 'Person', name: 'Henrique Marinhos', url: SITE + '/' } } }, body);
+}
+
+function colPage(c, ano, l) {
+  setLang(l);
+  const list = colList(c, ano), name = colT(c, l) + (ano ? ' ' + ano : ''), desc = `${colD(c, l)} ${nTxt(list.length, l)}.`;
+  const pth = `/conteudos/${c.s}/${ano ? ano + '/' : ''}`;
+  const years = c.mostra ? `<div class="toolbar">${[''].concat(mostraAnos).filter((y) => colList(c, y).length).map((y) => `<a class="art-filter" href="${colHref(c, y, l)}"${(y || '') === (ano || '') ? ' aria-current="page"' : ''}>${y || u('allF', l)}</a>`).join('')}</div>` : '';
+  const ogf = `/assets/og/colecoes/${c.s}${ano ? '-' + ano : ''}.jpg`;
+  const body = `<section class="phead"><div class="wrap"><nav class="crumbs" aria-label="${u('a_crumb', l)}"><a href="${PRE[l]}/conteudos/#artigos">${u('nav_art', l)}</a><span aria-hidden="true">/</span><span>${u('collections', l)}</span></nav><h1 class="headline col-title">${esc(name)}</h1><p class="sec-note col-note">${esc(desc)}</p></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap">
+  ${years}${colRow(l, c.s)}
+  <div class="art-grid">${list.map((a) => acard(a, l)).join('')}</div>
+  <div class="sec-foot"><a class="section-link" href="${PRE[l]}/conteudos/">${h('back', l)} ${I.arrow}</a></div>
+</div></section>`;
+  return shell(l, { path: pth, cur: 'artigos', title: `${name} — Henrique Marinhos`, desc, og: has(ogf) ? ogf : '',
+    jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${name} — Henrique Marinhos`, url: SITE + PRE[l] + pth, description: desc, inLanguage: HTML_LANG[l], hasPart: list.map((a) => ({ '@type': 'Article', headline: artTitle(a, l), url: SITE + artHref(a, l) })) } }, body);
+}
+
+function artPage(a, l) {
+  setLang(l);
+  const t = artTitle(a, l), img = artImg(a), slug = artSlug(a), pth = `/conteudos/${encodeURIComponent(slug)}/`;
+  const st = [a.bg ? `--bgc:${a.bg}` : '', a.fit === 'contain' ? '--fit:contain' : ''].filter(Boolean).join(';');
+  const cols = COL.filter((c) => !c.fav && W.colMatch(c, a));
+  const tags = new Set(a.tags || []);
+  const rel = ARTS.filter((x) => x !== a).map((x) => ({ x, s: (x.tags || []).filter((g) => tags.has(g)).length * 10 + (x.site === a.site ? 2 : 0) - Math.abs(Date.parse(x.d || 0) - Date.parse(a.d || 0)) / 3.15e10 })).sort((p, q) => q.s - p.s).slice(0, 3).map((r) => r.x);
+  const badge = (l !== 'pt' && a['badge_' + l]) || a.badge;
+  const facts = [[u('by', l), a.a], [u('published', l), fmtDate(a.d, l)], [u('outlet', l), a.site]].filter(([, v]) => v);
+  const body = `<section class="sec art-wrap"><div class="wrap">
+  <nav class="crumbs" aria-label="${u('a_crumb', l)}"><a href="${PRE[l]}/conteudos/#artigos">${u('nav_art', l)}</a><span aria-hidden="true">/</span><span>${u('st_art', l)}</span></nav>
+  <article class="art">
+    <div class="art__cover"${st ? ` style="${st}"` : ''}>${img ? `<img src="${esc(img)}" alt="" decoding="async" fetchpriority="high"${wh(img)}>` : ''}</div>
+    <div class="art__side">
+      <p class="art-card-meta">${(a.tags || []).map((x) => esc(tagL(x, l))).join(' · ')}${badge ? ` · ${esc(badge)}` : ''}</p>
+      <h1 class="art__title">${esc(t)}</h1>
+      <dl class="art__facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      <a class="btn-ink" href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.ext || `${u('read_on', l)} ${a.site || 'site'}`)} ${I.ext}</a>
+      ${(a.links || []).map((k) => `<a class="section-link" href="${esc(k.u)}" target="_blank" rel="noopener">${esc(k.l)} ${I.ext}</a>`).join('')}
+      ${cols.length ? `<div class="art__cols">${cols.map((c) => `<a class="art-filter" href="${colHref(c, c.mostra && a.mostra ? String(a.mostra) : '', l)}">${esc(colT(c, l))}${c.mostra && a.mostra ? ' ' + a.mostra : ''}</a>`).join('')}</div>` : ''}
+    </div>
+  </article>
+</div></section>
+${rel.length ? `<section class="sec"><div class="wrap"><div class="sec-head"><h2 class="section-label">${u('related', l)}</h2><a class="section-link" href="${PRE[l]}/conteudos/#artigos">${u('see_all', l)} ${I.arrow}</a></div><div class="art-grid">${rel.map((x) => acard(x, l)).join('')}</div></div></section>` : ''}`;
+  return shell(l, { path: pth, cur: 'artigos', title: `${t} — Henrique Marinhos`, desc: [a.site, fmtDate(a.d, l), a.a].filter(Boolean).join(' · '), og: ogArt(a), ogType: 'article',
+    jsonld: { '@context': 'https://schema.org', '@type': 'Article', headline: t, url: SITE + PRE[l] + pth, ...(ogArt(a) ? { image: SITE + ogArt(a) } : {}), author: { '@type': 'Person', name: a.a || 'Henrique Marinhos' }, ...(a.d ? { datePublished: a.d } : {}), ...(a.site ? { publisher: { '@type': 'Organization', name: a.site } } : {}), sameAs: a.u, inLanguage: HTML_LANG[l] } }, body);
+}
+
 /* ---------- Escrita ---------- */
 const only = process.env.ONLY; // ex.: ONLY=home,rino para gerar só parte
 const want = (k) => !only || only.split(',').includes(k);
@@ -671,7 +780,12 @@ for (const l of LANGS) {
     out(P(`projetos/${pslug(p)}/index.html`), html);
     if (ALIAS[p.slug]) out(P(`projetos/${p.slug}/index.html`), html); // endereço antigo continua abrindo (canonical aponta para o novo)
   });
-  // artigos e coleções: páginas leves do site oficial (scripts/v2/artigos-oficiais.sh)
+  // Conteúdos, coleções e artigos: HTML pronto (antes carregavam assets/v2/oficial.html por cima de uma página vazia)
+  if (want('conteudos')) {
+    out(P('conteudos/index.html'), hubPage(l));
+    COL.forEach((c) => { if (colList(c).length) out(P(`conteudos/${c.s}/index.html`), colPage(c, '', l)); if (c.mostra) mostraAnos.forEach((y) => { if (colList(c, y).length) out(P(`conteudos/${c.s}/${y}/index.html`), colPage(c, y, l)); }); });
+    ARTS.forEach((a) => out(P(`conteudos/${artSlug(a)}/index.html`), artPage(a, l)));
+  }
   if (l === 'pt' && want('404')) {
     out('404.html', notFound(l));
     out('projeto.html', '<!doctype html><meta charset="utf-8"><title>Projetos — Henrique Marinhos</title><meta http-equiv="refresh" content="0; url=/projetos/"><link rel="canonical" href="' + SITE + '/projetos/"><a href="/projetos/">Projetos</a>');

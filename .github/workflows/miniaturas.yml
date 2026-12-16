@@ -1,4 +1,4 @@
-# Gera sozinho as miniaturas de compartilhamento, as páginas de artigo, o sitemap.xml e o robots.txt
+# Gera sozinho as páginas de Conteúdos/artigos (scripts/v2/gerar.mjs), as miniaturas de compartilhamento, o sitemap.xml e o robots.txt
 # sempre que entrar projeto, artigo ou post novo (ou ao rodar à mão em Actions → Miniaturas → Run workflow).
 name: Miniaturas
 on:
@@ -12,6 +12,7 @@ on:
       - assets/projetos/**
       - assets/artigos/**
       - scripts/miniaturas.mjs
+      - scripts/v2/gerar.mjs
   workflow_dispatch:
     inputs:
       force:
@@ -37,12 +38,13 @@ jobs:
           NODE_PATH: /tmp/pw/node_modules
           FORCE: ${{ github.event.inputs.force || '0' }}
         run: |
+          ONLY=conteudos node scripts/v2/gerar.mjs   # Conteúdos, coleções e artigos em HTML pronto (PT, EN, ES)
           python3 -m http.server 8080 >/dev/null 2>&1 &
           sleep 2
           node scripts/miniaturas.mjs
       - name: Salvar no repositório
         run: |
-          git add assets/og artigos projetos sobre en es index.html 404.html sitemap.xml robots.txt
+          git add assets/og artigos conteudos projetos sobre en es index.html 404.html sitemap.xml robots.txt
           if git diff --cached --quiet; then echo "nada novo"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

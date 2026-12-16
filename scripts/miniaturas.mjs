@@ -12,7 +12,8 @@
                                       (PT sem prefixo; EN em /en/..., ES em /es/...). Cada uma tem metatags
                                       de compartilhamento no idioma, canonical, hreflang, JSON-LD e texto legível
                                       sem JS; ao abrir, carregam o site (index.html ou projeto.html).
-     assets/og/colecoes/<slug>.jpg  mosaico de cada coleção de artigos + página leve /conteudos/<slug>/ (só PT)
+     assets/og/colecoes/<slug>.jpg  mosaico de cada coleção de artigos (metatags em /conteudos/<slug>/, PT, EN e ES)
+     As páginas de Conteúdos, coleções e artigos são HTML pronto (scripts/v2/gerar.mjs); aqui só entram as metatags.
      sitemap.xml e robots.txt
    ========================================================================= */
 import { createRequire } from 'node:module';
@@ -107,16 +108,17 @@ const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
 /* ---------- 1. Miniaturas dos projetos: a capa do próprio card, recortada no centro em 1200×630 ---------- */
 await page.goto(LOCAL + '/conteudos/#projetos', { waitUntil: 'networkidle' });
 await page.addStyleTag({ content: `
-  #work-case-grid { grid-template-columns: 1200px !important; gap: 40px !important; }
-  #work-case-grid .work-card-media { width: 1200px !important; height: 630px !important; aspect-ratio: auto !important; border-radius: 0 !important; margin: 0 !important; }
-  #mx-cursor, header { display: none !important; }` });
+  #grid-c { grid-template-columns: 1200px !important; gap: 40px !important; }
+  #grid-c .work-card-media { width: 1200px !important; height: 630px !important; aspect-ratio: auto !important; border-radius: 0 !important; margin: 0 !important; box-shadow: none !important; }
+  #grid-c [data-reveal] { opacity: 1 !important; transform: none !important; }
+  #mx-cursor, #mx-loader, header { display: none !important; }` });
 await page.waitForTimeout(800);
-const onGrid = await page.$$eval('#work-case-grid .work-card[data-pj]', (els) => els.map((e) => e.dataset.pj));
+const onGrid = await page.$$eval('#grid-c .work-card[data-pj]', (els) => els.map((e) => e.dataset.pj));
 const projImg = {};
 for (const slug of onGrid) {
   const file = `assets/og/projetos/${ALIAS[slug] || slug}.jpg`;
   if (has(file)) { projImg[slug] = file; continue; }
-  const media = page.locator(`#work-case-grid .work-card[data-pj="${slug}"] .work-card-media`);
+  const media = page.locator(`#grid-c .work-card[data-pj="${slug}"] .work-card-media`);
   await media.scrollIntoViewIfNeeded();
   await page.waitForFunction((s) => [...document.querySelectorAll(`.work-card[data-pj="${s}"] img`)].every((i) => i.complete), slug, { timeout: 15000 }).catch(() => {});
   await page.waitForTimeout(3000); // capas animadas: espera a animação assentar
@@ -174,7 +176,10 @@ for (const p of PROJETOS) {
 }
 
 /* ---------- 3. Artigos: capa em 1200×630 + página leve em cada idioma ---------- */
-const stub = fs.existsSync(path.join(ROOT, 'conteudos/index.html')) ? read('conteudos/index.html') : read('404.html'); // página leve que carrega oficial.html
+// páginas de Conteúdos, coleções e artigos: HTML pronto do scripts/v2/gerar.mjs (rode antes: ONLY=conteudos node scripts/v2/gerar.mjs).
+// Aqui só a miniatura e o bloco de metatags; o corpo traduzido não é tocado.
+const isV2 = (f) => fs.existsSync(path.join(ROOT, f)) && /<body class="/.test(read(f));
+const ownMeta = (html, re) => ((html.match(re) || [])[1] || '').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 let nArt = 0;
 for (const a of ARTIGOS) {
   const slug = a.project ? '' : articleSlug(a);
@@ -193,10 +198,10 @@ for (const a of ARTIGOS) {
   for (const l of LANGS) {
     const t = (l !== 'pt' && a['t_' + l]) || a.t, title = `${t} — Henrique Marinhos`;
     const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: t, url: SITE + PRE[l] + pth, image: `${SITE}/${img}`, author: { ...PERSON, name: a.a || 'Henrique Marinhos' }, ...(a.d ? { datePublished: a.d } : {}), ...(a.site ? { publisher: { '@type': 'Organization', name: a.site } } : {}), sameAs: a.u, inLanguage: HTML_LANG[l] };
-    const inner = `${H1(t)}<p>${esc([a.site, a.d && a.d.split('-').reverse().join('/'), a.a].filter(Boolean).join(' · '))}</p><p><a href="${esc(a.u)}" rel="noopener">${T(W.ler, l)} ${esc(a.site || 'site')}</a> · <a href="${PRE[l]}/conteudos/">${T(W.todosA, l)}</a></p>`;
-    const html = setBody(setOg(setTitle(setLang(stub, l), title), ogBlock({ title, desc: a.site || 'Henrique Marinhos', path: pth, lang: l, img: `${SITE}/${img}`, w: 1200, h: 630, ld })), inner);
-    const dir = PRE[l].slice(1) ? PRE[l].slice(1) + '/' : '';
-    write(`${dir}conteudos/${slug}/index.html`, html);
+    const dir = PRE[l].slice(1) ? PRE[l].slice(1) + '/' : '', lf = `${dir}conteudos/${slug}/index.html`;
+    const own = isV2(lf) ? read(lf) : null;
+    if (own) write(lf, setOg(own, ogBlock({ title, desc: ownMeta(own, /<meta name="description" content="([^"]*)"/) || a.site || 'Henrique Marinhos', path: pth, lang: l, img: `${SITE}/${img}`, w: 1200, h: 630, ld })));
+    else console.warn(`sem página: ${lf} (rode ONLY=conteudos node scripts/v2/gerar.mjs)`);
     write(`${dir}artigos/${slug}/index.html`, redirect(`${PRE[l]}${pth}`, l));
   }
   sitemap.push([pth, a.d || today]);
@@ -207,7 +212,7 @@ for (const a of ARTIGOS) {
 const { COLECOES, colMatch } = data('assets/data/colecoes.js');
 const artSrc = (a) => a.img ? (a.img.startsWith('../') ? 'assets/' + a.img.slice(3) : 'assets/artigos/' + a.img) : (a.imgPath && !/^https?:/.test(a.imgPath) ? a.imgPath : '');
 const artHref = (a) => a.project ? `/projetos/${ALIAS[a.project] || a.project}/` : `/conteudos/${encodeURIComponent(articleSlug(a))}/`;
-const sitemapPT = []; // coleções existem só em PT
+const sitemapPT = []; // (antes: coleções só em PT; agora entram no sitemap com as três línguas)
 const colPages = [];
 for (const c of COLECOES) {
   colPages.push([c, '']);
@@ -233,18 +238,20 @@ for (const [c, ano] of colPages) {
   const desc = `${c.d} ${lista.length} ${lista.length === 1 ? 'texto' : 'textos'}.`;
   const ld = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url: SITE + pth, description: desc, author: PERSON, inLanguage: 'pt-br',
     hasPart: lista.map((a) => ({ '@type': 'Article', headline: a.t, url: SITE + artHref(a) })) };
-  const block = ogBlock({ title, desc, path: pth, lang: 'pt', img: `${SITE}/${img}`, w: 1200, h: 630, ld })
-    .replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n/g, '').replace(/<meta property="og:locale:alternate"[^>]*>\n?/g, '');
-  const inner = `${H1(name)}<p>${esc(desc)}</p><ul>${lista.map((a) => `<li><a href="${artHref(a)}">${esc(a.t)}</a></li>`).join('')}</ul><p><a href="/conteudos/">${T(W.todosA, 'pt')}</a></p>`;
-  write(`conteudos/${c.s}/${ano ? ano + '/' : ''}index.html`, setBody(setOg(setTitle(setLang(stub, 'pt'), title), block), inner));
+  for (const l of LANGS) {
+    const lf = `${PRE[l].slice(1) ? PRE[l].slice(1) + '/' : ''}conteudos/${c.s}/${ano ? ano + '/' : ''}index.html`;
+    if (!isV2(lf)) { console.warn(`sem página: ${lf} (rode ONLY=conteudos node scripts/v2/gerar.mjs)`); continue; }
+    const own = read(lf);
+    const lt = ownMeta(own, /<meta property="og:title" content="([^"]*)"/) || title, ld2 = ownMeta(own, /<meta name="description" content="([^"]*)"/) || desc;
+    write(lf, setOg(own, ogBlock({ title: lt, desc: ld2, path: pth, lang: l, img: `${SITE}/${img}`, w: 1200, h: 630, ld: { ...ld, name: lt, description: ld2, url: SITE + PRE[l] + pth, inLanguage: HTML_LANG[l] } })));
+  }
   write(`artigos/${c.s}/${ano ? ano + '/' : ''}index.html`, redirect(pth, 'pt'));
-  sitemapPT.push([pth, today]);
+  sitemap.push([pth, today]);
 }
 
 /* ---------- 4. Páginas fixas: miniatura geral do site ---------- */
 const PERSON_LD = (l) => ({ '@context': 'https://schema.org', ...PERSON, jobTitle: T(W.job, l), image: `${SITE}/assets/img/retrato-cor.webp`, address: { '@type': 'PostalAddress', addressLocality: 'São Paulo', addressCountry: 'BR' },
   alumniOf: [{ '@type': 'EducationalOrganization', name: 'Centro Universitário Belas Artes de São Paulo', url: 'https://www.belasartes.br' }, { '@type': 'CollegeOrUniversity', name: 'Unesp' }], sameAs: ['https://www.linkedin.com/in/henrique-marinhos/', 'https://www.behance.net/henriquemarinhos', 'http://lattes.cnpq.br/8181966688647381'] });
-const pageStub = stub; // página leve de reserva para rotas sem HTML próprio
 const og = { img: `${SITE}/assets/img/og.jpg`, w: 1200, h: 630 };
 write('index.html', setOg(read('index.html'), ogBlock({ title: W.site.pt, desc: W.desc.pt, path: '/', ...og, ld: PERSON_LD('pt') })));
 write('404.html', setOg(read('404.html'), ogBlock({ title: W.site.pt, desc: W.desc.pt, path: '/', ...og })));
@@ -259,12 +266,7 @@ for (const [pth, key] of FIXED) {
     const blk = ogBlock({ title, desc: T(W.desc, l), path: pth, lang: l, ...og, ld: key ? null : PERSON_LD(l) });
     if (own && (/<body class="/.test(own) || /http-equiv="refresh"/.test(own))) {
       write(target, setOg(own, blk));
-    } else {
-      const nav = ['home', 'conteudos', 'sobre'].map((k) => `<a href="${PRE[l]}${k === 'home' ? '/' : `/${k}/`}">${T(W[k], l)}</a>`).join(' · ');
-      let html = setOg(setTitle(setLang(own || pageStub, l), title), blk);
-      html = setBody(html, `${H1(name)}<p>Henrique Marinhos — ${esc(T(W.desc, l))}</p><p>${nav}</p>`);
-      write(target, html);
-    }
+    } else console.warn(`sem página: ${target} (rode node scripts/v2/gerar.mjs)`);
   }
   if (key !== 'projetos') sitemap.unshift([pth, today]); // /projetos/ redireciona para /conteudos/#projetos
 }
